@@ -1,0 +1,746 @@
+---
+import 'maplibre-gl/dist/maplibre-gl.css';
+import type { Journey, Person } from '../lib/data';
+import type { RouteCollection } from '../lib/timeline';
+
+interface Props {
+  person: Person;
+  journey: Journey;
+  route: RouteCollection;
+}
+const { person, journey, route } = Astro.props;
+const payload = {
+  route,
+  turningPoints: journey.turningPoints,
+  target: journey.goal.target ?? null,
+  outcome: journey.outcome.status,
+};
+---
+
+<div class="journey-map" data-person={person.id}>
+  <div class="map" aria-label={`Animated map of ${person.name}'s route, ${journey.years}`} role="region"></div>
+  <canvas class="fog" aria-hidden="true"></canvas>
+
+  <div class="hud" aria-live="polite">
+    <div class="date">
+      <span class="date-value">–</span>
+      <span class="date-status">–</span>
+    </div>
+  </div>
+
+  <article class="card" hidden>
+    <p class="eyebrow card-date"></p>
+    <h3 class="card-title"></h3>
+    <p class="card-text"></p>
+    <button type="button" class="card-continue">Continue ▸</button>
+  </article>
+
+  <div class="controls">
+    <button type="button" class="play" aria-label="Play">
+      <svg viewBox="0 0 20 20" class="icon-play"><path d="M5 3l12 7-12 7z" fill="currentColor"></path></svg>
+      <svg viewBox="0 0 20 20" class="icon-pause"><path d="M5 3h3v14H5zM12 3h3v14h-3z" fill="currentColor"></path></svg>
+    </button>
+    <div class="scrub">
+      <input type="range" min="0" max="1000" value="0" step="1" aria-label="Position in the journey" />
+      <div class="ticks"></div>
+    </div>
+    <button type="button" class="follow" hidden>Follow ship</button>
+  </div>
+
+  <script type="application/json" class="payload" set:html={JSON.stringify(payload)} />
+</div>
+
+<script>
+  import { Map as MapLibre, Marker, LngLatBounds, setWorkerUrl } from 'maplibre-gl';
+  // MapLibre finds its worker next to its own module; bundled, it isn't there.
+  import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
+  import type { GeoJSONSource, StyleSpecification } from 'maplibre-gl';
+  import { buildTimeline, frameAt, timeForDate, parseDate, type Frame, type LngLat, type RouteCollection } from '../lib/timeline';
+  import type { TurningPoint, Outcome } from '../lib/data';
+
+  setWorkerUrl(workerUrl);
+
+  // See scripts/build-basemap.mjs: 50 m for the world, 10 m where routes thread channels.
+  const BASEMAP = ['50m', '10m-arctic', '10m-oslofjord'];
+  const REVEAL_KM = 140;
+  const FOG = 'rgba(244, 239, 228, ALPHA)';
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const fmtDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+  function graticule() {
+    const features = [];
+    for (let lon = -180; lon < 180; lon += 15) {
+      const coords = [];
+      for (let lat = -80; lat <= 80; lat += 2) coords.push([lon, lat]);
+      features.push({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: coords } });
+    }
+    for (let lat = -75; lat <= 75; lat += 15) {
+      const coords = [];
+      for (let lon = -180; lon <= 180; lon += 2) coords.push([lon, lat]);
+      features.push({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: coords } });
+    }
+    return { type: 'FeatureCollection', features } as GeoJSON.FeatureCollection;
+  }
+
+  function style(): StyleSpecification {
+    const css = getComputedStyle(document.documentElement);
+    const v = (n: string) => css.getPropertyValue(n).trim();
+    const landSources = Object.fromEntries(
+      BASEMAP.flatMap((name) => [
+        [`land-${name}`, { type: 'geojson' as const, data: `/basemap/land-${name}.geojson` }],
+        [`coast-${name}`, { type: 'geojson' as const, data: `/basemap/coast-${name}.geojson` }],
+      ]),
+    );
+    return {
+      version: 8,
+      projection: { type: 'globe' },
+      sky: { 'atmosphere-blend': 0 },
+      sources: {
+        ...landSources,
+        graticule: { type: 'geojson', data: graticule() },
+        trail: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
+      },
+      layers: [
+        { id: 'sea', type: 'background', paint: { 'background-color': v('--sea') } },
+        { id: 'graticule', type: 'line', source: 'graticule', paint: { 'line-color': '#ffffff', 'line-opacity': 0.55, 'line-width': 0.6 } },
+        ...BASEMAP.map((name) => ({
+          id: `land-${name}`,
+          type: 'fill' as const,
+          source: `land-${name}`,
+          paint: { 'fill-color': v('--land') },
+        })),
+        ...BASEMAP.map((name) => ({
+            id: `coast-${name}`,
+            type: 'line' as const,
+            source: `coast-${name}`,
+            paint: { 'line-color': v('--coast'), 'line-width': ['interpolate', ['linear'], ['zoom'], 2, 0.4, 7, 1.1] as any },
+        })),
+        {
+          id: 'trail-ship',
+          type: 'line',
+          source: 'trail',
+          filter: ['in', ['get', 'mode'], ['literal', ['ship', 'canoe']]],
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': v('--route'), 'line-width': ['interpolate', ['linear'], ['zoom'], 2, 1.6, 7, 3] },
+        },
+        {
+          id: 'trail-land',
+          type: 'line',
+          source: 'trail',
+          filter: ['!', ['in', ['get', 'mode'], ['literal', ['ship', 'canoe']]]],
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': v('--route-sledge'), 'line-width': 2, 'line-dasharray': [1.5, 2] },
+        },
+      ],
+    };
+  }
+
+  // Densify a path in lon/lat so it bends with the globe when drawn on the fog canvas.
+  function densify(coords: LngLat[], stepDeg = 0.5): LngLat[] {
+    const out: LngLat[] = [coords[0]];
+    for (let i = 1; i < coords.length; i++) {
+      const [a, b] = [coords[i - 1], coords[i]];
+      const n = Math.ceil(Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1])) / stepDeg);
+      for (let k = 1; k <= n; k++) out.push([a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]);
+    }
+    return out;
+  }
+
+  function shipIcon(mode: string) {
+    if (mode === 'sledge' || mode === 'foot') {
+      return `<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="1.5"/><path d="M7 17h13c1.5 0 2-1 2-2M9 17l1-4h8l1 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+    }
+    return `<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="1.5"/><path d="M14 6v11M14 6l6 9h-6M7 18h14l-2 3H9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+  }
+
+  function init(root: HTMLElement) {
+    const payload = JSON.parse(root.querySelector<HTMLScriptElement>('.payload')!.textContent!) as {
+      route: RouteCollection;
+      turningPoints: TurningPoint[];
+      target: { name: string; coord: LngLat } | null;
+      outcome: Outcome;
+    };
+    const tl = buildTimeline(payload.route);
+    const tps = payload.turningPoints
+      .map((tp) => ({ ...tp, t: timeForDate(tl, parseDate(tp.date)), coord: tl.waypoints.get(tp.at)?.coord }))
+      .sort((a, b) => a.t - b.t);
+
+    const mapEl = root.querySelector<HTMLElement>('.map')!;
+    const fog = root.querySelector<HTMLCanvasElement>('.fog')!;
+    const ctx = fog.getContext('2d')!;
+    const dateEl = root.querySelector<HTMLElement>('.date-value')!;
+    const statusEl = root.querySelector<HTMLElement>('.date-status')!;
+    const card = root.querySelector<HTMLElement>('.card')!;
+    const playBtn = root.querySelector<HTMLButtonElement>('.play')!;
+    const followBtn = root.querySelector<HTMLButtonElement>('.follow')!;
+    const range = root.querySelector<HTMLInputElement>('input[type=range]')!;
+    const ticks = root.querySelector<HTMLElement>('.ticks')!;
+
+    const all = new LngLatBounds();
+    for (const s of tl.steps) for (const c of s.coords) all.extend(c);
+
+    const map = new MapLibre({
+      container: mapEl,
+      style: style(),
+      bounds: all,
+      fitBoundsOptions: { padding: 60 },
+      attributionControl: { compact: true, customAttribution: 'Coastlines: <a href="https://www.naturalearthdata.com/">Natural Earth</a>' },
+      renderWorldCopies: false,
+    });
+
+    // --- state ---
+    let t = 0;
+    let playing = false;
+    let follow = true;
+    let lastTick = 0;
+    let shownTp = -1;
+    let frame: Frame = frameAt(tl, 0);
+    let fogAlpha = 0.93;
+    let cameraStep = -1;
+
+    // --- markers ---
+    const ship = document.createElement('div');
+    ship.className = 'ship';
+    const shipMarker = new Marker({ element: ship }).setLngLat(frame.pos).addTo(map);
+    let shipMode = '';
+
+    // Place labels appear when the ship first gets there.
+    const placeMarkers: Array<{ el: HTMLElement; t: number }> = [];
+    const seen = new Set<string>();
+    const addPlace = (id: string, at: number) => {
+      const w = tl.waypoints.get(id)!;
+      const key = w.coord.join();
+      if (seen.has(key)) return;
+      seen.add(key);
+      const el = document.createElement('div');
+      el.className = 'place';
+      // MapLibre sets the marker's own opacity (globe occlusion), so fade an inner element.
+      el.innerHTML = `<span class="place-inner"><span class="place-dot"></span><span class="place-name"></span></span>`;
+      el.querySelector('.place-name')!.textContent = w.name;
+      new Marker({ element: el, anchor: 'left', offset: [-4, 0] }).setLngLat(w.coord).addTo(map);
+      placeMarkers.push({ el, t: at });
+    };
+    for (const s of tl.steps) {
+      if (s.kind !== 'move') continue;
+      if (s.leg === 0) addPlace(s.from!, 0);
+      addPlace(s.to!, s.t1);
+    }
+
+    let targetEl: HTMLElement | null = null;
+    if (payload.target) {
+      targetEl = document.createElement('div');
+      targetEl.className = 'target';
+      targetEl.innerHTML = `<span class="target-ring"></span><span class="target-name"></span>`;
+      targetEl.querySelector('.target-name')!.textContent = `Goal: ${payload.target.name}`;
+      new Marker({ element: targetEl, anchor: 'left', offset: [-9, 0] }).setLngLat(payload.target.coord).addTo(map);
+    }
+
+    tps.forEach((tp, i) => {
+      if (!tp.coord) return;
+      const tick = document.createElement('button');
+      tick.type = 'button';
+      tick.className = 'tick';
+      tick.style.left = `${(tp.t / tl.duration) * 100}%`;
+      tick.title = tp.title;
+      tick.setAttribute('aria-label', `Jump to: ${tp.title}`);
+      tick.addEventListener('click', () => {
+        pause();
+        seek(tp.t);
+        showCard(i);
+      });
+      ticks.append(tick);
+    });
+
+    // --- drawing ---
+    function drawFog() {
+      const { clientWidth: w, clientHeight: h } = mapEl;
+      const dpr = devicePixelRatio || 1;
+      if (fog.width !== w * dpr || fog.height !== h * dpr) {
+        fog.width = w * dpr;
+        fog.height = h * dpr;
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = FOG.replace('ALPHA', String(fogAlpha));
+      ctx.fillRect(0, 0, w, h);
+      if (fogAlpha <= 0) return;
+
+      // Pixels for REVEAL_KM at the ship's latitude.
+      const p0 = map.project(frame.pos);
+      const p1 = map.project([frame.pos[0], frame.pos[1] + REVEAL_KM / 111]);
+      const radius = Math.max(9, Math.hypot(p1.x - p0.x, p1.y - p0.y));
+
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      const paths = frame.trail.map((leg) => densify(leg.coords).map((c) => map.project(c)));
+      if (!paths.length) paths.push([p0]);
+      for (const [scale, alpha] of [
+        [2, 0.25],
+        [1.5, 0.35],
+        [1, 1],
+      ]) {
+        // Soft edge: the explored corridor fades into the unknown.
+        ctx.filter = `blur(${Math.min(24, Math.round(radius * 0.25 * scale))}px)`;
+        ctx.strokeStyle = `rgba(0,0,0,${alpha})`;
+        ctx.fillStyle = `rgba(0,0,0,${alpha})`;
+        ctx.lineWidth = radius * scale;
+        for (const path of paths) {
+          ctx.beginPath();
+          path.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.arc(p0.x, p0.y, (radius * scale) / 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.filter = 'none';
+      // Keep the goal visible through the fog: it is what they were aiming for.
+      if (payload.target) {
+        const g = map.project(payload.target.coord);
+        ctx.fillStyle = 'rgba(0,0,0,0.6)';
+        ctx.beginPath();
+        ctx.arc(g.x, g.y, 26, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function render() {
+      frame = frameAt(tl, t);
+      const trailSource = map.getSource<GeoJSONSource>('trail');
+      trailSource?.setData({
+        type: 'FeatureCollection',
+        features: frame.trail.map((leg) => ({
+          type: 'Feature',
+          properties: { mode: leg.mode },
+          geometry: { type: 'LineString', coordinates: leg.coords },
+        })),
+      });
+      shipMarker.setLngLat(frame.pos);
+      const mode = frame.step.mode ?? 'ship';
+      if (mode !== shipMode) {
+        ship.innerHTML = shipIcon(mode);
+        ship.dataset.mode = mode;
+        shipMode = mode;
+      }
+      dateEl.textContent = fmtDate.format(new Date(frame.date));
+      statusEl.textContent = statusFor(frame);
+      range.value = String(Math.round((t / tl.duration) * 1000));
+      for (const p of placeMarkers) p.el.classList.toggle('visible', t >= p.t - 1);
+      const done = t >= tl.duration;
+      root.classList.toggle('done', done);
+      targetEl?.classList.toggle('reached', done && payload.outcome === 'reached');
+      fogAlpha = done ? 0.45 : 0.93;
+      drawFog();
+      if (follow) moveCamera();
+    }
+
+    function statusFor(f: Frame) {
+      const s = f.step;
+      if (t >= tl.duration) return 'Journey’s end';
+      if (t === 0) return 'Setting out';
+      if (s.kind === 'stay') {
+        const w = tl.waypoints.get(s.at!)!;
+        const days = (s.d1 - s.d0) / 86_400_000;
+        const name = w.name.split(',')[0];
+        return days > 90 ? `Wintering at ${name}` : `At ${name}`;
+      }
+      if (s.mode === 'sledge') return 'By dog sled';
+      if (s.mode === 'foot') return 'On foot';
+      if (s.mode === 'canoe') return 'By canoe';
+      if (s.mode === 'rail') return 'By rail';
+      return 'Under sail';
+    }
+
+    function moveCamera() {
+      // Frame the current leg together with where it ends; for a stay, the next leg.
+      let i = frame.stepIndex;
+      if (tl.steps[i].kind === 'stay' && i + 1 < tl.steps.length) i++;
+      if (i === cameraStep) return;
+      cameraStep = i;
+      const step = tl.steps[i];
+      const b = new LngLatBounds();
+      for (const c of step.coords) b.extend(c);
+      // On wide screens the story card sits bottom right: keep the route clear of it.
+      const wide = mapEl.clientWidth > 760;
+      map.fitBounds(b, {
+        // On narrow screens the card covers the lower part of the map instead.
+        padding: wide
+          ? { top: 90, bottom: 110, left: 60, right: 420 }
+          : { top: 80, bottom: Math.round(mapEl.clientHeight * 0.5), left: 40, right: 40 },
+        maxZoom: 6,
+        duration: reducedMotion ? 0 : 1600,
+        essential: false,
+      });
+    }
+
+    // --- playback ---
+    function seek(to: number) {
+      t = Math.min(Math.max(to, 0), tl.duration);
+      shownTp = tps.findLastIndex((tp) => tp.t <= t + 0.5);
+      render();
+    }
+
+    function tick(now: number) {
+      if (!playing) return;
+      const dt = Math.min(now - lastTick, 100);
+      lastTick = now;
+      let next = t + dt;
+      const tpIndex = tps.findIndex((tp, i) => i > shownTp && tp.t > t && tp.t <= next);
+      if (tpIndex >= 0) {
+        next = tps[tpIndex].t;
+        t = next;
+        render();
+        pause();
+        showCard(tpIndex);
+        return;
+      }
+      t = next;
+      render();
+      if (t >= tl.duration) {
+        pause();
+        return;
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function play() {
+      if (t >= tl.duration) seek(0);
+      hideCard();
+      playing = true;
+      root.classList.add('playing');
+      playBtn.setAttribute('aria-label', 'Pause');
+      lastTick = performance.now();
+      requestAnimationFrame(tick);
+    }
+    function pause() {
+      playing = false;
+      root.classList.remove('playing');
+      playBtn.setAttribute('aria-label', 'Play');
+    }
+
+    function showCard(i: number) {
+      shownTp = i;
+      const tp = tps[i];
+      card.querySelector('.card-date')!.textContent = (tp.approx ? 'c. ' : '') + fmtDate.format(new Date(parseDate(tp.date)));
+      card.querySelector('.card-title')!.textContent = tp.title;
+      card.querySelector('.card-text')!.textContent = tp.text;
+      card.querySelector<HTMLButtonElement>('.card-continue')!.textContent = t >= tl.duration ? 'See it again ↺' : 'Continue ▸';
+      card.hidden = false;
+      root.dispatchEvent(new CustomEvent('turningpoint', { detail: { index: i }, bubbles: true }));
+    }
+    function hideCard() {
+      card.hidden = true;
+    }
+
+    playBtn.addEventListener('click', () => (playing ? pause() : play()));
+    card.querySelector('.card-continue')!.addEventListener('click', play);
+    range.addEventListener('input', () => {
+      pause();
+      hideCard();
+      seek((Number(range.value) / 1000) * tl.duration);
+    });
+    followBtn.addEventListener('click', () => {
+      follow = true;
+      followBtn.hidden = true;
+      cameraStep = -1;
+      moveCamera();
+    });
+    // A person moving the map takes over the camera until they ask for it back.
+    for (const ev of ['dragstart', 'wheel', 'touchstart'] as const) {
+      map.on(ev, (e: any) => {
+        if (!e.originalEvent) return;
+        follow = false;
+        followBtn.hidden = false;
+      });
+    }
+    root.addEventListener('keydown', (e) => {
+      if (e.key === ' ' && !(e.target instanceof HTMLInputElement) && !(e.target instanceof HTMLButtonElement)) {
+        e.preventDefault();
+        playing ? pause() : play();
+      }
+    });
+
+    map.on('render', drawFog);
+    map.on('load', () => {
+      render();
+      // Opening card: the departure.
+      if (tps.length && tps[0].t === 0) showCard(0);
+    });
+    new ResizeObserver(() => drawFog()).observe(mapEl);
+  }
+
+  document.querySelectorAll<HTMLElement>('.journey-map').forEach(init);
+</script>
+
+<style is:global>
+  .journey-map {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    overflow: hidden;
+    background: var(--paper);
+  }
+  .journey-map .map {
+    position: absolute;
+    inset: 0;
+  }
+  .journey-map .fog {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .journey-map .maplibregl-marker {
+    z-index: 2;
+  }
+  .journey-map .maplibregl-ctrl-attrib {
+    z-index: 3;
+    font-family: var(--sans);
+    font-size: 11px;
+  }
+
+  .journey-map .ship {
+    width: 30px;
+    height: 30px;
+    color: var(--route);
+    filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.25));
+  }
+  .journey-map .ship[data-mode='sledge'],
+  .journey-map .ship[data-mode='foot'] {
+    color: var(--route-sledge);
+  }
+  .journey-map .ship svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .journey-map .place {
+    pointer-events: none;
+  }
+  .journey-map .place-inner {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0;
+    transition: opacity 0.6s;
+    font-family: var(--sans);
+    font-size: 11.5px;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .journey-map .place.visible .place-inner {
+    opacity: 1;
+  }
+  .journey-map .place-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+  }
+  .journey-map .place-name {
+    text-shadow: 0 0 3px var(--paper), 0 0 3px var(--paper), 0 0 2px var(--paper);
+  }
+
+  .journey-map .target {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    pointer-events: none;
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-style: italic;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .journey-map .target-ring {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px dashed var(--ink-soft);
+  }
+  .journey-map .target.reached .target-ring {
+    border: 2px solid var(--reached);
+    background: color-mix(in srgb, var(--reached) 35%, transparent);
+  }
+  .journey-map .target.reached {
+    color: var(--reached);
+  }
+
+  .journey-map .hud {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    text-align: center;
+    pointer-events: none;
+  }
+  .journey-map .date-value {
+    display: block;
+    font-size: 1.6rem;
+    font-variant-numeric: oldstyle-nums;
+    text-shadow: 0 0 6px var(--paper), 0 0 6px var(--paper);
+  }
+  .journey-map .date-status {
+    display: block;
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-shadow: 0 0 4px var(--paper), 0 0 4px var(--paper);
+  }
+
+  .journey-map .card {
+    position: absolute;
+    z-index: 5;
+    right: 20px;
+    bottom: 84px;
+    width: min(360px, calc(100% - 40px));
+    padding: 18px 20px 16px;
+    background: #fffdf8;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgb(43 38 32 / 0.15);
+  }
+  .journey-map .card[hidden] {
+    display: none;
+  }
+  .journey-map .card-title {
+    font-size: 1.25rem;
+    margin: 4px 0 8px;
+  }
+  .journey-map .card-text {
+    margin: 0 0 14px;
+    font-size: 0.95rem;
+  }
+  .journey-map .card-continue {
+    border: 0;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 7px 14px;
+    border-radius: 3px;
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+
+  .journey-map .controls {
+    position: absolute;
+    z-index: 4;
+    left: 16px;
+    right: 16px;
+    bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 14px 8px 8px;
+    background: rgb(255 253 248 / 0.9);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    backdrop-filter: blur(4px);
+  }
+  .journey-map .play {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    cursor: pointer;
+  }
+  .journey-map .play svg {
+    width: 16px;
+    height: 16px;
+  }
+  .journey-map .icon-pause,
+  .journey-map.playing .icon-play {
+    display: none;
+  }
+  .journey-map.playing .icon-pause {
+    display: block;
+  }
+  .journey-map .scrub {
+    position: relative;
+    flex: 1;
+    height: 38px;
+    display: flex;
+    align-items: center;
+  }
+  .journey-map .scrub input {
+    width: 100%;
+    margin: 0;
+    accent-color: var(--route);
+  }
+  .journey-map .ticks {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .journey-map .tick {
+    position: absolute;
+    top: 3px;
+    width: 9px;
+    height: 9px;
+    margin-left: -4.5px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1.5px solid var(--route);
+    background: #fffdf8;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .journey-map .follow {
+    flex: none;
+    border: 1px solid var(--rule);
+    background: #fffdf8;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+
+  @media (max-width: 640px) {
+    .journey-map .hud {
+      left: auto;
+      right: 14px;
+      transform: none;
+      text-align: right;
+    }
+    .journey-map .card {
+      right: 12px;
+      left: 12px;
+      width: auto;
+      bottom: 86px;
+      max-height: 62%;
+      overflow-y: auto;
+      padding: 12px 14px;
+    }
+    .journey-map .card-title {
+      font-size: 1.05rem;
+      margin: 2px 0 4px;
+    }
+    .journey-map .card-text {
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+    .journey-map .controls {
+      bottom: 30px;
+    }
+    .journey-map .date-value {
+      font-size: 1.2rem;
+    }
+  }
+</style>

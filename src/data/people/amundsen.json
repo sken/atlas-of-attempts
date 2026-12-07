@@ -1,0 +1,116 @@
+{
+  "id": "amundsen",
+  "name": "Roald Amundsen",
+  "lived": "1872–1928",
+  "nationality": "Norwegian",
+  "journeys": [
+    {
+      "id": "gjoa-1903",
+      "title": "The Gjøa and the Northwest Passage",
+      "years": "1903–1906",
+      "vessel": "Gjøa, a 47-ton herring sloop with a 13 hp paraffin engine and a crew of seven",
+      "route": "amundsen-gjoa",
+      "summary": "For more than three centuries, ships tried to sail across the top of North America from the Atlantic to the Pacific. Most turned back; Franklin's 129 men never came home. Amundsen went with the smallest ship and crew anyone had tried, and he made it.",
+      "goal": {
+        "official": "Find the North Magnetic Pole and make two years of magnetic observations near it.",
+        "secret": "Be the first to sail the whole Northwest Passage. The science paid for the trip; the passage was what he wanted.",
+        "target": {
+          "name": "The Pacific",
+          "coord": [
+            -168.7,
+            65.9
+          ]
+        }
+      },
+      "outcome": {
+        "status": "reached",
+        "text": "First ship to sail through the Northwest Passage, Atlantic to Pacific, arriving at Nome on 31 August 1906.",
+        "foundInstead": "The North Magnetic Pole doesn't stay put: it had moved since James Clark Ross located it in 1831. And from the Netsilik Inuit at Gjøa Haven he learned fur clothing, dog driving and snow houses, which he took to the South Pole five years later."
+      },
+      "turningPoints": [
+        {
+          "date": "1903-06-16",
+          "at": "kristiania",
+          "title": "Leaving at midnight",
+          "text": "The Gjøa slipped out of Kristiania at midnight in pouring rain. One of Amundsen's creditors was threatening to have the ship seized, so they didn't wait for morning."
+        },
+        {
+          "date": "1903-08-22",
+          "at": "beechey",
+          "title": "Franklin's last winter camp",
+          "text": "Beechey Island, where Franklin's expedition spent the winter of 1845–46 before it vanished. Three of his men are buried here. Amundsen stopped to take magnetic readings, then turned south into Peel Sound, the way Franklin had gone."
+        },
+        {
+          "date": "1903-09-01",
+          "at": "matty",
+          "title": "Fire, then a reef",
+          "text": "First a fire in the engine room, put out just in time. Then the Gjøa ran onto a reef near Matty Island in a gale. The crew threw deck cargo overboard and the waves lifted her over the reef.",
+          "approx": true
+        },
+        {
+          "date": "1903-09-09",
+          "at": "gjoahavn",
+          "title": "“The finest little harbour in the world”",
+          "text": "A sheltered bay on King William Island. They stayed nearly two years, taking magnetic readings, sledging towards the pole, and living alongside the Netsilik Inuit, who taught them how to live in the cold.",
+          "approx": true
+        },
+        {
+          "date": "1905-08-26",
+          "at": "hansson",
+          "title": "“Vessel in sight!”",
+          "text": "A sail to the west: the Charles Hansson, a whaler from San Francisco that had come in from the Pacific. Seeing her meant the way ahead was open water. Amundsen wrote that the North West Passage was done.",
+          "approx": true
+        },
+        {
+          "date": "1905-12-05",
+          "at": "eagle",
+          "title": "Telling the world",
+          "text": "Ice stopped the Gjøa at King Point for a third winter. Amundsen went inland by dog sled to the telegraph at Eagle City, Alaska, roughly 800 km, and wired the news home.",
+          "approx": true
+        },
+        {
+          "date": "1906-08-31",
+          "at": "nome",
+          "title": "Nome",
+          "text": "Three years and two months after leaving Kristiania, the Gjøa came into Nome on the Bering Sea. The Northwest Passage had finally been sailed, Atlantic to Pacific."
+        }
+      ],
+      "attemptOf": {
+        "goal": "northwest-passage",
+        "earlier": [
+          {
+            "who": "Martin Frobisher",
+            "year": 1576,
+            "outcome": "failed"
+          },
+          {
+            "who": "Henry Hudson",
+            "year": 1610,
+            "outcome": "lost"
+          },
+          {
+            "who": "William Baffin",
+            "year": 1616,
+            "outcome": "failed"
+          },
+          {
+            "who": "William Edward Parry",
+            "year": 1819,
+            "outcome": "partly"
+          },
+          {
+            "who": "John Franklin",
+            "year": 1845,
+            "outcome": "lost"
+          },
+          {
+            "who": "Robert McClure",
+            "year": 1850,
+            "outcome": "partly",
+            "note": "Crossed partly on foot over the ice; his ship stayed behind."
+          }
+        ]
+      }
+    }
+  ]
+}

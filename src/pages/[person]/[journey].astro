@@ -1,0 +1,281 @@
+---
+import Base from '../../layouts/Base.astro';
+import JourneyMap from '../../components/JourneyMap.astro';
+import { people, getRoute, outcomeLabel, type Journey, type Person } from '../../lib/data';
+import type { WaypointProps } from '../../lib/timeline';
+
+export function getStaticPaths() {
+  return people.flatMap((person) =>
+    person.journeys.map((journey) => ({
+      params: { person: person.id, journey: journey.id },
+      props: { person, journey },
+    })),
+  );
+}
+
+interface Props {
+  person: Person;
+  journey: Journey;
+}
+const { person, journey } = Astro.props;
+const route = getRoute(journey.route);
+const waypoints = route.features
+  .filter((f) => f.properties.kind === 'waypoint')
+  .map((f) => f.properties as WaypointProps);
+
+const fmt = (d: string) =>
+  new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(
+    new Date(`${d}T12:00:00Z`),
+  );
+const sources = [...new Set(waypoints.map((w) => w.source))];
+const hasSchematic = route.features.some((f) => f.properties.kind === 'leg' && f.properties.schematic);
+---
+
+<Base title={`${person.name}: ${journey.title}`} description={journey.summary}>
+  <div class="page">
+    <section class="stage">
+      <a class="home" href="/">Atlas of Attempts</a>
+      <JourneyMap person={person} journey={journey} route={route} />
+    </section>
+
+    <article class="story">
+      <header>
+        <p class="eyebrow">{person.name} · {journey.years}</p>
+        <h1>{journey.title}</h1>
+        {journey.vessel && <p class="vessel">{journey.vessel}</p>}
+      </header>
+
+      <p class="summary">{journey.summary}</p>
+
+      <section class="goal">
+        <h2 class="eyebrow">Set out to</h2>
+        <p>{journey.goal.official}</p>
+        {
+          journey.goal.secret && (
+            <>
+              <h2 class="eyebrow">…and really wanted to</h2>
+              <p>{journey.goal.secret}</p>
+            </>
+          )
+        }
+      </section>
+
+      <section class="result">
+        <h2 class="eyebrow">Actually</h2>
+        <p class={`outcome outcome-${journey.outcome.status}`}>{outcomeLabel[journey.outcome.status]}</p>
+        <p>{journey.outcome.text}</p>
+        {
+          journey.outcome.foundInstead && (
+            <>
+              <h2 class="eyebrow">Found along the way</h2>
+              <p>{journey.outcome.foundInstead}</p>
+            </>
+          )
+        }
+      </section>
+
+      {
+        journey.attemptOf?.earlier && (
+          <section class="attempts">
+            <h2 class="eyebrow">Earlier attempts</h2>
+            <ol>
+              {journey.attemptOf.earlier.map((a) => (
+                <li>
+                  <span class="year">{a.year}</span>
+                  <span class="who">{a.who}</span>
+                  <span class={`outcome outcome-${a.outcome}`}>{outcomeLabel[a.outcome]}</span>
+                  {a.note && <span class="note">{a.note}</span>}
+                </li>
+              ))}
+              <li class="this">
+                <span class="year">{journey.years.slice(0, 4)}</span>
+                <span class="who">{person.name}</span>
+                <span class={`outcome outcome-${journey.outcome.status}`}>{outcomeLabel[journey.outcome.status]}</span>
+              </li>
+            </ol>
+          </section>
+        )
+      }
+
+      <section class="method">
+        <h2 class="eyebrow">How this map was made</h2>
+        <p>
+          There is no GPS track for a voyage in 1903. The route is a reconstruction: dated waypoints from the
+          expedition's own account, joined by paths that follow the real channels and coastlines. Between waypoints,
+          the ship's position on any given day is an estimate. Dates marked <abbr title="circa">c.</abbr> are
+          approximate and still to be checked against the sources.
+        </p>
+        <p class="legend">
+          <span class="key key-ship"></span> by ship <span class="key key-land"></span> overland
+          {hasSchematic && <span class="schematic">(overland paths are schematic: they join the endpoints, not the actual trail)</span>}
+        </p>
+        <table>
+          <thead>
+            <tr><th>Place</th><th>Date</th></tr>
+          </thead>
+          <tbody>
+            {
+              waypoints.map((w) => (
+                <tr>
+                  <td>{w.name}</td>
+                  <td>
+                    {w.approx && 'c. '}
+                    {fmt(w.arrive)}
+                    {w.depart && w.depart !== w.arrive && <> – {fmt(w.depart)}</>}
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <h3 class="eyebrow">Sources</h3>
+        <ul class="sources">{sources.map((s) => <li>{s}</li>)}</ul>
+      </section>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(440px, 36vw);
+    min-height: 100vh;
+  }
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+  .home {
+    position: absolute;
+    z-index: 10;
+    top: 14px;
+    left: 16px;
+    font-size: 0.95rem;
+    font-style: italic;
+    text-decoration: none;
+  }
+  .story {
+    padding: 48px 36px 64px;
+    border-left: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  h1 {
+    font-size: 2.1rem;
+    margin: 6px 0 8px;
+  }
+  .vessel {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    font-style: italic;
+  }
+  .summary {
+    font-size: 1.08rem;
+    margin: 24px 0 28px;
+  }
+  section {
+    margin: 0 0 28px;
+  }
+  section h2,
+  section h3 {
+    margin: 18px 0 4px;
+  }
+  section p {
+    margin: 0 0 8px;
+  }
+  .result .outcome {
+    margin: 2px 0 6px;
+  }
+  .attempts ol {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    border-left: 1px solid var(--rule);
+  }
+  .attempts li {
+    display: grid;
+    grid-template-columns: 3.2em 1fr auto;
+    gap: 2px 10px;
+    padding: 5px 0 5px 12px;
+    font-size: 0.92rem;
+    align-items: baseline;
+  }
+  .attempts .year {
+    font-variant-numeric: oldstyle-nums;
+    color: var(--ink-soft);
+  }
+  .attempts .note {
+    grid-column: 2 / -1;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+  .attempts li.this {
+    font-weight: 600;
+  }
+  .method p {
+    font-size: 0.9rem;
+  }
+  .legend {
+    font-family: var(--sans);
+    font-size: 0.78rem !important;
+    color: var(--ink-soft);
+  }
+  .key {
+    display: inline-block;
+    width: 22px;
+    margin: 0 4px 3px 0;
+    vertical-align: middle;
+    border-top: 2.5px solid var(--route);
+  }
+  .key-land {
+    margin-left: 12px;
+    border-top: 2px dashed var(--route-sledge);
+  }
+  .schematic {
+    display: block;
+    margin-top: 2px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    margin: 10px 0 0;
+  }
+  th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--ink-soft);
+    border-bottom: 1px solid var(--rule);
+    padding: 4px 6px 4px 0;
+  }
+  td {
+    padding: 4px 6px 4px 0;
+    border-bottom: 1px solid var(--paper-deep);
+    vertical-align: top;
+  }
+  td:last-child {
+    white-space: nowrap;
+  }
+  .sources {
+    font-size: 0.85rem;
+    padding-left: 1.1em;
+    margin: 4px 0 0;
+  }
+
+  @media (max-width: 860px) {
+    .page {
+      display: block;
+    }
+    .stage {
+      position: relative;
+      height: 78vh;
+    }
+    .story {
+      border-left: 0;
+      border-top: 1px solid var(--rule);
+      padding: 32px 20px 48px;
+    }
+  }
+</style>

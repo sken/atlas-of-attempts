@@ -1,0 +1,98 @@
+// Builds the land layers the maps draw on, from Natural Earth (public domain).
+//
+//   node scripts/build-basemap.mjs [dir-with-raw-natural-earth-geojson]
+//
+// Without a directory, the raw files are downloaded to .cache/natural-earth.
+// Output (committed to the repo):
+//   public/basemap/land-10m-<region>.geojson  detailed coast for regions
+//                                        where routes thread narrow channels
+//   public/basemap/land-50m.geojson     the rest of the world, with those
+//                                        regions cut out so the coarse coast
+//                                        never covers a channel
+//   public/basemap/coast-*.geojson      the same split, as coastlines: the land
+//                                        polygons' outlines would also trace the
+//                                        cut edges
+// Together the land files cover all land once; the map draws them all.
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+
+const RAW = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/';
+const dir = resolve(process.argv[2] ?? '.cache/natural-earth');
+const out = resolve('public/basemap');
+mkdirSync(dir, { recursive: true });
+mkdirSync(out, { recursive: true });
+
+// Regions that need 10 m coastline detail. [west, south, east, north]
+const REGIONS = {
+  // Northwest Passage: Canadian Arctic Archipelago to Bering Strait
+  arctic: [-170, 60, -55, 80],
+  // Oslofjord and Skagerrak, where the Gjøa set out
+  oslofjord: [7, 57, 12, 60.5],
+};
+
+for (const f of [
+  'ne_50m_land', 'ne_10m_land', 'ne_10m_minor_islands',
+  'ne_50m_coastline', 'ne_10m_coastline', 'ne_10m_minor_islands_coastline',
+]) {
+  const p = join(dir, `${f}.geojson`);
+  if (existsSync(p)) continue;
+  console.log(`downloading ${f}`);
+  const res = await fetch(`${RAW}${f}.geojson`);
+  if (!res.ok) throw new Error(`${f}: HTTP ${res.status}`);
+  writeFileSync(p, Buffer.from(await res.arrayBuffer()));
+}
+
+const mapshaper = (args) =>
+  execFileSync('npx', ['mapshaper', ...args], { stdio: 'inherit' });
+
+// Cut each region out of the 50 m land as a rectangle.
+const holes = join(dir, 'region-boxes.geojson');
+writeFileSync(
+  holes,
+  JSON.stringify({
+    type: 'FeatureCollection',
+    features: Object.values(REGIONS).map(([w, s, e, n]) => ({
+      type: 'Feature',
+      properties: {},
+      geometry: { type: 'Polygon', coordinates: [[[w, s], [e, s], [e, n], [w, n], [w, s]]] },
+    })),
+  }),
+);
+mapshaper([
+  join(dir, 'ne_50m_land.geojson'),
+  '-filter-fields', '', '-explode',
+  '-erase', holes,
+  '-o', join(out, 'land-50m.geojson'), 'precision=0.001', 'geojson-type=FeatureCollection',
+]);
+
+mapshaper([
+  join(dir, 'ne_50m_coastline.geojson'),
+  '-filter-fields', '',
+  '-erase', holes,
+  '-o', join(out, 'coast-50m.geojson'), 'precision=0.001', 'geojson-type=FeatureCollection',
+]);
+
+for (const [name, bbox] of Object.entries(REGIONS)) {
+  mapshaper([
+    '-i', join(dir, 'ne_10m_coastline.geojson'), join(dir, 'ne_10m_minor_islands_coastline.geojson'),
+    'combine-files',
+    '-merge-layers', 'force',
+    '-clip', `bbox=${bbox.join(',')}`,
+    '-filter-fields', '',
+    '-simplify', 'interval=150',
+    '-o', join(out, `coast-10m-${name}.geojson`), 'precision=0.0005', 'geojson-type=FeatureCollection',
+  ]);
+}
+
+for (const [name, bbox] of Object.entries(REGIONS)) {
+  mapshaper([
+    '-i', join(dir, 'ne_10m_land.geojson'), join(dir, 'ne_10m_minor_islands.geojson'),
+    'combine-files',
+    '-merge-layers', 'force',
+    '-clip', `bbox=${bbox.join(',')}`,
+    '-filter-fields', '', '-explode',
+    '-simplify', 'interval=150', 'keep-shapes',
+    '-o', join(out, `land-10m-${name}.geojson`), 'precision=0.0005', 'geojson-type=FeatureCollection',
+  ]);
+}

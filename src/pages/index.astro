@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import { people, outcomeLabel } from '../lib/data';
+
+const live = people.flatMap((p) => p.journeys.map((j) => ({ person: p, journey: j })));
+// Stories on the way. Each moves to the live list once its route data is in src/data.
+const upcoming = [
+  { name: 'John Muir', title: 'Failed young, made it at 73', years: '1867 · 1911–12' },
+  { name: 'Alexander von Humboldt', title: 'Up the Orinoco, and almost up Chimborazo', years: '1799–1804' },
+  { name: 'James Cook', title: 'The Endeavour and the southern continent that wasn’t there', years: '1768–71' },
+];
+---
+
+<Base>
+  <main>
+    <header class="hero">
+      <h1>Atlas of Attempts</h1>
+      <p class="tagline">Where explorers set out to go — and where they actually went.</p>
+      <p class="intro">
+        Every expedition was an attempt at something. Each story here has a goal, a route and an outcome, and the map
+        shows how close they got.
+      </p>
+    </header>
+
+    <section>
+      <h2 class="eyebrow">Stories</h2>
+      <ul class="stories">
+        {
+          live.map(({ person, journey }) => (
+            <li>
+              <a href={`/${person.id}/${journey.id}/`} class="story">
+                <span class="eyebrow">
+                  {person.name} · {journey.years}
+                </span>
+                <span class="title">{journey.title}</span>
+                <span class={`outcome outcome-${journey.outcome.status}`}>{outcomeLabel[journey.outcome.status]}</span>
+              </a>
+            </li>
+          ))
+        }
+        {
+          upcoming.map((u) => (
+            <li>
+              <div class="story soon">
+                <span class="eyebrow">
+                  {u.name} · {u.years}
+                </span>
+                <span class="title">{u.title}</span>
+                <span class="eyebrow">In preparation</span>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </main>
+</Base>
+
+<style>
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 72px 24px 96px;
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 7vw, 3.6rem);
+    font-style: italic;
+  }
+  .tagline {
+    font-size: 1.3rem;
+    margin: 10px 0 18px;
+  }
+  .intro {
+    color: var(--ink-soft);
+    max-width: 34em;
+    margin: 0 0 56px;
+  }
+  .stories {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0;
+    border-top: 1px solid var(--rule);
+  }
+  .story {
+    display: grid;
+    gap: 4px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none;
+  }
+  .story .title {
+    font-size: 1.45rem;
+  }
+  a.story:hover .title {
+    color: var(--route);
+  }
+  .soon .title {
+    color: var(--ink-soft);
+  }
+</style>

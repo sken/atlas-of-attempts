@@ -1,1 +1,55 @@
-# atlas-of-attempts
+# Atlas of Attempts
+
+*Where explorers set out to go — and where they actually went.*
+
+Famous expeditions told through animated maps: each journey has a goal, a route
+and an outcome. Built with Astro and MapLibre GL JS, hosted on Cloudflare Workers.
+See `CLAUDE.md` for the project brief and data model.
+
+## Run
+
+```sh
+npm install
+npm run dev            # http://localhost:4321
+npm run build          # checks routes, then builds to dist/
+npm run preview        # serves dist/ with wrangler, like production
+npm run deploy         # build + wrangler deploy (needs Cloudflare login)
+```
+
+## Layout
+
+| Path | What |
+| --- | --- |
+| `src/data/people/*.json` | People and their journeys: goal, outcome, turning points, earlier attempts |
+| `src/data/routes/*.geojson` | Routes: `waypoint` points (dates, source) and `leg` lines (mode) between them |
+| `src/lib/timeline.ts` | Turns a route into an animation timeline (real dates vs. screen time) |
+| `src/components/JourneyMap.astro` | The animated map: globe, fog of the unexplored, ship, turning-point cards |
+| `public/basemap/` | Natural Earth land and coastlines (generated, see below) |
+| `scripts/check-routes.mjs` | Validates routes; runs before every build |
+| `scripts/build-basemap.mjs` | Regenerates `public/basemap/` from Natural Earth |
+
+## Route data
+
+A route is a GeoJSON FeatureCollection with two kinds of feature:
+
+- **waypoint** (Point): `id`, `name`, `arrive`, optional `depart` (a stay, e.g. a
+  wintering), `approx` when the date still needs checking, and `source`.
+- **leg** (LineString): `from` and `to` waypoint ids and `mode`
+  (`ship | foot | canoe | sledge | rail`). Its first and last vertices sit on
+  those waypoints; the vertices between follow real channels and coastlines.
+  `schematic: true` marks an overland line that only joins the endpoints.
+
+`npm run check:routes` fails the build if legs don't chain, dates run backwards,
+a waypoint has no source, or a ship/canoe leg crosses land. Land is the same
+Natural Earth data the map draws: 10 m coastline in regions where routes thread
+narrow channels (`REGIONS` in `build-basemap.mjs`), 50 m elsewhere. A new story
+in a new narrow-water area should add a region there and re-run `npm run basemap`.
+
+## Status
+
+- Amundsen, Gjøa, 1903–06: live. Dates marked `approx` in
+  `src/data/routes/amundsen-gjoa.geojson` (Godhavn, Dalrymple Rock, Matty Island,
+  Gjøa Haven arrival, the Charles Hansson meeting, King Point, Eagle City, Herschel
+  Island) still need checking against Amundsen's *The North West Passage* (1908).
+  The King Point – Eagle City sledge line is schematic.
+- Muir, Humboldt, Cook: listed on the home page as in preparation.
