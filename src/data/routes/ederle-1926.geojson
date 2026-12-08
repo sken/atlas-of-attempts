@@ -1,0 +1,355 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "gris-nez",
+    "name": "Cap Gris-Nez",
+    "arrive": "1926-08-06T07:05",
+    "approx": false,
+    "source": "harpman-1926",
+    "note": "Left the beach on the Boulogne side of the cape at 7.05 am, French summer time (the same clock as British summer time)."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.583,
+     50.866
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "two-miles",
+    "name": "Two miles out",
+    "arrive": "1926-08-06T07:50",
+    "approx": false,
+    "source": "harpman-1926",
+    "note": "More than two miles from Gris-Nez in 45 minutes. Position estimated from the distances in the report."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.555,
+     50.89
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "nine-am",
+    "name": "On course to the north-west",
+    "arrive": "1926-08-06T09:00",
+    "approx": false,
+    "source": "harpman-1926",
+    "note": "On a direct course three and a half miles from the Gris-Nez coast to the north-west. Position estimated from the distances in the report."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.525,
+     50.905
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "midchannel",
+    "name": "Mid-channel",
+    "arrive": "1926-08-06T12:05",
+    "approx": false,
+    "source": "harpman-1926",
+    "note": "About 13 miles swum, ten and a half miles from the French coast. Position estimated from the distances in the report."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.42,
+     50.98
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "varne",
+    "name": "Near the Varne buoy",
+    "arrive": "1926-08-06T15:00",
+    "approx": false,
+    "source": "harpman-1926",
+    "note": "Struggling to reach and pass the Varne buoy, where many swimmers had given up. Position estimated."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.43,
+     51.02
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "goodwin-sighted",
+    "name": "Goodwin light in sight",
+    "arrive": "1926-08-06T15:35",
+    "approx": false,
+    "source": "harpman-1926",
+    "note": "East Goodwin light to the north-north-east; the nearest English land, St Margaret’s Hope, five and a half miles away. Position estimated from those bearings."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.46,
+     51.06
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "storm",
+    "name": "The storm at its worst",
+    "arrive": "1926-08-06T18:05",
+    "approx": false,
+    "source": "harpman-1926",
+    "note": "The flood tide carried her north, east of her planned course towards Dover. Position estimated."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.47,
+     51.12
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "come-out",
+    "name": "“Gertie, you must come out!”",
+    "arrive": "1926-08-06T19:11",
+    "approx": false,
+    "source": "harpman-1926",
+    "note": "Off the south end of the Goodwin Sands. Position estimated."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.46,
+     51.16
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "kingsdown",
+    "name": "Kingsdown beach",
+    "arrive": "1926-08-06T21:39",
+    "approx": false,
+    "source": [
+     "star-1926",
+     "wiki-ederle"
+    ],
+    "note": "Waded ashore at 9.39 pm, between St Margaret’s Bay and Deal. A plaque at Oldstairs Bay marks the spot."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.412,
+     51.18
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "gris-nez",
+    "to": "two-miles",
+    "mode": "swim"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      1.583,
+      50.866
+     ],
+     [
+      1.555,
+      50.89
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "two-miles",
+    "to": "nine-am",
+    "mode": "swim"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      1.555,
+      50.89
+     ],
+     [
+      1.525,
+      50.905
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "nine-am",
+    "to": "midchannel",
+    "mode": "swim"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      1.525,
+      50.905
+     ],
+     [
+      1.42,
+      50.98
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "midchannel",
+    "to": "varne",
+    "mode": "swim"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      1.42,
+      50.98
+     ],
+     [
+      1.43,
+      51.02
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "varne",
+    "to": "goodwin-sighted",
+    "mode": "swim"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      1.43,
+      51.02
+     ],
+     [
+      1.46,
+      51.06
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "goodwin-sighted",
+    "to": "storm",
+    "mode": "swim"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      1.46,
+      51.06
+     ],
+     [
+      1.47,
+      51.12
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "storm",
+    "to": "come-out",
+    "mode": "swim"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      1.47,
+      51.12
+     ],
+     [
+      1.46,
+      51.16
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "come-out",
+    "to": "kingsdown",
+    "mode": "swim"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      1.46,
+      51.16
+     ],
+     [
+      1.412,
+      51.18
+     ]
+    ]
+   }
+  }
+ ]
+}

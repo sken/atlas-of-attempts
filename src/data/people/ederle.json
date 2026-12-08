@@ -1,0 +1,288 @@
+{
+  "id": "ederle",
+  "name": "Gertrude Ederle",
+  "lived": "1905–2003",
+  "born": "1905-10-23",
+  "nationality": "American swimmer, Olympic champion of 1924",
+  "journeys": [
+    {
+      "id": "first-attempt-1925",
+      "title": "Ederle: the first attempt",
+      "years": "1925",
+      "route": "ederle-1925",
+      "summary": "At 19, already an Olympic champion, Ederle set out from Cap Gris-Nez on a calm morning and made faster progress than any swimmer before her. Then the weather turned, and almost nine hours in she was pulled from the water.",
+      "category": "first-crossing",
+      "goal": {
+        "kind": "passage",
+        "official": "Be the first woman to swim the English Channel, from France to England.",
+        "target": {
+          "name": "Dover",
+          "coord": [
+            1.33,
+            51.11
+          ]
+        }
+      },
+      "funding": "private",
+      "party": {
+        "size": 1,
+        "source": "rutherford-1925",
+        "note": "Ederle, with her trainer Jabez Wolffe in a rowing boat and pacers who swam beside her for stretches."
+      },
+      "deaths": {
+        "count": 0,
+        "source": "rutherford-1925"
+      },
+      "outcome": {
+        "status": "failed",
+        "text": "Taken out of the water at 3.58 pm, about six and a half miles from the English coast. The reporter on the tug wrote that she was choking and seasick. Ederle bitterly disagreed with Wolffe’s decision, and some suspected he did not want her to succeed.",
+        "foundInstead": "She dropped Wolffe, found a new trainer in Bill Burgess, who had swum the Channel in 1911, and came back the next summer."
+      },
+      "sourceKind": "expedition-account",
+      "turningPoints": [
+        {
+          "date": "1925-08-18T07:12",
+          "at": "gris-nez",
+          "title": "A fast start",
+          "text": "Rowed through the rocks to the tip of the cape, she touched the French shore and set off at 24 strokes a minute.",
+          "quote": {
+            "text": "In full sight of the official observers, she touched the rocky headland of the French shore and then dropped into the water for a prompt and businesslike start.",
+            "source": "rutherford-1925",
+            "cite": "p. 2"
+          }
+        },
+        {
+          "date": "1925-08-18T12:10",
+          "at": "off-varne",
+          "title": "Ahead of every record",
+          "text": "By midday the flood tide had carried her far up the Strait. The experts on the tug began to talk of a record.",
+          "quote": {
+            "text": "At 12:10 in the afternoon, Miss Ederle’s position was 3 miles off the Varne buoy and only 11 miles from Dover.",
+            "source": "rutherford-1925",
+            "cite": "p. 2"
+          }
+        },
+        {
+          "date": "1925-08-18T13:10",
+          "at": "off-varne",
+          "approx": true,
+          "title": "The weather turns",
+          "text": "The sun went in, a cold wind came up the Channel and the water grew colder. Her pace fell to a mile and a half an hour.",
+          "quote": {
+            "text": "Shortly after 1 o’clock the sea became very rough.",
+            "source": "rutherford-1925",
+            "cite": "p. 2"
+          }
+        },
+        {
+          "date": "1925-08-18T15:58",
+          "at": "taken-out",
+          "title": "Pulled out",
+          "text": "Her trainer, Jabez Wolffe, sent the Egyptian swimmer Ishak Helmy to her and she was taken out of the water. Whether she really needed rescuing was argued about for the rest of her life.",
+          "quote": {
+            "text": "It had been evident for three or four minutes that Miss Ederle was in distress.",
+            "source": "rutherford-1925",
+            "cite": "p. 1"
+          }
+        }
+      ],
+      "attemptOf": {
+        "goal": "first-woman-channel-swim"
+      },
+      "sources": [
+        {
+          "id": "rutherford-1925",
+          "author": "Alec Rutherford",
+          "title": "“Miss Ederle collapses 6 miles from goal in Channel swim”, Evening Star (Washington), 18 August 1925",
+          "year": 1925,
+          "kind": "primary",
+          "publicDomain": true,
+          "url": "https://www.loc.gov/resource/sn83045462/1925-08-18/ed-1/?sp=1",
+          "parts": [
+            {
+              "label": "p. 1",
+              "url": "https://www.loc.gov/resource/sn83045462/1925-08-18/ed-1/?sp=1"
+            },
+            {
+              "label": "p. 2",
+              "url": "https://www.loc.gov/resource/sn83045462/1925-08-18/ed-1/?sp=2"
+            }
+          ],
+          "usedFor": "Radio report from the escort tug Morinie: times and positions through the day."
+        },
+        {
+          "id": "wiki-ederle",
+          "author": "Wikipedia",
+          "title": "Gertrude Ederle",
+          "kind": "secondary",
+          "url": "https://en.wikipedia.org/wiki/Gertrude_Ederle",
+          "usedFor": "Life, the dispute over the 1925 attempt, and where she came ashore."
+        }
+      ]
+    },
+    {
+      "id": "channel-1926",
+      "title": "Ederle: the first woman across the Channel",
+      "years": "1926",
+      "vessel": "Crawl stroke, with the tug Alsace alongside",
+      "route": "ederle-1926",
+      "summary": "A year after her failure, Ederle tried again. A storm blew up by midday and the tide pushed her far north of Dover; her trainer wanted her out. She refused, and walked ashore at Kingsdown 14½ hours after leaving France: the first woman to swim the Channel, nearly two hours faster than any man before her.",
+      "category": "first-crossing",
+      "goal": {
+        "kind": "passage",
+        "official": "Be the first woman to swim the English Channel, from France to England.",
+        "target": {
+          "name": "Dover",
+          "coord": [
+            1.33,
+            51.11
+          ]
+        }
+      },
+      "funding": "commercial",
+      "party": {
+        "size": 1,
+        "source": "harpman-1926",
+        "note": "Ederle swam alone; her sister Margaret, Ishak Helmy and her rival Lillian Cannon each swam beside her for a while."
+      },
+      "deaths": {
+        "count": 0,
+        "source": "harpman-1926"
+      },
+      "outcome": {
+        "status": "reached",
+        "text": "Came ashore at Kingsdown at 9.39 pm on 6 August 1926, after 14 hours 34 minutes. The best time before hers, by Enrique Tiraboschi in 1923, was 16 hours 33 minutes.",
+        "foundInstead": "Two million people lined her ticker-tape parade in New York. Her record stood until 1950. Deaf for most of her later life after childhood measles, she spent years teaching deaf children to swim."
+      },
+      "knownFor": [
+        "first",
+        "comeback"
+      ],
+      "sourceKind": "expedition-account",
+      "turningPoints": [
+        {
+          "date": "1926-08-06T07:05",
+          "at": "gris-nez",
+          "title": "Second try",
+          "text": "Greased with olive oil, lanolin, vaseline and lard, she waded in at sunrise. Her new trainer, Bill Burgess, kissed her on the cheek.",
+          "quote": {
+            "text": "A crimson sun rose over the dark waters as Trudie started her momentous swim.",
+            "source": "harpman-1926",
+            "cite": "p. 1"
+          }
+        },
+        {
+          "date": "1926-08-06T13:20",
+          "at": "midchannel",
+          "approx": true,
+          "title": "Storm",
+          "text": "By lunchtime the calm had gone. Burgess and the tug’s captain privately agreed that nobody could finish in such a sea.",
+          "quote": {
+            "text": "By 1:20 p.m. a wild wind was raging and the sea was rampant.",
+            "source": "harpman-1926",
+            "cite": "p. 2"
+          }
+        },
+        {
+          "date": "1926-08-06T16:30",
+          "at": "goodwin-sighted",
+          "approx": true,
+          "title": "Five more hours",
+          "text": "Treading water, she studied the chart held over the side and asked how long it would take. Burgess guessed five hours.",
+          "quote": {
+            "text": "You mean we maybe will reach it by 9 o’clock!",
+            "source": "harpman-1926",
+            "cite": "p. 2"
+          }
+        },
+        {
+          "date": "1926-08-06T18:05",
+          "at": "storm",
+          "title": "Take her out",
+          "text": "Waves were breaking over the tug. Burgess said he would no longer be responsible for her; only her father and sister wanted her to go on.",
+          "quote": {
+            "text": "suggested to Ederle and Margaret that it would be well to take Trudie out and abandon the attempt, but Margaret objected.",
+            "source": "harpman-1926",
+            "cite": "p. 2"
+          }
+        },
+        {
+          "date": "1926-08-06T19:11",
+          "at": "come-out",
+          "title": "“What for?”",
+          "text": "Someone on the tug lost patience and shouted at her to come out. She had no idea anyone thought she was in trouble.",
+          "quote": {
+            "text": "some one yelled “Gertie, you must come out!” Trudie looked up in amazement and said “what for?”",
+            "source": "harpman-1926",
+            "cite": "p. 2"
+          }
+        },
+        {
+          "date": "1926-08-06T21:39",
+          "at": "kingsdown",
+          "title": "Kingsdown",
+          "text": "With the tide turning in her favour, Burgess sent her slantwise across it to the beach. Flares lit the shore. Her first greeting in England was a request for her passport.",
+          "quote": {
+            "text": "I experienced an intoxicating feeling of elation as I swam under water through the heavy surf and found a footing in the beach sand.",
+            "source": "star-1926",
+            "cite": "p. 2"
+          }
+        }
+      ],
+      "attemptOf": {
+        "goal": "first-woman-channel-swim",
+        "previous": "ederle/first-attempt-1925"
+      },
+      "sources": [
+        {
+          "id": "harpman-1926",
+          "author": "Julia Harpman",
+          "title": "“Gertrude Ederle swims English Channel in record time”, Evening Star (Washington), 6 August 1926",
+          "year": 1926,
+          "kind": "primary",
+          "publicDomain": true,
+          "url": "https://www.loc.gov/resource/sn83045462/1926-08-06/ed-1/?sp=1",
+          "parts": [
+            {
+              "label": "p. 1",
+              "url": "https://www.loc.gov/resource/sn83045462/1926-08-06/ed-1/?sp=1"
+            },
+            {
+              "label": "p. 2",
+              "url": "https://www.loc.gov/resource/sn83045462/1926-08-06/ed-1/?sp=2"
+            }
+          ],
+          "usedFor": "Cabled from the escort tug Alsace: times and positions through the day."
+        },
+        {
+          "id": "star-1926",
+          "author": "Julia Harpman and Gertrude Ederle",
+          "title": "Reports from Dover, Evening Star (Washington), 7 August 1926, including Ederle’s own account",
+          "year": 1926,
+          "kind": "primary",
+          "publicDomain": true,
+          "url": "https://www.loc.gov/resource/sn83045462/1926-08-07/ed-1/?sp=1",
+          "parts": [
+            {
+              "label": "p. 1",
+              "url": "https://www.loc.gov/resource/sn83045462/1926-08-07/ed-1/?sp=1"
+            },
+            {
+              "label": "p. 2",
+              "url": "https://www.loc.gov/resource/sn83045462/1926-08-07/ed-1/?sp=2"
+            }
+          ],
+          "usedFor": "Start and landing times, the route the storm forced on her, and her own words."
+        },
+        {
+          "id": "wiki-ederle",
+          "author": "Wikipedia",
+          "title": "Gertrude Ederle",
+          "kind": "secondary",
+          "url": "https://en.wikipedia.org/wiki/Gertrude_Ederle",
+          "usedFor": "Life, the dispute over the 1925 attempt, and where she came ashore."
+        }
+      ]
+    }
+  ]
+}

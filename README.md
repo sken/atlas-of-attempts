@@ -91,4 +91,10 @@ in a new narrow-water area should add a region there and re-run `npm run basemap
   jellyfish and half-mile points are estimated between fixes. The first attempt's
   start time and the place he gave up are guesses (`approx`). A 10 m basemap
   covers the Strait of Dover.
+- Gertrude Ederle, Channel swims 1925 and 1926 (category *first crossings*): live.
+  Times are from the *Evening Star* (Washington) reports by Alec Rutherford (1925)
+  and Julia Harpman (1926), cabled from the escort tugs; Chronicling America at
+  loc.gov. Start 7.05 am at Cap Gris-Nez, ashore at Kingsdown 9.39 pm: 14 h 34 min
+  (other sources give 14 h 39 min). Positions are estimated from the distances and
+  bearings in the reports; where the 1925 attempt ended is a guess.
 - Cook: listed on the home page as in preparation.

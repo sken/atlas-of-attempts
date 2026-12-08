@@ -1,0 +1,191 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "gris-nez",
+    "name": "Cap Gris-Nez",
+    "arrive": "1925-08-18T07:12",
+    "approx": false,
+    "source": "rutherford-1925",
+    "note": "She touched the rocks at the tip of the cape and dropped into the water at 7.12 am."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.584,
+     50.871
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "three-miles",
+    "name": "Three miles out",
+    "arrive": "1925-08-18T08:12",
+    "approx": false,
+    "source": "rutherford-1925",
+    "note": "Three miles off shore at the end of the first hour. Position estimated from the distances in the report."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.545,
+     50.905
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "ten-miles",
+    "name": "Ten miles from Gris-Nez",
+    "arrive": "1925-08-18T10:45",
+    "approx": false,
+    "source": "rutherford-1925",
+    "note": "About 10 miles from Gris-Nez, pushed ahead by the flood tide. Position estimated from the distances in the report."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.46,
+     50.95
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "off-varne",
+    "name": "Three miles off the Varne buoy",
+    "arrive": "1925-08-18T12:10",
+    "approx": false,
+    "source": "rutherford-1925",
+    "note": "“3 miles off the Varne buoy and only 11 miles from Dover.” Position estimated from the distances in the report."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.43,
+     50.975
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "taken-out",
+    "name": "Where she was taken out",
+    "arrive": "1925-08-18T15:58",
+    "approx": false,
+    "source": [
+     "rutherford-1925",
+     "wiki-ederle"
+    ],
+    "note": "The report says only that she was within six and a half miles of the English coast; the place is a guess."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.37,
+     51.03
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "gris-nez",
+    "to": "three-miles",
+    "mode": "swim"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      1.584,
+      50.871
+     ],
+     [
+      1.545,
+      50.905
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "three-miles",
+    "to": "ten-miles",
+    "mode": "swim"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      1.545,
+      50.905
+     ],
+     [
+      1.46,
+      50.95
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "ten-miles",
+    "to": "off-varne",
+    "mode": "swim"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      1.46,
+      50.95
+     ],
+     [
+      1.43,
+      50.975
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "off-varne",
+    "to": "taken-out",
+    "mode": "swim"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      1.43,
+      50.975
+     ],
+     [
+      1.37,
+      51.03
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -89,6 +89,12 @@ linked by `attemptOf.goal` `first-channel-swim`. Swims are dated to the minute
 from the timed log in Randall, *Captain Webb* (1875). The first attempt's start
 time and where he gave up are not in any source we have read: both are `approx`
 and the map then shows dates without clock times.
+Gertrude Ederle, first woman to swim it, 6 Aug 1926, and her failed attempt of
+18 Aug 1925 (`attemptOf.goal` `first-woman-channel-swim`). Times and positions
+come from reports cabled from the escort tugs and printed in the *Evening Star*
+(Washington), read on the Library of Congress's Chronicling America. US newspapers
+from 1926 and earlier are public domain. Their OCR is noisy: check every quote
+against the page by eye.
 
 Routes are **reconstructions** from dated waypoints. There is no GPS data for
 historical voyages. Sea legs between waypoints should follow real channels and
