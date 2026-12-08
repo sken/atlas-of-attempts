@@ -210,7 +210,7 @@ const fmtDays = (d: number) => (d < 365 ? `${Math.round(d / 30.44)} months` : `$
 </Base>
 
 <script>
-  import { Map as MapLibre, LngLatBounds } from 'maplibre-gl';
+  import { Map as MapLibre } from 'maplibre-gl';
   import type { MapGeoJSONFeature } from 'maplibre-gl';
   import { chartStyle, cssVar, OVERVIEW } from '../lib/mapstyle';
 
@@ -270,9 +270,8 @@ const fmtDays = (d: number) => (d < 365 ? `${Math.round(d / 30.44)} months` : `$
     })),
   };
 
-  const all = new LngLatBounds();
-  for (const s of stories) all.extend([s.bounds[0], s.bounds[1]]).extend([s.bounds[2], s.bounds[3]]);
-  const center = stories.length ? all.getCenter() : { lng: 0, lat: 30 };
+  // Open on Australia, then spin on from there.
+  const center = { lng: 134, lat: -25 };
 
   const map = new MapLibre({
     container: globeEl,

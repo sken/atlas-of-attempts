@@ -224,12 +224,33 @@ const payload = {
     }
 
     // A label that would run off the right edge of the map goes on the left of its dot.
+    // Then names that collide are thinned out: the latest place wins, then the goal,
+    // then newer places over older ones; nothing is named under the date.
     const labelled: HTMLElement[] = placeMarkers.map((p) => p.el);
     function flipLabels() {
       const box = mapEl.getBoundingClientRect();
       for (const el of labelled) {
         const r = el.getBoundingClientRect();
         el.classList.toggle('flip', r.right > box.right - 8 && r.left - r.width > box.left);
+      }
+      const visiblePlaces = placeMarkers.filter((p) => p.el.classList.contains('visible')).map((p) => p.el);
+      const latest = visiblePlaces.pop();
+      const order = [latest, targetEl, ...visiblePlaces.reverse()].filter((el): el is HTMLElement => !!el);
+      // The date and status text themselves, not the (wider) box around them.
+      const kept: DOMRect[] = [dateEl, statusEl].map((e) => {
+        const range = document.createRange();
+        range.selectNodeContents(e);
+        const d = range.getBoundingClientRect();
+        return new DOMRect(d.left - 6, d.top - 2, d.width + 12, d.height + 4);
+      });
+      const hit = (a: DOMRect, b: DOMRect) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+      for (const el of order) {
+        const name = el.querySelector<HTMLElement>('.place-name, .target-name')!;
+        const r = name.getBoundingClientRect();
+        if (!r.width) continue;
+        const crowded = kept.some((k) => hit(r, k));
+        el.classList.toggle('crowded', crowded);
+        if (!crowded) kept.push(r);
       }
     }
 
@@ -591,6 +612,10 @@ const payload = {
     border-radius: 50%;
     background: var(--paper);
     border: 1.5px solid var(--ink);
+  }
+  .journey-map .crowded .place-name,
+  .journey-map .crowded .target-name {
+    visibility: hidden;
   }
   .journey-map .place-name {
     text-shadow: 0 0 3px var(--paper), 0 0 3px var(--paper), 0 0 2px var(--paper);
