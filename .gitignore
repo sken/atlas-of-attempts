@@ -4,3 +4,4 @@ dist/
 .cache/
 .wrangler/
 .DS_Store
+dist-preview

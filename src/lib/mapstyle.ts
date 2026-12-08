@@ -5,7 +5,14 @@ import type { LayerSpecification, SourceSpecification, StyleSpecification } from
 // MapLibre finds its worker next to its own module; bundled, it isn't there.
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 
-setWorkerUrl(workerUrl);
+// Preview builds (npm run build:preview) load MapLibre from a CDN; a worker can't be
+// started from another origin, so start it from a blob that imports the CDN copy.
+const cdn = import.meta.env.PUBLIC_MAPLIBRE_CDN as string | undefined;
+setWorkerUrl(
+  cdn
+    ? URL.createObjectURL(new Blob([`import '${cdn}maplibre-gl-worker.mjs';`], { type: 'text/javascript' }))
+    : workerUrl,
+);
 
 /** Basemap files in public/basemap, see scripts/build-basemap.mjs. */
 export const DETAILED = ['50m', '10m-arctic', '10m-oslofjord'];
