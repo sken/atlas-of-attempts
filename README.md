@@ -117,4 +117,9 @@ in a new narrow-water area should add a region there and re-run `npm run basemap
   The march south (boat place, Terror Bay, Gladman Point, Starvation Cove) is
   placed from where remains were found and dated by estimate (`approx`).
   The Thames to Sheerness is an `inland` leg.
-- Cook: listed on the home page as in preparation.
+- James Cook, Endeavour 1768–71: live. Ports and dates from Cook's journal
+  (Wharton 1893, Gutenberg), in Cook's ship's days; where Wikipedia differs (Rio
+  de Janeiro, the Downs) the waypoint note says so. Sea tracks between ports are
+  drawn, not logged: the journal's noon positions are used only at 40° S and off
+  Rurutu. 10 m basemap regions for New Zealand and Cape York. The leg across 180°
+  runs on past -180 so it does not wrap.

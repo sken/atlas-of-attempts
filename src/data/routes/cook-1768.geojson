@@ -1,0 +1,2053 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "plymouth",
+    "name": "Plymouth",
+    "arrive": "1768-08-26",
+    "approx": false,
+    "source": [
+     "cook-1893",
+     "wiki-cook"
+    ],
+    "note": "94 people on board. Dates follow Cook’s journal, where the day runs from noon to noon."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.14,
+     50.355
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "madeira",
+    "name": "Funchal, Madeira",
+    "arrive": "1768-09-13",
+    "approx": false,
+    "source": "cook-1893",
+    "depart": "1768-09-19"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -16.91,
+     32.64
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "rio",
+    "name": "Rio de Janeiro",
+    "arrive": "1768-11-13",
+    "approx": false,
+    "source": "cook-1893",
+    "depart": "1768-12-07",
+    "note": "The Viceroy took them for smugglers or spies and kept them aboard under guard. Wikipedia gives 15 November to 2 December; the journal has them anchored on the 13th and towed out of the bay on 7 December."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -43.17,
+     -22.9
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "good-success",
+    "name": "Bay of Good Success, Tierra del Fuego",
+    "arrive": "1769-01-16",
+    "approx": false,
+    "source": "cook-1893",
+    "depart": "1769-01-21",
+    "note": "Two of Banks’s servants froze to death on an excursion inland."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -65.25,
+     -54.79
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "cape-horn",
+    "name": "Round Cape Horn",
+    "arrive": "1769-01-26",
+    "approx": true,
+    "source": "cook-1893",
+    "note": "Passed the Hermite Islands on 25 January."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -67.3,
+     -56.15
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "matavai",
+    "name": "Matavai Bay, Tahiti",
+    "arrive": "1769-04-13",
+    "approx": false,
+    "source": [
+     "cook-1893",
+     "wiki-cook"
+    ],
+    "depart": "1769-07-13",
+    "note": "Fort Venus and the observatory stood on Point Venus."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -149.49,
+     -17.49
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "huahine",
+    "name": "Huahine",
+    "arrive": "1769-07-17",
+    "approx": false,
+    "source": "cook-1893",
+    "depart": "1769-07-20"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -151.04,
+     -16.71
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "raiatea",
+    "name": "Raiatea and the islands around it",
+    "arrive": "1769-07-20",
+    "approx": false,
+    "source": "cook-1893",
+    "depart": "1769-08-09",
+    "note": "Cook charted Raiatea, Taha’a and Bora Bora, and named them the Society Islands."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -151.36,
+     -16.81
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "rurutu",
+    "name": "Rurutu (Ohetiroa)",
+    "arrive": "1769-08-14",
+    "approx": false,
+    "source": "cook-1893",
+    "note": "Tupaia knew of islands to the south, but of no continent."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -151.25,
+     -22.45
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "south-40",
+    "name": "Farthest south: 40° 22′ S",
+    "arrive": "1769-09-02",
+    "approx": false,
+    "source": "cook-1893",
+    "note": "“Not the least Visible signs of land.” Longitude from the noon position the day before."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -146.5,
+     -40.37
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "poverty-bay",
+    "name": "Poverty Bay (Tūranganui-a-Kiwa)",
+    "arrive": "1769-10-08",
+    "approx": false,
+    "source": [
+     "cook-1893",
+     "wiki-cook"
+    ],
+    "depart": "1769-10-11",
+    "note": "Land sighted on 6 October by the ship’s boy, Nicholas Young. Nine Māori were killed in the first encounters here and nearby."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     178,
+     -38.71
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "cape-turnagain",
+    "name": "Cape Turnagain",
+    "arrive": "1769-10-17",
+    "approx": false,
+    "source": "cook-1893",
+    "note": "Named because here they turned back north."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     176.75,
+     -40.5
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "mercury-bay",
+    "name": "Mercury Bay",
+    "arrive": "1769-11-04",
+    "approx": false,
+    "source": "cook-1893",
+    "depart": "1769-11-15",
+    "note": "Observed the transit of Mercury on 9 November."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.73,
+     -36.83
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "bay-of-islands",
+    "name": "Bay of Islands",
+    "arrive": "1769-11-29",
+    "approx": false,
+    "source": "cook-1893",
+    "depart": "1769-12-05"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.16,
+     -35.21
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "ship-cove",
+    "name": "Ship Cove, Queen Charlotte Sound (Tōtaranui)",
+    "arrive": "1770-01-15",
+    "approx": false,
+    "source": "cook-1893",
+    "depart": "1770-02-06",
+    "note": "From a hill on Arapawa Island Cook saw the strait between the two islands."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.28,
+     -41.12
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "turnagain-again",
+    "name": "Back off Cape Turnagain",
+    "arrive": "1770-02-08",
+    "approx": true,
+    "source": "cook-1893",
+    "note": "Proof that the North Island is an island: no part of a continent."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     176.9,
+     -40.6
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "south-cape",
+    "name": "South Cape, Stewart Island",
+    "arrive": "1770-03-10",
+    "approx": true,
+    "source": "cook-1893",
+    "note": "Cook took Stewart Island for a peninsula of the South Island."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     167.6,
+     -47.45
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "admiralty-bay",
+    "name": "Admiralty Bay",
+    "arrive": "1770-03-27",
+    "approx": false,
+    "source": "cook-1893",
+    "depart": "1770-03-31",
+    "note": "New Zealand mapped all round in six months. Here Cook chose the way home."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     173.88,
+     -40.93
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "point-hicks",
+    "name": "Point Hicks",
+    "arrive": "1770-04-19",
+    "approx": false,
+    "source": [
+     "cook-1893",
+     "wiki-cook"
+    ],
+    "note": "First European sighting of Australia’s east coast; 20 April by today’s calendar."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     149.45,
+     -37.9
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "botany-bay",
+    "name": "Botany Bay (Kamay)",
+    "arrive": "1770-04-29",
+    "approx": false,
+    "source": [
+     "cook-1893",
+     "wiki-cook"
+    ],
+    "depart": "1770-05-06",
+    "note": "The Gweagal people opposed the landing. Banks and Solander collected so many plants that Cook renamed the bay."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     151.2,
+     -34
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "endeavour-reef",
+    "name": "Endeavour Reef",
+    "arrive": "1770-06-11",
+    "approx": false,
+    "source": [
+     "cook-1893",
+     "wiki-cook"
+    ],
+    "note": "Struck the reef a little before 11 pm on the night of 10–11 June."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.57,
+     -15.78
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "endeavour-river",
+    "name": "Endeavour River (Waalumbaal Birri), Cooktown",
+    "arrive": "1770-06-17",
+    "approx": false,
+    "source": [
+     "cook-1893",
+     "wiki-cook"
+    ],
+    "depart": "1770-08-04",
+    "note": "Seven weeks beached for repairs, among the Guugu Yimithirr people."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.28,
+     -15.46
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "possession-island",
+    "name": "Possession Island (Bedanug)",
+    "arrive": "1770-08-22",
+    "approx": false,
+    "source": "cook-1893",
+    "note": "Cook claimed the whole east coast for Britain."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     142.39,
+     -10.73
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "savu",
+    "name": "Savu",
+    "arrive": "1770-09-18",
+    "approx": false,
+    "source": "cook-1893",
+    "depart": "1770-09-21"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.7,
+     -10.5
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "batavia",
+    "name": "Batavia (Jakarta)",
+    "arrive": "1770-10-11",
+    "approx": false,
+    "source": [
+     "cook-1893",
+     "wiki-cook"
+    ],
+    "depart": "1770-12-26",
+    "note": "Repairs in the Dutch dockyard. Malaria and dysentery: seven died here, and 23 more on the way to the Cape."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.81,
+     -6.1
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "cape-town",
+    "name": "Cape Town, Table Bay",
+    "arrive": "1771-03-15",
+    "approx": false,
+    "source": "cook-1893",
+    "depart": "1771-04-15"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.42,
+     -33.9
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "st-helena",
+    "name": "St Helena",
+    "arrive": "1771-05-01",
+    "approx": false,
+    "source": "cook-1893",
+    "depart": "1771-05-05"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.75,
+     -15.9
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "downs",
+    "name": "The Downs, off Deal",
+    "arrive": "1771-07-13",
+    "approx": false,
+    "source": [
+     "cook-1893",
+     "wiki-cook"
+    ],
+    "note": "Anchored at 3 pm, by Cook’s date the 13th: the afternoon of 12 July by the calendar."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.45,
+     51.22
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "plymouth",
+    "to": "madeira",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -4.14,
+      50.355
+     ],
+     [
+      -4.2,
+      50.25
+     ],
+     [
+      -6,
+      48
+     ],
+     [
+      -12,
+      40
+     ],
+     [
+      -16.5,
+      33
+     ],
+     [
+      -16.69,
+      32.755
+     ],
+     [
+      -16.84,
+      32.645
+     ],
+     [
+      -16.91,
+      32.64
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "madeira",
+    "to": "rio",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -16.91,
+      32.64
+     ],
+     [
+      -17,
+      32.4
+     ],
+     [
+      -20,
+      20.68
+     ],
+     [
+      -20,
+      20
+     ],
+     [
+      -25,
+      5
+     ],
+     [
+      -32,
+      -8
+     ],
+     [
+      -38,
+      -17
+     ],
+     [
+      -41.3,
+      -22.56
+     ],
+     [
+      -42.5,
+      -23.2
+     ],
+     [
+      -43.13,
+      -22.97
+     ],
+     [
+      -43.17,
+      -22.9
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "rio",
+    "to": "good-success",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -43.17,
+      -22.9
+     ],
+     [
+      -43.13,
+      -22.97
+     ],
+     [
+      -43.1,
+      -23.2
+     ],
+     [
+      -48,
+      -30
+     ],
+     [
+      -58,
+      -42
+     ],
+     [
+      -64,
+      -50
+     ],
+     [
+      -65,
+      -54.5
+     ],
+     [
+      -65.15,
+      -54.75
+     ],
+     [
+      -65.25,
+      -54.79
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "good-success",
+    "to": "cape-horn",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -65.25,
+      -54.79
+     ],
+     [
+      -65,
+      -55
+     ],
+     [
+      -65.6,
+      -55.6
+     ],
+     [
+      -67.3,
+      -56.15
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "cape-horn",
+    "to": "matavai",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -67.3,
+      -56.15
+     ],
+     [
+      -75,
+      -59
+     ],
+     [
+      -90,
+      -50
+     ],
+     [
+      -105,
+      -38
+     ],
+     [
+      -125,
+      -25
+     ],
+     [
+      -140,
+      -19
+     ],
+     [
+      -148.5,
+      -17.3
+     ],
+     [
+      -149.4,
+      -17.45
+     ],
+     [
+      -149.49,
+      -17.49
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "matavai",
+    "to": "huahine",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -149.49,
+      -17.49
+     ],
+     [
+      -149.5,
+      -17.35
+     ],
+     [
+      -150.3,
+      -17
+     ],
+     [
+      -150.95,
+      -16.6
+     ],
+     [
+      -151.1,
+      -16.68
+     ],
+     [
+      -151.04,
+      -16.71
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "huahine",
+    "to": "raiatea",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -151.04,
+      -16.71
+     ],
+     [
+      -151.15,
+      -16.75
+     ],
+     [
+      -151.36,
+      -16.81
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "raiatea",
+    "to": "rurutu",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -151.36,
+      -16.81
+     ],
+     [
+      -151.3,
+      -17.2
+     ],
+     [
+      -151.3,
+      -20
+     ],
+     [
+      -151.25,
+      -22.45
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "rurutu",
+    "to": "south-40",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -151.25,
+      -22.45
+     ],
+     [
+      -150.6,
+      -24
+     ],
+     [
+      -148.5,
+      -32
+     ],
+     [
+      -146.5,
+      -38
+     ],
+     [
+      -146.5,
+      -40.37
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "south-40",
+    "to": "poverty-bay",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -146.5,
+      -40.37
+     ],
+     [
+      -148,
+      -36
+     ],
+     [
+      -153.3,
+      -32.05
+     ],
+     [
+      -165,
+      -34
+     ],
+     [
+      -175,
+      -37
+     ],
+     [
+      -180.5,
+      -38.3
+     ],
+     [
+      -181.5,
+      -38.75
+     ],
+     [
+      -181.88,
+      -38.78
+     ],
+     [
+      -182,
+      -38.71
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "poverty-bay",
+    "to": "cape-turnagain",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      178,
+      -38.71
+     ],
+     [
+      178.12,
+      -38.78
+     ],
+     [
+      177.95,
+      -39.3
+     ],
+     [
+      177.4,
+      -39.6
+     ],
+     [
+      177.1,
+      -40.1
+     ],
+     [
+      176.75,
+      -40.5
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "cape-turnagain",
+    "to": "mercury-bay",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      176.75,
+      -40.5
+     ],
+     [
+      177.1,
+      -40.1
+     ],
+     [
+      177.95,
+      -39.3
+     ],
+     [
+      178.4,
+      -38.6
+     ],
+     [
+      178.75,
+      -37.7
+     ],
+     [
+      178.3,
+      -37.4
+     ],
+     [
+      177.2,
+      -37.3
+     ],
+     [
+      176.3,
+      -37.1
+     ],
+     [
+      175.95,
+      -36.8
+     ],
+     [
+      175.78,
+      -36.812
+     ],
+     [
+      175.73,
+      -36.83
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "mercury-bay",
+    "to": "bay-of-islands",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      175.73,
+      -36.83
+     ],
+     [
+      175.78,
+      -36.812
+     ],
+     [
+      175.95,
+      -36.8
+     ],
+     [
+      175.9,
+      -36.4
+     ],
+     [
+      175.2,
+      -35.8
+     ],
+     [
+      174.6,
+      -35.2
+     ],
+     [
+      174.3,
+      -35.12
+     ],
+     [
+      174.16,
+      -35.21
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "bay-of-islands",
+    "to": "ship-cove",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      174.16,
+      -35.21
+     ],
+     [
+      174.3,
+      -35.12
+     ],
+     [
+      174.4,
+      -34.85
+     ],
+     [
+      173.6,
+      -34.3
+     ],
+     [
+      172.6,
+      -34.25
+     ],
+     [
+      172.4,
+      -34.6
+     ],
+     [
+      173.3,
+      -36
+     ],
+     [
+      174,
+      -37.6
+     ],
+     [
+      173.5,
+      -38.7
+     ],
+     [
+      173.4,
+      -39.3
+     ],
+     [
+      174,
+      -40.2
+     ],
+     [
+      174.45,
+      -40.95
+     ],
+     [
+      174.35,
+      -41.05
+     ],
+     [
+      174.28,
+      -41.12
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "ship-cove",
+    "to": "turnagain-again",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      174.28,
+      -41.12
+     ],
+     [
+      174.35,
+      -41.05
+     ],
+     [
+      174.6,
+      -41.25
+     ],
+     [
+      174.6,
+      -41.445
+     ],
+     [
+      175,
+      -41.65
+     ],
+     [
+      175.35,
+      -41.75
+     ],
+     [
+      176,
+      -41.4
+     ],
+     [
+      176.6,
+      -40.9
+     ],
+     [
+      176.9,
+      -40.6
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "turnagain-again",
+    "to": "south-cape",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      176.9,
+      -40.6
+     ],
+     [
+      176.6,
+      -40.9
+     ],
+     [
+      176,
+      -41.6
+     ],
+     [
+      174.8,
+      -42
+     ],
+     [
+      174,
+      -42.5
+     ],
+     [
+      173.5,
+      -43.4
+     ],
+     [
+      173.4,
+      -43.9
+     ],
+     [
+      172.2,
+      -44.5
+     ],
+     [
+      171.3,
+      -45.3
+     ],
+     [
+      170.9,
+      -46
+     ],
+     [
+      169.5,
+      -46.9
+     ],
+     [
+      168.5,
+      -47.4
+     ],
+     [
+      167.6,
+      -47.45
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "south-cape",
+    "to": "admiralty-bay",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      167.6,
+      -47.45
+     ],
+     [
+      166.8,
+      -47.4
+     ],
+     [
+      166.2,
+      -46.6
+     ],
+     [
+      166.1,
+      -45.9
+     ],
+     [
+      166.5,
+      -45.2
+     ],
+     [
+      167.6,
+      -44.4
+     ],
+     [
+      168.8,
+      -43.6
+     ],
+     [
+      170.2,
+      -42.8
+     ],
+     [
+      171,
+      -41.9
+     ],
+     [
+      171.5,
+      -41
+     ],
+     [
+      172.2,
+      -40.3
+     ],
+     [
+      172.8,
+      -40.35
+     ],
+     [
+      173.4,
+      -40.55
+     ],
+     [
+      173.8,
+      -40.82
+     ],
+     [
+      173.77,
+      -40.855
+     ],
+     [
+      173.77,
+      -40.92
+     ],
+     [
+      173.8,
+      -40.93
+     ],
+     [
+      173.85,
+      -40.925
+     ],
+     [
+      173.88,
+      -40.93
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "admiralty-bay",
+    "to": "point-hicks",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      173.88,
+      -40.93
+     ],
+     [
+      173.85,
+      -40.925
+     ],
+     [
+      173.79,
+      -40.93
+     ],
+     [
+      173.77,
+      -40.915
+     ],
+     [
+      173.77,
+      -40.85
+     ],
+     [
+      173.8,
+      -40.82
+     ],
+     [
+      173.2,
+      -40.45
+     ],
+     [
+      172.4,
+      -40.2
+     ],
+     [
+      165,
+      -39
+     ],
+     [
+      155,
+      -38.3
+     ],
+     [
+      150.5,
+      -38
+     ],
+     [
+      149.45,
+      -37.9
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "point-hicks",
+    "to": "botany-bay",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      149.45,
+      -37.9
+     ],
+     [
+      150.2,
+      -37.6
+     ],
+     [
+      150.3,
+      -36.5
+     ],
+     [
+      150.5,
+      -35.4
+     ],
+     [
+      151,
+      -34.83
+     ],
+     [
+      151,
+      -34.5
+     ],
+     [
+      151.3,
+      -34.05
+     ],
+     [
+      151.23,
+      -34
+     ],
+     [
+      151.2,
+      -34
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "botany-bay",
+    "to": "endeavour-reef",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      151.2,
+      -34
+     ],
+     [
+      151.3,
+      -34.05
+     ],
+     [
+      151.7,
+      -33.4
+     ],
+     [
+      153.19,
+      -31.53
+     ],
+     [
+      153.2,
+      -31.5
+     ],
+     [
+      153.5,
+      -30
+     ],
+     [
+      153.8,
+      -28.6
+     ],
+     [
+      153.7,
+      -27.2
+     ],
+     [
+      153.6,
+      -26
+     ],
+     [
+      153.5,
+      -25.2
+     ],
+     [
+      153.35,
+      -24.55
+     ],
+     [
+      152.5,
+      -24
+     ],
+     [
+      151.5,
+      -23.3
+     ],
+     [
+      150.9,
+      -22.4
+     ],
+     [
+      150,
+      -21.3
+     ],
+     [
+      149.4,
+      -20.05
+     ],
+     [
+      148,
+      -19.5
+     ],
+     [
+      147,
+      -18.8
+     ],
+     [
+      146.4,
+      -18.2
+     ],
+     [
+      146.2,
+      -17.2
+     ],
+     [
+      145.9,
+      -16.6
+     ],
+     [
+      145.7,
+      -16
+     ],
+     [
+      145.57,
+      -15.78
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "endeavour-reef",
+    "to": "endeavour-river",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      145.57,
+      -15.78
+     ],
+     [
+      145.45,
+      -15.6
+     ],
+     [
+      145.3,
+      -15.47
+     ],
+     [
+      145.28,
+      -15.46
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "endeavour-river",
+    "to": "possession-island",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      145.28,
+      -15.46
+     ],
+     [
+      145.3,
+      -15.47
+     ],
+     [
+      145.45,
+      -15.2
+     ],
+     [
+      145.4,
+      -14.6
+     ],
+     [
+      144.8,
+      -14.2
+     ],
+     [
+      144,
+      -13.8
+     ],
+     [
+      143.7,
+      -13
+     ],
+     [
+      143.55,
+      -12.4
+     ],
+     [
+      143.25,
+      -11.975
+     ],
+     [
+      143.25,
+      -11.96
+     ],
+     [
+      143.1,
+      -11.8
+     ],
+     [
+      142.85,
+      -11.2
+     ],
+     [
+      142.74,
+      -10.97
+     ],
+     [
+      142.6,
+      -10.8
+     ],
+     [
+      142.62,
+      -10.745
+     ],
+     [
+      142.55,
+      -10.685
+     ],
+     [
+      142.39,
+      -10.73
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "possession-island",
+    "to": "savu",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      142.39,
+      -10.73
+     ],
+     [
+      142.2,
+      -10.8
+     ],
+     [
+      141.6,
+      -10.65
+     ],
+     [
+      140,
+      -10.4
+     ],
+     [
+      136,
+      -10.2
+     ],
+     [
+      131,
+      -11
+     ],
+     [
+      127,
+      -11
+     ],
+     [
+      124,
+      -10.9
+     ],
+     [
+      122.86,
+      -10.91
+     ],
+     [
+      122.71,
+      -10.905
+     ],
+     [
+      122.2,
+      -10.65
+     ],
+     [
+      121.9,
+      -10.7
+     ],
+     [
+      121.7,
+      -10.555
+     ],
+     [
+      121.7,
+      -10.5
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "savu",
+    "to": "batavia",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.7,
+      -10.5
+     ],
+     [
+      121.5,
+      -10.55
+     ],
+     [
+      115,
+      -10
+     ],
+     [
+      109,
+      -9.2
+     ],
+     [
+      105.3,
+      -7.2
+     ],
+     [
+      105.24,
+      -6.77
+     ],
+     [
+      105.28,
+      -6.715
+     ],
+     [
+      105.6,
+      -6.4
+     ],
+     [
+      105.85,
+      -5.85
+     ],
+     [
+      106.4,
+      -5.88
+     ],
+     [
+      106.75,
+      -6.02
+     ],
+     [
+      106.81,
+      -6.1
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "batavia",
+    "to": "cape-town",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      106.81,
+      -6.1
+     ],
+     [
+      106.75,
+      -6.02
+     ],
+     [
+      106.4,
+      -5.88
+     ],
+     [
+      105.85,
+      -5.85
+     ],
+     [
+      105.6,
+      -6.4
+     ],
+     [
+      105.26,
+      -6.74
+     ],
+     [
+      105,
+      -7.3
+     ],
+     [
+      90,
+      -16
+     ],
+     [
+      65,
+      -27
+     ],
+     [
+      40,
+      -34.5
+     ],
+     [
+      27,
+      -35.3
+     ],
+     [
+      20,
+      -35.3
+     ],
+     [
+      18.3,
+      -34.6
+     ],
+     [
+      18.2,
+      -33.95
+     ],
+     [
+      18.35,
+      -33.85
+     ],
+     [
+      18.42,
+      -33.9
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "cape-town",
+    "to": "st-helena",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      18.42,
+      -33.9
+     ],
+     [
+      18.35,
+      -33.85
+     ],
+     [
+      17.5,
+      -33.3
+     ],
+     [
+      5,
+      -21
+     ],
+     [
+      -5.5,
+      -15.8
+     ],
+     [
+      -5.68,
+      -15.86
+     ],
+     [
+      -5.75,
+      -15.9
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "st-helena",
+    "to": "downs",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -5.75,
+      -15.9
+     ],
+     [
+      -5.8,
+      -15.85
+     ],
+     [
+      -12,
+      -7
+     ],
+     [
+      -20,
+      3
+     ],
+     [
+      -28,
+      20
+     ],
+     [
+      -26,
+      35
+     ],
+     [
+      -14,
+      46
+     ],
+     [
+      -6,
+      49.6
+     ],
+     [
+      -2,
+      50.35
+     ],
+     [
+      0.5,
+      50.6
+     ],
+     [
+      1.3,
+      50.95
+     ],
+     [
+      1.5,
+      51.15
+     ],
+     [
+      1.45,
+      51.22
+     ]
+    ]
+   }
+  }
+ ]
+}

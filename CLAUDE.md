@@ -115,6 +115,15 @@ on Amundsen's journey. The only first-hand record is the Victory Point note
 remains were found: those waypoints are `approx`. Credit the Inuit testimony
 (Rae, Hall, Schwatka; Kamookak and Kogvik for the wrecks) in `localHelp`.
 
+**Cook, Endeavour, 1768–71** (built, `cook`, `endeavour-1768`, outcome `partly`:
+transit observed, no southern continent). Dates and quotes from Cook's journal,
+Wharton's 1893 edition (Gutenberg #8106). Cook's day runs noon to noon and he
+never corrected for crossing 180°, so his dates in the western Pacific are a day
+behind today's calendar; we keep his dates, as Wikipedia does. The Pacific
+crossing to New Zealand writes east longitudes past -180 (178°E as -182) so the
+line doesn't wrap; such legs skip the land check. Party 94 and deaths 38 from
+Wharton's crew list. Tupaia goes in `localHelp`.
+
 Routes are **reconstructions** from dated waypoints. There is no GPS data for
 historical voyages. Sea legs between waypoints should follow real channels and
 coastlines, not straight lines across land. Store each waypoint's source.
@@ -141,6 +150,7 @@ drawn leg that cross land.
    Route data may later be reused in the Humboldt iPad game.
 4. **Cook, Endeavour, 1768–71.** Transit of Venus (official) + search for
    Terra Australis (secret, not found). Grounded on the Great Barrier Reef in 1770.
+   Built.
 
 ## Sources for route reconstruction
 

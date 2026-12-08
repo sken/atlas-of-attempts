@@ -86,9 +86,7 @@ const groups = [
 });
 
 // Stories on the way. Each moves to the live list once its data is in src/data.
-const upcoming = [
-  { name: 'James Cook', title: 'The Endeavour and the southern continent that wasn’t there', years: '1768–71' },
-];
+const upcoming: Array<{ name: string; title: string; years: string }> = [];
 
 const payload = stories.map(({ id, href, title, person, years, outcome, start, bounds, lines }) => ({
   id,
@@ -208,6 +206,7 @@ const fmtDays = (d: number, hours: number) =>
         <p class="empty" hidden>No story matches these filters yet.</p>
       </section>
 
+      {upcoming.length > 0 && (
       <section class="soon">
         <h2 class="eyebrow">In preparation</h2>
         <ul>
@@ -223,6 +222,7 @@ const fmtDays = (d: number, hours: number) =>
           }
         </ul>
       </section>
+      )}
     </aside>
   </div>
   <script type="application/json" id="atlas-data" set:html={JSON.stringify(payload)} />

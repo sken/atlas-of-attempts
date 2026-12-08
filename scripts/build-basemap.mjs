@@ -42,6 +42,10 @@ const REGIONS = {
   yugor: [57, 68.5, 62, 71],
   franzjosef: [42, 79.5, 66, 82],
   spitsbergen: [9, 79, 13, 80.2],
+  // Cook's Endeavour, 1769-70: New Zealand, charted all round
+  newzealand: [166, -48, 179, -34],
+  // and the Endeavour River and Endeavour Strait, Queensland, 1770
+  capeyork: [141.5, -16, 146, -10],
 };
 
 for (const f of [

@@ -15,7 +15,7 @@ setWorkerUrl(
 );
 
 /** Basemap files in public/basemap, see scripts/build-basemap.mjs. */
-export const DETAILED = ['50m', '10m-arctic', '10m-oslofjord', '10m-dover', '10m-westnorway', '10m-norway', '10m-yugor', '10m-franzjosef', '10m-spitsbergen'];
+export const DETAILED = ['50m', '10m-arctic', '10m-oslofjord', '10m-dover', '10m-westnorway', '10m-norway', '10m-yugor', '10m-franzjosef', '10m-spitsbergen', '10m-newzealand', '10m-capeyork'];
 /** One light file for the whole world, for overview zooms. */
 export const OVERVIEW = ['110m'];
 

@@ -1,0 +1,177 @@
+{
+  "id": "cook",
+  "name": "James Cook",
+  "lived": "1728–1779",
+  "born": "1728-11-07",
+  "nationality": "British naval officer, navigator and chart-maker",
+  "journeys": [
+    {
+      "id": "endeavour-1768",
+      "title": "Cook: the Endeavour and the southern continent that wasn’t there",
+      "years": "1768–71",
+      "vessel": "HM Bark Endeavour, a Whitby coal ship bought by the Navy",
+      "route": "cook-1768",
+      "summary": "The Royal Society wanted the transit of Venus timed from Tahiti, to work out the distance to the Sun. The Admiralty added sealed orders: then sail south and find Terra Australis, the great southern continent geographers were sure was there. Cook found no continent. Instead he charted New Zealand all the way round and the east coast of Australia, almost lost the ship on the Great Barrier Reef, and came home after nearly three years. Of the 94 who sailed, 38 did not come back, most of them killed by disease after Batavia.",
+      "goal": {
+        "kind": "survey",
+        "official": "Observe the transit of Venus from Tahiti on 3 June 1769, for the Royal Society.",
+        "secret": "Sealed orders from the Admiralty: sail south to 40° in search of Terra Australis, the unknown southern continent, then west towards New Zealand.",
+        "target": {
+          "name": "Point Venus, Tahiti",
+          "coord": [
+            -149.495,
+            -17.495
+          ]
+        }
+      },
+      "outcome": {
+        "status": "partly",
+        "text": "The transit was timed under a cloudless sky on 3 June 1769, though a dark haze round Venus made the observers’ times disagree. The continent was not there: at 40° 22′ S there was no sign of land, and New Zealand turned out to be two islands.",
+        "foundInstead": "New Zealand charted all round in six months, and the east coast of Australia from Point Hicks to Cape York, which Cook claimed for Britain. When he left Australia he had not lost a single man to scurvy."
+      },
+      "turningPoints": [
+        {
+          "date": "1769-06-03",
+          "at": "matavai",
+          "title": "The transit",
+          "text": "From the fort on Point Venus, Cook, the astronomer Charles Green and the naturalist Daniel Solander timed Venus crossing the Sun. A dusky shade round the planet blurred the moments of contact.",
+          "quote": {
+            "text": "This day proved as favourable to our purpose as we could wish.",
+            "source": "cook-1893",
+            "cite": "ch. 3, 3 June 1769"
+          }
+        },
+        {
+          "date": "1769-07-13",
+          "at": "matavai",
+          "title": "Tupaia comes aboard",
+          "text": "Tupaia, a priest and navigator from Raiatea, sailed with them. He knew the islands for weeks around, and in New Zealand he could talk with Māori, who understood his language."
+        },
+        {
+          "date": "1769-08-18",
+          "at": "rurutu",
+          "title": "South, for a continent",
+          "text": "With the transit done, Cook opened the sealed orders. Tupaia knew of islands to the south, but of no great land.",
+          "quote": {
+            "text": "being now fully resolv’d to stand directly to the Southward in search of a Continent.",
+            "source": "cook-1893",
+            "cite": "ch. 4, 18 August 1769"
+          }
+        },
+        {
+          "date": "1769-09-02",
+          "at": "south-40",
+          "title": "Nothing at 40°",
+          "text": "In gales, hail and rain, Cook reached the latitude his orders named and turned back north-west.",
+          "quote": {
+            "text": "being in the Latitude of 40 degrees 22 minutes South, and having not the least Visible signs of land, we wore",
+            "source": "cook-1893",
+            "cite": "ch. 4, 2 September 1769"
+          }
+        },
+        {
+          "date": "1769-10-11",
+          "at": "poverty-bay",
+          "title": "Poverty Bay",
+          "text": "The first meetings with Māori went badly: misunderstandings turned to shooting, and several Māori were killed. Cook left without the food and water he had come for.",
+          "quote": {
+            "text": "I have named Poverty Bay, because it afforded us no one thing we wanted",
+            "source": "cook-1893",
+            "cite": "ch. 5, 11 October 1769"
+          }
+        },
+        {
+          "date": "1770-03-31",
+          "at": "admiralty-bay",
+          "title": "Which way home",
+          "text": "New Zealand was charted, and not part of any continent. The ship was too worn for a southern winter off Cape Horn, so Cook turned west to look for the unknown east coast of New Holland.",
+          "quote": {
+            "text": "To return by the way of Cape Horn was what I most wished, because by this rout we should have been able to prove the Existance or Non-Existance of a Southern Continent, which yet remains Doubtfull",
+            "source": "cook-1893",
+            "cite": "ch. 6, 31 March 1770"
+          }
+        },
+        {
+          "date": "1770-04-29",
+          "at": "botany-bay",
+          "title": "Kamay",
+          "text": "Two Gweagal men came down to the shore with spears to stop the landing. Cook fired small shot, wounding one of them, and the boat came in. The bay was full of new plants for Banks and Solander, and Cook named it Botany Bay."
+        },
+        {
+          "date": "1770-06-11",
+          "at": "endeavour-reef",
+          "title": "On the reef",
+          "text": "Near 11 at night, in moonlight, the ship ran onto a coral reef. They threw the guns overboard, pumped for 23 hours, hauled her off with the anchors and drew a sail under the hole to slow the leak.",
+          "quote": {
+            "text": "before the Man at the Lead could heave another cast, the Ship Struck and stuck fast.",
+            "source": "cook-1893",
+            "cite": "ch. 8, 11 June 1770"
+          }
+        },
+        {
+          "date": "1770-08-23",
+          "at": "possession-island",
+          "title": "Far more happier",
+          "text": "Leaving the coast he had claimed for Britain, Cook wrote down what he made of the people who lived there.",
+          "quote": {
+            "text": "they may appear to some to be the most wretched People upon Earth; but in reality they are far more happier than we Europeans",
+            "source": "cook-1893",
+            "cite": "ch. 8, August 1770"
+          }
+        },
+        {
+          "date": "1770-12-26",
+          "at": "batavia",
+          "title": "A hospital ship",
+          "text": "The Dutch dockyard repaired the ship, but malaria and dysentery came aboard. Tupaia and his young servant died here, and many more on the way to the Cape.",
+          "quote": {
+            "text": "We came in here with as healthy a Ship’s Company as need go to Sea, and after a stay of not quite 3 months left it in the condition of an Hospital Ship",
+            "source": "cook-1893",
+            "cite": "ch. 9, December 1770"
+          }
+        }
+      ],
+      "party": {
+        "size": 94,
+        "source": "cook-1893",
+        "note": "Navy crew and marines, with Joseph Banks’s party of naturalists, artists and servants. Tupaia and his servant joined at Tahiti."
+      },
+      "deaths": {
+        "count": 38,
+        "source": "cook-1893",
+        "note": "The list in Wharton’s edition: 3 drowned, 2 froze to death in Tierra del Fuego, 33 died of illness, most of them after Batavia. Tupaia and his servant, who joined at Tahiti, also died at Batavia."
+      },
+      "funding": "state",
+      "knownFor": [
+        "science",
+        "first"
+      ],
+      "sourceKind": "journal",
+      "region": [
+        "ocean",
+        "australia"
+      ],
+      "localHelp": "Tupaia, a navigator and priest from Raiatea, joined at Tahiti. He named and placed islands across the Pacific for Cook, guided the ship through the Society Islands, and in New Zealand his language let him speak with Māori: he was the voyage’s interpreter and go-between there.",
+      "sources": [
+        {
+          "id": "cook-1893",
+          "author": "James Cook, edited by W. J. L. Wharton",
+          "title": "Captain Cook’s Journal During His First Voyage Round the World, Made in H.M. Bark Endeavour, 1768–71",
+          "year": 1893,
+          "kind": "primary",
+          "publicDomain": true,
+          "url": "https://www.gutenberg.org/ebooks/8106",
+          "usedFor": "Dates and positions in port and at sea (Cook’s ship’s days, noon to noon), the crew list and deaths, every quote."
+        },
+        {
+          "id": "wiki-cook",
+          "author": "Wikipedia",
+          "title": "First voyage of James Cook",
+          "kind": "secondary",
+          "url": "https://en.wikipedia.org/wiki/First_voyage_of_James_Cook",
+          "usedFor": "The purpose and sealed orders, the landing at Botany Bay, freeing the ship from the reef, the arrival at the Downs."
+        }
+      ]
+    }
+  ]
+}
