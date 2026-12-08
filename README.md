@@ -41,6 +41,8 @@ A route is a GeoJSON FeatureCollection with two kinds of feature:
   (`ship | foot | horse | canoe | sledge | rail`). Its first and last vertices sit on
   those waypoints; the vertices between follow real channels and coastlines.
   `schematic: true` marks an overland line that only joins the endpoints.
+  `inland: true` marks a boat leg on a river, lake or canal. The basemap has no
+  inland water, so the land check skips these legs.
 
 `npm run check:routes` fails the build if legs don't chain, dates run backwards,
 a waypoint has no source, or a ship/canoe leg crosses land. Land is the same
@@ -62,4 +64,12 @@ in a new narrow-water area should add a region there and re-run `npm run basemap
   Mount Stuart, Attack Creek, Newcastle Waters, Daly Waters, Katherine, the return).
   They need checking against Wills's field books and Stuart's *Journals* (1864).
   Burke and Wills's Mount Hopeless detour is schematic.
-- Muir, Humboldt, Cook: listed on the home page as in preparation.
+- John Muir, 1867–68 and 1911–12: live, linked as two attempts at the Amazon.
+  No book text could be fetched while building them (Project Gutenberg and
+  archive.org were blocked), so only the dates confirmed by search are exact
+  (start 1 Sep 1867, Cedar Keys 23 Oct 1867, Island Belle in January 1868;
+  August 1911 departure, Pará letter 19 Sep 1911, sailing for Mombasa 5 Feb 1912,
+  New York 26 Mar 1912). The rest are `approx` and need checking against
+  *A Thousand-Mile Walk to the Gulf* and *John Muir's Last Journey*. The
+  homeward ports after Mombasa are a guess at the usual route via Suez.
+- Humboldt, Cook: listed on the home page as in preparation.

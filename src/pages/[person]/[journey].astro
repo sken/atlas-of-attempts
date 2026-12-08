@@ -20,6 +20,18 @@ interface Props {
 }
 const { person, journey } = Astro.props;
 const route = getRoute(journey.route);
+// Links between attempts at the same goal: the try before this one, and a later one that points back here.
+const href = (personId: string, journeyId: string) => `/${personId}/${journeyId}/`;
+const findJourney = (ref: string) => {
+  const [pid, jid] = ref.split('/');
+  const p = people.find((x) => x.id === pid);
+  const j = p?.journeys.find((x) => x.id === jid);
+  return p && j ? { person: p, journey: j, href: href(p.id, j.id) } : null;
+};
+const previous = journey.attemptOf?.previous ? findJourney(journey.attemptOf.previous) : null;
+const next = people
+  .flatMap((p) => p.journeys.map((j) => ({ person: p, journey: j, href: href(p.id, j.id) })))
+  .find((x) => x.journey.attemptOf?.previous === `${person.id}/${journey.id}`);
 const waypoints = route.features
   .filter((f) => f.properties.kind === 'waypoint')
   .map((f) => f.properties as WaypointProps);
@@ -48,7 +60,12 @@ const glance: Array<[string, string]> = [
   ['Distance', `c. ${(Math.round(facets.km / 100) * 100).toLocaleString('en-GB')} km`],
   ['Travel', travel],
   ['Winters', String(facets.winters)],
-  ['Party', `${party.size}${deaths.count ? `, ${deaths.count} did not come back` : ', all came back'}${deaths.approx ? ' (to verify)' : ''}`],
+  [
+    'Party',
+    party.size === 1
+      ? `Alone${deaths.count ? ', did not come back' : ''}`
+      : `${party.size}${deaths.count ? `, ${deaths.count} did not come back` : ', all came back'}${deaths.approx ? ' (to verify)' : ''}`,
+  ],
   ['Leader’s age', `${facets.leaderAge} at departure`],
   ['Funded by', fundingLabel[journey.funding]],
 ];
@@ -107,6 +124,15 @@ const hasSchematic = route.features.some((f) => f.properties.kind === 'leg' && f
             </>
           )
         }
+        {
+          next && (
+            <p class="attempt-link">
+              {next.person.id === person.id ? 'Tried again' : 'Tried again by ' + next.person.name}:{' '}
+              <a href={next.href}>{next.journey.title}</a> ({next.journey.years}),{' '}
+              {outcomeLabel[next.journey.outcome.status].toLowerCase()}.
+            </p>
+          )
+        }
       </section>
 
       {
@@ -128,6 +154,11 @@ const hasSchematic = route.features.some((f) => f.properties.kind === 'leg' && f
                 <span class={`outcome outcome-${journey.outcome.status}`}>{outcomeLabel[journey.outcome.status]}</span>
               </li>
             </ol>
+            {previous && (
+              <p class="attempt-link">
+                Earlier attempt: <a href={previous.href}>{previous.journey.title}</a> ({previous.journey.years})
+              </p>
+            )}
           </section>
         )
       }
@@ -241,6 +272,14 @@ const hasSchematic = route.features.some((f) => f.properties.kind === 'leg' && f
   }
   .result .outcome {
     margin: 2px 0 6px;
+  }
+  .attempt-link {
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    margin-top: 14px;
+  }
+  .attempt-link a {
+    color: var(--route);
   }
   .attempts ol {
     list-style: none;

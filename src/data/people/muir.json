@@ -1,0 +1,173 @@
+{
+  "id": "muir",
+  "name": "John Muir",
+  "lived": "1838–1914",
+  "born": "1838-04-21",
+  "nationality": "Scottish-born American naturalist",
+  "journeys": [
+    {
+      "id": "thousand-mile-walk-1867",
+      "title": "The Thousand-Mile Walk to the Gulf",
+      "years": "1867–1868",
+      "vessel": "On foot and alone, with a plant press and a few books",
+      "route": "muir-1867",
+      "summary": "In March 1867 a file slipped in an Indianapolis factory and pierced Muir's eye; for weeks he couldn't see at all. When his sight came back he decided to stop working on machines and go and look at the world. He would walk to the Gulf of Mexico, sail for South America and follow the Amazon, as his hero Alexander von Humboldt had explored the continent. He got as far as Cuba.",
+      "goal": {
+        "kind": "personal",
+        "official": "Walk from Kentucky to the Gulf of Mexico, then sail to South America and go down the Amazon, botanising all the way.",
+        "target": {
+          "name": "The Amazon",
+          "coord": [
+            -60.02,
+            -3.12
+          ]
+        }
+      },
+      "outcome": {
+        "status": "failed",
+        "text": "Fever, probably malaria, caught him in Florida and kept him in bed for about three months. Still weak in Cuba and unable to find a ship to South America, he gave up the Amazon for now and went to California.",
+        "foundInstead": "California. He landed in San Francisco in March 1868 and walked to Yosemite. The Sierra Nevada became his life's work, and the Amazon waited 44 years."
+      },
+      "party": {
+        "size": 1,
+        "source": "Muir, A Thousand-Mile Walk to the Gulf (1916)"
+      },
+      "deaths": {
+        "count": 0,
+        "source": "Muir, A Thousand-Mile Walk to the Gulf (1916)"
+      },
+      "funding": "private",
+      "knownFor": [
+        "science"
+      ],
+      "sourceKind": "journal",
+      "turningPoints": [
+        {
+          "date": "1867-09-02",
+          "at": "louisville",
+          "title": "By the wildest way",
+          "text": "Muir crossed the Ohio to Louisville, looked at a map just long enough to pick a direction, and started south, choosing the wildest and least-trodden way he could find. In his notebook he wrote his address as “John Muir, Earth-planet, Universe.”"
+        },
+        {
+          "date": "1867-09-12",
+          "at": "cumberland",
+          "title": "The first real mountains",
+          "text": "The Cumberland Mountains were the first big mountains he had ever climbed. He walked through a South still wrecked by the Civil War, sleeping in barns, in the woods, or with families who took him in.",
+          "approx": true
+        },
+        {
+          "date": "1867-10-08",
+          "at": "savannah",
+          "title": "Camping among the tombs",
+          "text": "Almost penniless, waiting for money from home, he slept for about a week in Bonaventure Cemetery outside Savannah, under its live oaks, living on a few crackers a day.",
+          "approx": true
+        },
+        {
+          "date": "1867-10-23",
+          "at": "cedar-keys",
+          "title": "Fever at Cedar Keys",
+          "text": "He reached the Gulf coast and took a job at a sawmill to pay for a passage south. Within days fever struck. For about three months he lay ill in the mill owner's house, close to dying."
+        },
+        {
+          "date": "1868-01-12",
+          "at": "havana",
+          "title": "Not this time",
+          "text": "The schooner Island Belle took him to Havana. He spent a month botanising around the harbour, too weak for the tropics and unable to find a ship to South America. So he turned north instead: to New York, and from there to California.",
+          "approx": true
+        }
+      ]
+    },
+    {
+      "id": "south-america-africa-1911",
+      "title": "The Amazon at 73, and on to Africa",
+      "years": "1911–1912",
+      "vessel": "Steamers, river boats and railways, travelling alone",
+      "route": "muir-1911",
+      "summary": "Muir never forgot the Amazon. In August 1911, aged 73, famous and a widower, he finished his books and set off alone. He went up the Amazon, crossed the Andes to see the monkey-puzzle forests of Chile, sailed to Africa for the baobabs of the Zambezi, and stood where the Nile leaves Lake Victoria. He came home eight months later; he died in 1914.",
+      "goal": {
+        "kind": "personal",
+        "official": "See the Amazon at last, then the araucaria forests of Brazil and Chile and the baobab trees of Africa.",
+        "target": {
+          "name": "The Amazon",
+          "coord": [
+            -60.02,
+            -3.12
+          ]
+        }
+      },
+      "outcome": {
+        "status": "reached",
+        "text": "He went up the Amazon to Manaus, saw the araucaria forests and the baobabs, and reached the head of the Nile. He was back in New York on 26 March 1912 after about 40,000 miles, he reckoned."
+      },
+      "party": {
+        "size": 1,
+        "source": "John Muir's Last Journey, ed. Branch (2001)",
+        "note": "He travelled alone, staying with hosts and fellow passengers along the way."
+      },
+      "deaths": {
+        "count": 0,
+        "source": "John Muir's Last Journey, ed. Branch (2001)"
+      },
+      "funding": "private",
+      "knownFor": [
+        "comeback"
+      ],
+      "sourceKind": "journal",
+      "turningPoints": [
+        {
+          "date": "1911-08-12",
+          "at": "new-york",
+          "title": "Alone at 73",
+          "text": "Friends thought it was madness for a man of 73 to go alone to the tropics. Muir had spent the year writing, and he wanted, at last, to see the river he had set out for in 1867.",
+          "approx": true
+        },
+        {
+          "date": "1911-09-06",
+          "at": "manaus",
+          "title": "Up the Amazon, 44 years late",
+          "text": "From Pará he took a river steamer about 1,600 km up the Amazon to Manaus, the journey his younger self had planned from a sickbed in Florida.",
+          "approx": true
+        },
+        {
+          "date": "1911-11-17",
+          "at": "victoria",
+          "title": "The monkey-puzzle forests",
+          "text": "He crossed the Andes by train and went south through Chile to the forests of Araucaria araucana, the monkey-puzzle tree, which he had wanted to see in the wild for years.",
+          "approx": true
+        },
+        {
+          "date": "1912-01-17",
+          "at": "victoria-falls",
+          "title": "Baobabs on the Zambezi",
+          "text": "After a long detour by way of Tenerife to reach Cape Town, he rode the railway north to Victoria Falls to see the baobab trees.",
+          "approx": true
+        },
+        {
+          "date": "1912-02-11",
+          "at": "jinja",
+          "title": "Where the Nile begins",
+          "text": "By the Uganda Railway and a lake steamer he reached the falls where the Nile leaves Lake Victoria, and watched the river start its long journey north.",
+          "approx": true
+        },
+        {
+          "date": "1912-03-26",
+          "at": "new-york-2",
+          "title": "Home",
+          "text": "Back in New York after eight months. He went home to California to work on his books and to keep fighting the Hetch Hetchy dam. He died in December 1914."
+        }
+      ],
+      "attemptOf": {
+        "goal": "muir-amazon",
+        "previous": "muir/thousand-mile-walk-1867",
+        "earlier": [
+          {
+            "who": "John Muir",
+            "year": 1867,
+            "outcome": "failed",
+            "note": "The Thousand-Mile Walk: fever in Florida, and California instead."
+          }
+        ]
+      }
+    }
+  ]
+}

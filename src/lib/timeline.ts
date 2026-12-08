@@ -25,6 +25,8 @@ export interface LegProps {
   mode: Mode;
   /** True when the line only joins the endpoints and the real path is not yet researched. */
   schematic?: boolean;
+  /** River, lake or canal: water the basemap draws as land, so the land check skips this leg. */
+  inland?: boolean;
 }
 export interface RouteCollection {
   type: 'FeatureCollection';

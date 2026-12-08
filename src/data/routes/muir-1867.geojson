@@ -1,0 +1,547 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "louisville",
+    "name": "Louisville, Kentucky",
+    "arrive": "1867-09-02",
+    "approx": true,
+    "source": "Muir, A Thousand-Mile Walk to the Gulf (1916), from his 1867–68 journal",
+    "note": "His journal starts on 1 September 1867, leaving Indianapolis by train; the walk began at Louisville."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -85.76,
+     38.25
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "mammoth-cave",
+    "name": "Mammoth Cave",
+    "arrive": "1867-09-06",
+    "approx": true,
+    "source": "Muir, A Thousand-Mile Walk to the Gulf (1916), from his 1867–68 journal"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.1,
+     37.19
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "cumberland",
+    "name": "Cumberland Mountains",
+    "arrive": "1867-09-12",
+    "approx": true,
+    "source": "Muir, A Thousand-Mile Walk to the Gulf (1916), from his 1867–68 journal"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -84.93,
+     36.43
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "kingston",
+    "name": "Kingston, Tennessee",
+    "arrive": "1867-09-15",
+    "approx": true,
+    "source": "Muir, A Thousand-Mile Walk to the Gulf (1916), from his 1867–68 journal"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -84.51,
+     35.88
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "murphy",
+    "name": "Murphy, North Carolina",
+    "arrive": "1867-09-19",
+    "approx": true,
+    "source": "Muir, A Thousand-Mile Walk to the Gulf (1916), from his 1867–68 journal"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -84.03,
+     35.09
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "athens",
+    "name": "Athens, Georgia",
+    "arrive": "1867-09-28",
+    "approx": true,
+    "source": "Muir, A Thousand-Mile Walk to the Gulf (1916), from his 1867–68 journal"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.38,
+     33.96
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "augusta",
+    "name": "Augusta, Georgia",
+    "arrive": "1867-10-01",
+    "approx": true,
+    "source": "Muir, A Thousand-Mile Walk to the Gulf (1916), from his 1867–68 journal"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -81.97,
+     33.47
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "savannah",
+    "name": "Bonaventure Cemetery, Savannah",
+    "arrive": "1867-10-08",
+    "approx": true,
+    "depart": "1867-10-14",
+    "source": "Muir, A Thousand-Mile Walk to the Gulf (1916), from his 1867–68 journal",
+    "note": "Out of money, he camped among the graves for about a week waiting for a remittance from home."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -81.05,
+     32.04
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "fernandina",
+    "name": "Fernandina, Florida",
+    "arrive": "1867-10-15",
+    "approx": true,
+    "source": "Muir, A Thousand-Mile Walk to the Gulf (1916), from his 1867–68 journal"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -81.46,
+     30.67
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "gainesville",
+    "name": "Gainesville, Florida",
+    "arrive": "1867-10-19",
+    "approx": true,
+    "source": "Muir, A Thousand-Mile Walk to the Gulf (1916), from his 1867–68 journal"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -82.32,
+     29.65
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "cedar-keys",
+    "name": "Cedar Keys, Florida",
+    "arrive": "1867-10-23",
+    "approx": false,
+    "depart": "1868-01-06",
+    "source": "Muir, A Thousand-Mile Walk to the Gulf (1916), from his 1867–68 journal",
+    "note": "Fell ill with fever (probably malaria) soon after arriving and spent about three months recovering at the sawmill owner’s house. Sailed for Cuba on the schooner Island Belle in January 1868."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.03,
+     29.14
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "havana",
+    "name": "Havana, Cuba",
+    "arrive": "1868-01-12",
+    "approx": true,
+    "depart": "1868-02-10",
+    "source": "Muir, A Thousand-Mile Walk to the Gulf (1916), from his 1867–68 journal",
+    "note": "About a month in Havana, botanising around the harbour. From here he went to New York and on to California, not South America."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -82.36,
+     23.14
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "louisville",
+    "to": "mammoth-cave",
+    "mode": "foot"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -85.76,
+      38.25
+     ],
+     [
+      -85.9,
+      37.75
+     ],
+     [
+      -86.1,
+      37.19
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "mammoth-cave",
+    "to": "cumberland",
+    "mode": "foot"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -86.1,
+      37.19
+     ],
+     [
+      -85.6,
+      36.95
+     ],
+     [
+      -85.37,
+      36.79
+     ],
+     [
+      -84.93,
+      36.43
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "cumberland",
+    "to": "kingston",
+    "mode": "foot"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -84.93,
+      36.43
+     ],
+     [
+      -84.51,
+      35.88
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "kingston",
+    "to": "murphy",
+    "mode": "foot"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -84.51,
+      35.88
+     ],
+     [
+      -84.37,
+      35.52
+     ],
+     [
+      -84.03,
+      35.09
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "murphy",
+    "to": "athens",
+    "mode": "foot"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -84.03,
+      35.09
+     ],
+     [
+      -83.95,
+      34.88
+     ],
+     [
+      -83.82,
+      34.3
+     ],
+     [
+      -83.38,
+      33.96
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "athens",
+    "to": "augusta",
+    "mode": "foot"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -83.38,
+      33.96
+     ],
+     [
+      -82.7,
+      33.6
+     ],
+     [
+      -81.97,
+      33.47
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "augusta",
+    "to": "savannah",
+    "mode": "foot"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -81.97,
+      33.47
+     ],
+     [
+      -81.6,
+      32.9
+     ],
+     [
+      -81.2,
+      32.3
+     ],
+     [
+      -81.05,
+      32.04
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "savannah",
+    "to": "fernandina",
+    "mode": "ship",
+    "inland": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -81.05,
+      32.04
+     ],
+     [
+      -80.98,
+      31.95
+     ],
+     [
+      -81.1,
+      31.6
+     ],
+     [
+      -81.25,
+      31.2
+     ],
+     [
+      -81.4,
+      30.85
+     ],
+     [
+      -81.46,
+      30.67
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "fernandina",
+    "to": "gainesville",
+    "mode": "foot"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -81.46,
+      30.67
+     ],
+     [
+      -81.95,
+      30.2
+     ],
+     [
+      -82.32,
+      29.65
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "gainesville",
+    "to": "cedar-keys",
+    "mode": "foot"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -82.32,
+      29.65
+     ],
+     [
+      -82.65,
+      29.45
+     ],
+     [
+      -83.03,
+      29.14
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "cedar-keys",
+    "to": "havana",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -83.03,
+      29.14
+     ],
+     [
+      -83.2,
+      28.9
+     ],
+     [
+      -83.6,
+      26.5
+     ],
+     [
+      -83.2,
+      24
+     ],
+     [
+      -82.45,
+      23.3
+     ],
+     [
+      -82.36,
+      23.14
+     ]
+    ]
+   }
+  }
+ ]
+}

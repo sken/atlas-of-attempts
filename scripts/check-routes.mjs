@@ -1,7 +1,8 @@
 // Checks every route in src/data/routes:
 //  - each leg starts and ends at a waypoint, legs chain in order
 //  - waypoint dates never run backwards; every waypoint names a source
-//  - sea legs (ship, canoe) never cross land
+//  - sea legs (ship, canoe) never cross land, except legs marked `inland`
+//    (rivers, lakes, canals: the basemap has no inland water)
 //
 // Land comes from public/basemap (10 m coast in regional files, 50 m
 // elsewhere), the same land the map draws. Run `npm run check:routes`; exits 1 on a problem.
@@ -92,7 +93,7 @@ for (const file of readdirSync(ROUTES).filter((f) => f.endsWith('.geojson'))) {
     if (to.properties.arrive < leave) fail(`${label}: arrives before it leaves`);
     lastDate = to.properties.depart ?? to.properties.arrive;
 
-    if (!SEA_MODES.has(p.mode)) continue;
+    if (!SEA_MODES.has(p.mode) || p.inland) continue;
     for (let j = 0; j < cs.length - 1; j++) {
       const real = landHits(cs[j], cs[j + 1]).filter(
         ({ pt }) =>

@@ -80,7 +80,6 @@ const groups = [
 
 // Stories on the way. Each moves to the live list once its data is in src/data.
 const upcoming = [
-  { name: 'John Muir', title: 'Failed young, made it at 73', years: '1867 · 1911–12' },
   { name: 'Alexander von Humboldt', title: 'Up the Orinoco, and almost up Chimborazo', years: '1799–1804' },
   { name: 'James Cook', title: 'The Endeavour and the southern continent that wasn’t there', years: '1768–71' },
 ];
@@ -178,7 +177,7 @@ const fmtDays = (d: number) => (d < 365 ? `${Math.round(d / 30.44)} months` : `$
                   <span class="meta">
                     <span class={`outcome outcome-${s.outcome}`}>{outcomeLabel[s.outcome]}</span>
                     <span>
-                      {fmtDays(s.days)} · {fmtKm(s.km)} · {s.party} people
+                      {fmtDays(s.days)} · {fmtKm(s.km)} · {s.party === 1 ? 'alone' : `${s.party} people`}
                     </span>
                   </span>
                 </a>

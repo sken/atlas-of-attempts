@@ -25,7 +25,8 @@ person                      src/data/people/<id>.json
        │                kind: passage | summit | quest | survey | personal
        ├─ route         id of src/data/routes/<id>.geojson: dated waypoints
        │                (arrive, depart?, approx?, source) and legs between
-       │                them, travel mode per leg: ship | foot | horse | canoe | sledge | rail
+       │                them, travel mode per leg: ship | foot | horse | canoe | sledge | rail;
+       │                inland? on boat legs over rivers, lakes or canals (not in the basemap)
        ├─ outcome       reached | partly | failed | lost  + "found instead"
        ├─ turningPoints [{ date, at (waypoint id), title, text, approx? }]
        ├─ attemptOf?    links repeated tries at the same goal (e.g. Muir 1867 → 1911)

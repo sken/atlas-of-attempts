@@ -130,6 +130,10 @@ const payload = {
       outcome: Outcome;
     };
     const tl = buildTimeline(payload.route);
+    // Rivers, lakes and canals: 'By boat' rather than 'At sea'.
+    const legInland = payload.route.features
+      .filter((f) => f.properties.kind === 'leg')
+      .map((f) => !!(f.properties as { inland?: boolean }).inland);
     const tps = payload.turningPoints
       .map((tp) => ({ ...tp, t: timeForDate(tl, parseDate(tp.date)), coord: tl.waypoints.get(tp.at)?.coord }))
       .sort((a, b) => a.t - b.t);
@@ -214,7 +218,7 @@ const payload = {
       // MapLibre sets the marker's own opacity (globe occlusion), so fade an inner element.
       el.innerHTML = `<span class="place-inner"><span class="place-dot"></span><span class="place-name"></span></span>`;
       el.querySelector('.place-name')!.textContent = w.name;
-      new Marker({ element: el, anchor: 'left', offset: [-4, 0] }).setLngLat(w.coord).addTo(map);
+      new Marker({ element: el, anchor: 'left', offset: [-4, 0], opacityWhenCovered: '0' }).setLngLat(w.coord).addTo(map);
       placeMarkers.push({ el, t: at });
     };
     for (const s of tl.steps) {
@@ -247,7 +251,8 @@ const payload = {
       for (const el of order) {
         const name = el.querySelector<HTMLElement>('.place-name, .target-name')!;
         const r = name.getBoundingClientRect();
-        if (!r.width) continue;
+        // Skip names with no size, and markers MapLibre hides on the far side of the globe.
+        if (!r.width || el.style.opacity === '0') continue;
         const crowded = kept.some((k) => hit(r, k));
         el.classList.toggle('crowded', crowded);
         if (!crowded) kept.push(r);
@@ -260,7 +265,7 @@ const payload = {
       targetEl.className = 'target';
       targetEl.innerHTML = `<span class="target-inner"><span class="target-ring"></span><span class="target-name"></span></span>`;
       targetEl.querySelector('.target-name')!.textContent = `Goal: ${payload.target.name}`;
-      new Marker({ element: targetEl, anchor: 'left', offset: [-9, 0] }).setLngLat(payload.target.coord).addTo(map);
+      new Marker({ element: targetEl, anchor: 'left', offset: [-9, 0], opacityWhenCovered: '0' }).setLngLat(payload.target.coord).addTo(map);
       labelled.push(targetEl);
     }
 
@@ -388,7 +393,7 @@ const payload = {
       if (s.mode === 'horse') return 'Overland, with pack animals';
       if (s.mode === 'canoe') return 'By canoe';
       if (s.mode === 'rail') return 'By rail';
-      return 'Under sail';
+      return s.leg !== undefined && legInland[s.leg] ? 'By boat' : 'At sea';
     }
 
     function moveCamera() {
