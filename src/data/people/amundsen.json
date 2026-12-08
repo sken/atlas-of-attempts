@@ -2,6 +2,7 @@
   "id": "amundsen",
   "name": "Roald Amundsen",
   "lived": "1872–1928",
+  "born": "1872-07-16",
   "nationality": "Norwegian",
   "journeys": [
     {
@@ -12,6 +13,7 @@
       "route": "amundsen-gjoa",
       "summary": "For more than three centuries, ships tried to sail across the top of North America from the Atlantic to the Pacific. Most turned back; Franklin's 129 men never came home. Amundsen went with the smallest ship and crew anyone had tried, and he made it.",
       "goal": {
+        "kind": "passage",
         "official": "Find the North Magnetic Pole and make two years of magnetic observations near it.",
         "secret": "Be the first to sail the whole Northwest Passage. The science paid for the trip; the passage was what he wanted.",
         "target": {
@@ -27,6 +29,23 @@
         "text": "First ship to sail through the Northwest Passage, Atlantic to Pacific, arriving at Nome on 31 August 1906.",
         "foundInstead": "The North Magnetic Pole doesn't stay put: it had moved since James Clark Ross located it in 1831. And from the Netsilik Inuit at Gjøa Haven he learned fur clothing, dog driving and snow houses, which he took to the South Pole five years later."
       },
+      "party": {
+        "size": 7,
+        "source": "Amundsen, The North West Passage (1908)",
+        "note": "Amundsen and six crew."
+      },
+      "deaths": {
+        "count": 1,
+        "source": "Amundsen, The North West Passage (1908)",
+        "approx": true,
+        "note": "Gustav Juel Wiik fell ill and died during the third winter, 1906. To verify."
+      },
+      "funding": "private",
+      "knownFor": [
+        "first"
+      ],
+      "localHelp": "The Netsilik Inuit at Gjøa Haven taught the crew fur clothing, dog driving and snow-house building.",
+      "sourceKind": "expedition-account",
       "turningPoints": [
         {
           "date": "1903-06-16",

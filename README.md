@@ -11,7 +11,7 @@ See `CLAUDE.md` for the project brief and data model.
 ```sh
 npm install
 npm run dev            # http://localhost:4321
-npm run build          # checks routes, then builds to dist/
+npm run build          # checks routes and people data, then builds to dist/
 npm run preview        # serves dist/ with wrangler, like production
 npm run deploy         # build + wrangler deploy (needs Cloudflare login)
 ```
@@ -22,10 +22,13 @@ npm run deploy         # build + wrangler deploy (needs Cloudflare login)
 | --- | --- |
 | `src/data/people/*.json` | People and their journeys: goal, outcome, turning points, earlier attempts |
 | `src/data/routes/*.geojson` | Routes: `waypoint` points (dates, source) and `leg` lines (mode) between them |
+| `src/lib/vocabulary.ts` | Allowed values for the hand-entered filters (goal kind, funding, …) |
+| `src/lib/facets.ts` | Filters computed from a route: duration, distance, travel mode, winters, era, region |
 | `src/lib/timeline.ts` | Turns a route into an animation timeline (real dates vs. screen time) |
 | `src/components/JourneyMap.astro` | The animated map: globe, fog of the unexplored, ship, turning-point cards |
 | `public/basemap/` | Natural Earth land and coastlines (generated, see below) |
 | `scripts/check-routes.mjs` | Validates routes; runs before every build |
+| `scripts/check-people.ts` | Validates people/journey data against the vocabulary; runs before every build |
 | `scripts/build-basemap.mjs` | Regenerates `public/basemap/` from Natural Earth |
 
 ## Route data

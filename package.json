@@ -5,11 +5,13 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run check:routes && astro build",
+    "build": "npm run check && astro build",
     "preview": "wrangler dev",
     "deploy": "npm run build && wrangler deploy",
     "basemap": "node scripts/build-basemap.mjs",
-    "check:routes": "node scripts/check-routes.mjs"
+    "check:routes": "node scripts/check-routes.mjs",
+    "check": "npm run check:routes && npm run check:people",
+    "check:people": "node scripts/check-people.ts"
   },
   "dependencies": {
     "astro": "^7.4.14",

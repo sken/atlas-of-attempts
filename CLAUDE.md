@@ -17,16 +17,59 @@ a route and an outcome, and the map shows how close they got.
 ## Data model (per journey)
 
 ```
-person
+person                      src/data/people/<id>.json
+  ├─ id, name, lived, born (ISO date), nationality
   └─ journeys[]
-       ├─ id, title, years
-       ├─ goal          { official, secret? }
-       ├─ route         GeoJSON LineString/MultiLineString, timestamped waypoints,
-       │                travel mode per leg: ship | foot | canoe | sledge | rail
+       ├─ id, title, years, vessel?, summary
+       ├─ goal          { kind, official, secret?, target? }
+       │                kind: passage | summit | quest | survey | personal
+       ├─ route         id of src/data/routes/<id>.geojson: dated waypoints
+       │                (arrive, depart?, approx?, source) and legs between
+       │                them, travel mode per leg: ship | foot | canoe | sledge | rail
        ├─ outcome       reached | partly | failed | lost  + "found instead"
-       ├─ turningPoints [{ date, coords, title, text }]
-       └─ attemptOf?    links repeated tries at the same goal (e.g. Muir 1867 → 1911)
+       ├─ turningPoints [{ date, at (waypoint id), title, text, approx? }]
+       ├─ attemptOf?    links repeated tries at the same goal (e.g. Muir 1867 → 1911)
+       ├─ party         { size, source, approx?, note? }   everyone who set out
+       ├─ deaths        { count, source, approx?, note? }  who didn't come back
+       ├─ funding       state | society | private | commercial
+       ├─ sourceKind    journal | expedition-account | reconstruction
+       ├─ region?       override of the computed region(s)
+       ├─ knownFor?     first | survival | rivalry | science | tragedy | comeback
+       └─ localHelp?    text: Indigenous guides or knowledge that made a difference
 ```
+
+Allowed values live in `src/lib/vocabulary.ts`. `npm run check` validates
+people and routes before every build.
+
+## Filters
+
+Every journey can be filtered by these. Computed ones come from the route and
+dates (`src/lib/facets.ts`), so a new story needs no extra data for them.
+
+| Filter | Values | From |
+| --- | --- | --- |
+| Goal type | passage · pole/summit · quest · science/survey · personal | `goal.kind` |
+| Outcome | reached · partly · turned back · lost | `outcome.status` |
+| Travel | ship · foot · canoe · sledge · rail · mixed (no mode ≥ 70% of distance) | computed |
+| Era | before 1600 · 1600–1800 · 1800–1900 · after 1900 | computed |
+| Region | arctic · antarctic · australia · americas · africa · europe · asia · ocean | computed, `region` overrides |
+| Duration | under 6 months · 6–18 months · 18–36 months · longer | computed |
+| Distance | under 2,000 · 2,000–10,000 · over 10,000 km | computed |
+| Winters | none · one · several (midwinters passed during the journey) | computed |
+| Party size | alone · 2–5 · 6–30 · 30–150 · over 150 | `party.size` |
+| Deaths | none · some · all | `deaths.count` vs `party.size` |
+| Leader's age | under 30 · 30–50 · over 50, at departure | computed from `born` |
+| Funded by | state/navy · scientific society · private · commercial | `funding` |
+
+Planned use on desktop: goal type, outcome, travel, era and region as filter
+chips; duration, distance and party size as sliders or sort orders. Deaths,
+funding, leader's age, `knownFor` and `localHelp` show on the story page.
+Party size and deaths need a source like waypoints do; mark disputed numbers
+`approx`.
+
+Possible next category: **first European crossing of Australia** (Burke & Wills
+1860–61, died returning; Stuart 1862, made it and back). Frame it as the first
+*European* crossing.
 
 Routes are **reconstructions** from dated waypoints. There is no GPS data for
 historical voyages. Sea legs between waypoints should follow real channels and

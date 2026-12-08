@@ -1,6 +1,13 @@
 import type { RouteCollection } from './timeline';
+import type { Funding, GoalKind, KnownFor, Outcome, Region, SourceKind } from './vocabulary';
+export * from './vocabulary';
 
-export type Outcome = 'reached' | 'partly' | 'failed' | 'lost';
+/** A number that needs a source, like a waypoint date. */
+export interface Sourced {
+  source: string;
+  approx?: boolean;
+  note?: string;
+}
 
 export interface TurningPoint {
   date: string;
@@ -18,8 +25,25 @@ export interface Journey {
   vessel?: string;
   route: string;
   summary: string;
-  goal: { official: string; secret?: string; target?: { name: string; coord: [number, number] } };
+  goal: {
+    kind: GoalKind;
+    official: string;
+    secret?: string;
+    target?: { name: string; coord: [number, number] };
+  };
   outcome: { status: Outcome; text: string; foundInstead?: string };
+  /** People who set out, the leader included. */
+  party: Sourced & { size: number };
+  /** Who didn't come back: none, some or all of the party. */
+  deaths: Sourced & { count: number };
+  funding: Funding;
+  /** Overrides the region computed from the route. */
+  region?: Region[];
+  knownFor?: KnownFor[];
+  /** Indigenous guides or knowledge that made a difference. */
+  localHelp?: string;
+  /** Best surviving record of the journey. */
+  sourceKind: SourceKind;
   turningPoints: TurningPoint[];
   attemptOf?: {
     goal: string;
@@ -32,6 +56,8 @@ export interface Person {
   id: string;
   name: string;
   lived: string;
+  /** ISO date, for the leader's age at departure. */
+  born: string;
   nationality: string;
   journeys: Journey[];
 }
