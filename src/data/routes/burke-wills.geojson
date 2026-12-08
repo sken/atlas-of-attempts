@@ -1,0 +1,494 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "royal-park",
+    "name": "Royal Park, Melbourne",
+    "arrive": "1860-08-20",
+    "approx": false,
+    "source": "Wills, field books and journal (State Library Victoria); Burke & Wills Web (burkeandwills.net.au)",
+    "note": "About 15,000 people watched the start."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     144.95,
+     -37.78
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "swan-hill",
+    "name": "Swan Hill",
+    "arrive": "1860-09-06",
+    "depart": "1860-09-08",
+    "approx": true,
+    "source": "Wills, field books and journal (State Library Victoria); Burke & Wills Web (burkeandwills.net.au)"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     143.56,
+     -35.34
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "menindee",
+    "name": "Menindee, Darling River",
+    "arrive": "1860-10-12",
+    "depart": "1860-10-19",
+    "approx": true,
+    "source": "Wills, field books and journal (State Library Victoria); Burke & Wills Web (burkeandwills.net.au)",
+    "note": "Arrival dates differ between sources; the advance party left on 19 October."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     142.42,
+     -32.4
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "torowotto",
+    "name": "Torowotto Swamp",
+    "arrive": "1860-10-29",
+    "approx": true,
+    "source": "Wills, field books and journal (State Library Victoria); Burke & Wills Web (burkeandwills.net.au)",
+    "note": "Wright turned back from here to fetch the stores left at Menindee."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     142.2,
+     -30
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "dig-tree",
+    "name": "Depot Camp 65, Cooper Creek",
+    "arrive": "1860-11-11",
+    "depart": "1860-12-16",
+    "approx": false,
+    "source": "Wills, field books and journal (State Library Victoria); Burke & Wills Web (burkeandwills.net.au)",
+    "note": "Reached Cooper Creek on 11 November; Camp 65, by the coolibah later called the Dig Tree, was set up later in the month."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     141.08,
+     -27.62
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "camp-119",
+    "name": "Camp 119, Little Bynoe River",
+    "arrive": "1861-02-09",
+    "depart": "1861-02-12",
+    "approx": true,
+    "source": "Wills, field books and journal (State Library Victoria); Burke & Wills Web (burkeandwills.net.au)",
+    "note": "About 40 km south-west of present-day Normanton. Burke and Wills walked on towards the sea from here."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.82,
+     -17.93
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "gray",
+    "name": "Where Gray died",
+    "arrive": "1861-04-17",
+    "approx": true,
+    "source": "Wills, field books and journal (State Library Victoria); Burke & Wills Web (burkeandwills.net.au)",
+    "note": "Charles Gray died on 17 April 1861. Exact place uncertain."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.9,
+     -26.8
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "dig-tree-2",
+    "name": "Depot Camp 65, Cooper Creek",
+    "arrive": "1861-04-21",
+    "depart": "1861-04-23",
+    "approx": false,
+    "source": "Wills, field books and journal (State Library Victoria); Burke & Wills Web (burkeandwills.net.au)",
+    "note": "Brahe had left the same morning, about nine hours earlier."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     141.08,
+     -27.62
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "innamincka",
+    "name": "Cooper Creek, near Innamincka",
+    "arrive": "1861-06-30",
+    "depart": "1861-09-15",
+    "approx": true,
+    "source": "Wills, field books and journal (State Library Victoria); Burke & Wills Web (burkeandwills.net.au)",
+    "note": "Wills and Burke died here on or about 30 June 1861, two days apart. King was found by Howitt’s relief party on 15 September."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.78,
+     -27.72
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "royal-park",
+    "to": "swan-hill",
+    "mode": "horse"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      144.95,
+      -37.78
+     ],
+     [
+      144.75,
+      -37.35
+     ],
+     [
+      144.4,
+      -36.75
+     ],
+     [
+      143.95,
+      -36.1
+     ],
+     [
+      143.56,
+      -35.34
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "swan-hill",
+    "to": "menindee",
+    "mode": "horse"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      143.56,
+      -35.34
+     ],
+     [
+      143.56,
+      -34.64
+     ],
+     [
+      143.1,
+      -33.9
+     ],
+     [
+      142.75,
+      -33.2
+     ],
+     [
+      142.42,
+      -32.4
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "menindee",
+    "to": "torowotto",
+    "mode": "horse"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      142.42,
+      -32.4
+     ],
+     [
+      142.35,
+      -31.4
+     ],
+     [
+      142.2,
+      -30
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "torowotto",
+    "to": "dig-tree",
+    "mode": "horse"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      142.2,
+      -30
+     ],
+     [
+      141.85,
+      -29.1
+     ],
+     [
+      141.45,
+      -28.25
+     ],
+     [
+      141.08,
+      -27.62
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "dig-tree",
+    "to": "camp-119",
+    "mode": "horse"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      141.08,
+      -27.62
+     ],
+     [
+      140.95,
+      -27.1
+     ],
+     [
+      140.6,
+      -26
+     ],
+     [
+      140.35,
+      -25.1
+     ],
+     [
+      140.2,
+      -24
+     ],
+     [
+      140.15,
+      -23
+     ],
+     [
+      140.25,
+      -22
+     ],
+     [
+      140.5,
+      -21.2
+     ],
+     [
+      140.55,
+      -20.6
+     ],
+     [
+      140.75,
+      -19.6
+     ],
+     [
+      140.85,
+      -18.7
+     ],
+     [
+      140.82,
+      -17.93
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "camp-119",
+    "to": "gray",
+    "mode": "horse"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      140.82,
+      -17.93
+     ],
+     [
+      140.85,
+      -18.7
+     ],
+     [
+      140.75,
+      -19.6
+     ],
+     [
+      140.55,
+      -20.6
+     ],
+     [
+      140.5,
+      -21.2
+     ],
+     [
+      140.25,
+      -22
+     ],
+     [
+      140.15,
+      -23
+     ],
+     [
+      140.2,
+      -24
+     ],
+     [
+      140.35,
+      -25.1
+     ],
+     [
+      140.6,
+      -26
+     ],
+     [
+      140.9,
+      -26.8
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "gray",
+    "to": "dig-tree-2",
+    "mode": "horse"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      140.9,
+      -26.8
+     ],
+     [
+      140.95,
+      -27.1
+     ],
+     [
+      141.08,
+      -27.62
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "dig-tree-2",
+    "to": "innamincka",
+    "mode": "foot",
+    "schematic": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      141.08,
+      -27.62
+     ],
+     [
+      140.85,
+      -27.68
+     ],
+     [
+      140.62,
+      -27.8
+     ],
+     [
+      140.5,
+      -28.05
+     ],
+     [
+      140.55,
+      -28.2
+     ],
+     [
+      140.62,
+      -27.85
+     ],
+     [
+      140.78,
+      -27.72
+     ]
+    ]
+   }
+  }
+ ]
+}

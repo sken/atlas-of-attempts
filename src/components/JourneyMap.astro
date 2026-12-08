@@ -107,7 +107,15 @@ const payload = {
   }
 
   function shipIcon(mode: string) {
-    if (mode === 'sledge' || mode === 'foot') {
+    if (mode === 'horse') {
+      // A horseshoe: riding or leading pack animals, horses or camels.
+      return `<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="1.5"/><path d="M9.5 20.5C7.6 17.5 7.4 12.6 9.4 10c1.2-1.6 2.8-2.4 4.6-2.4s3.4.8 4.6 2.4c2 2.6 1.8 7.5-.1 10.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="10.4" cy="13" r=".7" fill="#fff"/><circle cx="17.6" cy="13" r=".7" fill="#fff"/><circle cx="10.6" cy="16.8" r=".7" fill="#fff"/><circle cx="17.4" cy="16.8" r=".7" fill="#fff"/></svg>`;
+    }
+    if (mode === 'foot') {
+      // Two footprints.
+      return `<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="1.5"/><ellipse cx="11" cy="16.5" rx="2.2" ry="3.6" fill="currentColor"/><ellipse cx="17" cy="11" rx="2.2" ry="3.6" fill="currentColor"/></svg>`;
+    }
+    if (mode === 'sledge') {
       // A dog sled seen from the side: load lashed on, runners curling up at the front.
       return `<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="1.5"/><rect x="6.5" y="9.5" width="10" height="5" rx="1" fill="currentColor"/><path d="M5 19h14.5c2.2 0 3.5-1.4 3.5-3.6M6 15h15M8 15v4M13 15v4M18 15v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     }
@@ -356,6 +364,7 @@ const payload = {
       }
       if (s.mode === 'sledge') return 'By dog sled';
       if (s.mode === 'foot') return 'On foot';
+      if (s.mode === 'horse') return 'Overland, with pack animals';
       if (s.mode === 'canoe') return 'By canoe';
       if (s.mode === 'rail') return 'By rail';
       return 'Under sail';
@@ -367,6 +376,8 @@ const payload = {
       let km = 0;
       if (tl.steps[i].kind === 'stay') {
         if (i + 1 < tl.steps.length) i++;
+        // A journey can end with a stay (waiting for rescue): keep the leg that got there in view.
+        else if (i > 0) km = tl.steps[--i].km.at(-1)!;
       } else {
         const step = tl.steps[i];
         const f = (t - step.t0) / (step.t1 - step.t0 || 1);
@@ -537,7 +548,8 @@ const payload = {
     filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.25));
   }
   .journey-map .ship[data-mode='sledge'],
-  .journey-map .ship[data-mode='foot'] {
+  .journey-map .ship[data-mode='foot'],
+  .journey-map .ship[data-mode='horse'] {
     color: var(--route-sledge);
   }
   .journey-map .ship svg {

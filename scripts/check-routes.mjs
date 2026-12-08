@@ -12,7 +12,7 @@ import * as turf from '@turf/turf';
 const ROUTES = 'src/data/routes';
 const BASEMAP = 'public/basemap';
 const SEA_MODES = new Set(['ship', 'canoe']);
-const MODES = new Set(['ship', 'foot', 'canoe', 'sledge', 'rail']);
+const MODES = new Set(['ship', 'foot', 'horse', 'canoe', 'sledge', 'rail']);
 // Allowance at a waypoint that is a harbour: a coastal town may sit on the
 // land polygon at 10 m resolution.
 const HARBOUR_KM = 2;

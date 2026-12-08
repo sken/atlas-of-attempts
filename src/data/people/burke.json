@@ -1,0 +1,129 @@
+{
+  "id": "burke",
+  "name": "Robert O'Hara Burke",
+  "lived": "1821–1861",
+  "born": "1821-05-06",
+  "nationality": "Irish-born, Victorian police officer",
+  "journeys": [
+    {
+      "id": "victorian-expedition-1860",
+      "title": "Burke and Wills: Melbourne to the Gulf",
+      "years": "1860–1861",
+      "vessel": "Led by Burke, with William John Wills as surveyor; 26 camels, 23 horses and six wagons at the start",
+      "route": "burke-wills",
+      "summary": "No European had crossed Australia from south to north. Victoria sent the largest and most expensive expedition in the colony's history to do it, racing South Australia's John McDouall Stuart. Burke and Wills reached the tidal rivers of the Gulf of Carpentaria, then died on the way back, a few days' walk from people who could have kept them alive.",
+      "goal": {
+        "kind": "passage",
+        "official": "Cross the continent from Melbourne to the Gulf of Carpentaria and report on the country between.",
+        "secret": "Get there before Stuart. Victoria and South Australia both wanted the route for a telegraph line to the north coast.",
+        "target": {
+          "name": "Gulf of Carpentaria",
+          "coord": [
+            140.6,
+            -17.35
+          ]
+        }
+      },
+      "outcome": {
+        "status": "lost",
+        "text": "The first European crossing of Australia: Burke and Wills reached tidal water near the Gulf in February 1861, but mangrove swamps kept them from the open sea. Seven men died, Burke and Wills among them. Only John King came back from the party that went north.",
+        "foundInstead": "The country between Cooper Creek and the Gulf was not desert but grassland after rain. The search parties sent to find them (Howitt, McKinlay, Landsborough, Walker) mapped much of inland Queensland, and pastoral stations followed within a few years."
+      },
+      "party": {
+        "size": 19,
+        "source": "State Library Victoria; Burke & Wills Web",
+        "approx": true,
+        "note": "Nineteen men left Melbourne. Some resigned or were dismissed on the way and others joined, among them William Wright at Menindee."
+      },
+      "deaths": {
+        "count": 7,
+        "source": "State Library Victoria; Burke & Wills Web",
+        "note": "Burke, Wills and Charles Gray of the party that went north; Ludwig Becker, William Purcell, Charles Stone and William Patton of the supply and depot parties."
+      },
+      "funding": "society",
+      "knownFor": [
+        "first",
+        "tragedy",
+        "rivalry"
+      ],
+      "localHelp": "The Yandruwandha people of Cooper Creek gave the starving men fish and nardoo cakes. John King survived only because they took him in; he was living with them when Howitt's relief party found him in September 1861.",
+      "sourceKind": "journal",
+      "turningPoints": [
+        {
+          "date": "1860-08-20",
+          "at": "royal-park",
+          "title": "The grand departure",
+          "text": "About 15,000 people came to Royal Park to watch the expedition leave with twenty tons of stores, camels imported from India, and a leader who had never explored anywhere."
+        },
+        {
+          "date": "1860-10-19",
+          "at": "menindee",
+          "title": "Splitting the party",
+          "text": "Too slow, Burke decided. He left most of the stores at Menindee and pushed on with a small advance party, trusting William Wright to bring the rest up behind him. Wright didn't leave Menindee until late January.",
+          "approx": true
+        },
+        {
+          "date": "1860-12-16",
+          "at": "dig-tree",
+          "title": "The dash north",
+          "text": "Burke, Wills, John King and Charles Gray left Cooper Creek for the Gulf with six camels and a horse. William Brahe was to wait at the depot: three months, Burke said; four, Wills asked."
+        },
+        {
+          "date": "1861-02-11",
+          "at": "camp-119",
+          "title": "Mangroves, not the sea",
+          "text": "Burke and Wills waded on through swamp towards the coast and found the water rising and falling with the tide. Mangroves stopped them before they could see the open sea. They had crossed the continent, with half their food gone.",
+          "approx": true
+        },
+        {
+          "date": "1861-04-17",
+          "at": "gray",
+          "title": "Gray dies",
+          "text": "Charles Gray, caught taking extra flour and struck by Burke for it, died of exhaustion four days short of the depot."
+        },
+        {
+          "date": "1861-04-21",
+          "at": "dig-tree-2",
+          "title": "Nine hours late",
+          "text": "They reached the depot in the evening and found it empty. Brahe had left that morning, after four months, carving a message into a coolibah: DIG. Too weak to catch him, they buried a note of their own and set off for Mount Hopeless, 240 km south-west."
+        },
+        {
+          "date": "1861-06-30",
+          "at": "innamincka",
+          "title": "Death on Cooper Creek",
+          "text": "The camels died or were shot; they failed to find a way to Mount Hopeless and came back to the creek. Wills died first, around the end of June, and Burke a couple of days later.",
+          "approx": true
+        },
+        {
+          "date": "1861-09-15",
+          "at": "innamincka",
+          "title": "King is found",
+          "text": "Alfred Howitt's relief party found John King living with the Yandruwandha, the only survivor of the four who had gone north."
+        }
+      ],
+      "attemptOf": {
+        "goal": "first-european-crossing-of-australia",
+        "earlier": [
+          {
+            "who": "Charles Sturt",
+            "year": 1844,
+            "outcome": "failed",
+            "note": "Tried to reach the centre from the south; stopped by the stony desert north of Cooper Creek."
+          },
+          {
+            "who": "Ludwig Leichhardt",
+            "year": 1848,
+            "outcome": "lost",
+            "note": "Set out to cross east to west and vanished."
+          },
+          {
+            "who": "John McDouall Stuart",
+            "year": 1860,
+            "outcome": "failed",
+            "note": "Reached Attack Creek, past the centre, and turned back."
+          }
+        ]
+      }
+    }
+  ]
+}

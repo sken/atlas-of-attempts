@@ -38,7 +38,7 @@ A route is a GeoJSON FeatureCollection with two kinds of feature:
 - **waypoint** (Point): `id`, `name`, `arrive`, optional `depart` (a stay, e.g. a
   wintering), `approx` when the date still needs checking, and `source`.
 - **leg** (LineString): `from` and `to` waypoint ids and `mode`
-  (`ship | foot | canoe | sledge | rail`). Its first and last vertices sit on
+  (`ship | foot | horse | canoe | sledge | rail`). Its first and last vertices sit on
   those waypoints; the vertices between follow real channels and coastlines.
   `schematic: true` marks an overland line that only joins the endpoints.
 
@@ -55,4 +55,11 @@ in a new narrow-water area should add a region there and re-run `npm run basemap
   Gjøa Haven arrival, the Charles Hansson meeting, King Point, Eagle City, Herschel
   Island) still need checking against Amundsen's *The North West Passage* (1908).
   The King Point – Eagle City sledge line is schematic.
+- Burke & Wills, 1860–61, and Stuart, 1861–62: live. Overland routes are
+  reconstructed between dated places; the paths between them are rough and many
+  dates are `approx` (Swan Hill, Menindee, Torowotto, Camp 119, where Gray died,
+  the deaths on Cooper Creek; Stuart's departure, Chambers Creek arrival, Central
+  Mount Stuart, Attack Creek, Newcastle Waters, Daly Waters, Katherine, the return).
+  They need checking against Wills's field books and Stuart's *Journals* (1864).
+  Burke and Wills's Mount Hopeless detour is schematic.
 - Muir, Humboldt, Cook: listed on the home page as in preparation.

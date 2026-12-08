@@ -25,7 +25,7 @@ person                      src/data/people/<id>.json
        │                kind: passage | summit | quest | survey | personal
        ├─ route         id of src/data/routes/<id>.geojson: dated waypoints
        │                (arrive, depart?, approx?, source) and legs between
-       │                them, travel mode per leg: ship | foot | canoe | sledge | rail
+       │                them, travel mode per leg: ship | foot | horse | canoe | sledge | rail
        ├─ outcome       reached | partly | failed | lost  + "found instead"
        ├─ turningPoints [{ date, at (waypoint id), title, text, approx? }]
        ├─ attemptOf?    links repeated tries at the same goal (e.g. Muir 1867 → 1911)
@@ -50,7 +50,7 @@ dates (`src/lib/facets.ts`), so a new story needs no extra data for them.
 | --- | --- | --- |
 | Goal type | passage · pole/summit · quest · science/survey · personal | `goal.kind` |
 | Outcome | reached · partly · turned back · lost | `outcome.status` |
-| Travel | ship · foot · canoe · sledge · rail · mixed (no mode ≥ 70% of distance) | computed |
+| Travel | ship · foot · horse/camel · canoe · sledge · rail · mixed (no mode ≥ 70% of distance) | computed |
 | Era | before 1600 · 1600–1800 · 1800–1900 · after 1900 | computed |
 | Region | arctic · antarctic · australia · americas · africa · europe · asia · ocean | computed, `region` overrides |
 | Duration | under 6 months · 6–18 months · 18–36 months · longer | computed |
@@ -67,9 +67,11 @@ funding, leader's age, `knownFor` and `localHelp` show on the story page.
 Party size and deaths need a source like waypoints do; mark disputed numbers
 `approx`.
 
-Possible next category: **first European crossing of Australia** (Burke & Wills
-1860–61, died returning; Stuart 1862, made it and back). Frame it as the first
-*European* crossing.
+Category **first European crossing of Australia** (built): Burke & Wills
+1860–61, died returning; Stuart 1861–62, made it and back. Always frame it as
+the first *European* crossing. Both journeys share `attemptOf.goal`
+`first-european-crossing-of-australia`. Overland legs with horses or camels use
+travel mode `horse`; `foot` is for walking without pack animals.
 
 Routes are **reconstructions** from dated waypoints. There is no GPS data for
 historical voyages. Sea legs between waypoints should follow real channels and

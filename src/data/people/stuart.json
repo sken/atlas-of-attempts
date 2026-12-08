@@ -1,0 +1,86 @@
+{
+  "id": "stuart",
+  "name": "John McDouall Stuart",
+  "lived": "1815–1866",
+  "born": "1815-09-07",
+  "nationality": "Scottish-born, South Australian surveyor",
+  "journeys": [
+    {
+      "id": "north-coast-1861",
+      "title": "Stuart: Adelaide to the north coast and back",
+      "years": "1861–1862",
+      "vessel": "Ten men and about seventy horses",
+      "route": "stuart-1861",
+      "summary": "Stuart had tried twice already: in 1860 he passed the centre of the continent and was turned back at Attack Creek, and in 1861 the scrub beyond Newcastle Waters stopped him. On the third attempt he found a way through, reached the sea east of present-day Darwin and brought every man home, though he himself had to be carried much of the way.",
+      "goal": {
+        "kind": "passage",
+        "official": "Cross the continent from Adelaide to the north coast and find a route for an overland telegraph line.",
+        "target": {
+          "name": "The north coast",
+          "coord": [131.6, -12.1]
+        }
+      },
+      "outcome": {
+        "status": "reached",
+        "text": "Reached the sea at Chambers Bay on 24 July 1862 and returned to Adelaide in December. The first European crossing of Australia, south to north and back, with no one lost.",
+        "foundInstead": "His route became the line of the Overland Telegraph, finished in 1872, which joined Australia to the world by cable. The Stuart Highway follows it today."
+      },
+      "party": {
+        "size": 10,
+        "source": "Stuart, Journals (1864)",
+        "note": "Stuart and nine men, among them William Kekwick, his second in command, and the naturalist Frederick Waterhouse."
+      },
+      "deaths": {
+        "count": 0,
+        "source": "Stuart, Journals (1864)",
+        "note": "Everyone came back, but Stuart's health never recovered: scurvy and near-blindness on the return."
+      },
+      "funding": "state",
+      "knownFor": ["first", "rivalry", "comeback"],
+      "sourceKind": "journal",
+      "turningPoints": [
+        {
+          "date": "1861-10-25",
+          "at": "adelaide",
+          "title": "Third time",
+          "text": "Stuart left Adelaide less than six months after coming back from his second attempt. Soon after the start a horse struck him and crushed his hand, and the party went ahead without him for weeks.",
+          "approx": true
+        },
+        {
+          "date": "1862-01-08",
+          "at": "chambers-creek",
+          "title": "Leaving the last station",
+          "text": "From Chambers Creek, near Lake Eyre, the party left settled country behind and followed the springs and creeks north that Stuart had found on his earlier trips."
+        },
+        {
+          "date": "1862-04-05",
+          "at": "newcastle-waters",
+          "title": "The wall of scrub",
+          "text": "Here the year before, dense scrub without water had beaten him. For weeks he rode out in every direction looking for a way through, and this time found a chain of waterholes leading north.",
+          "approx": true
+        },
+        {
+          "date": "1862-07-24",
+          "at": "chambers-bay",
+          "title": "The beach at Chambers Bay",
+          "text": "Riding ahead through thick scrub, Stuart came out onto a beach. The men washed their hands and feet in the sea; the next day they raised a flag, carved his initials into a tree and buried a note in a tin."
+        },
+        {
+          "date": "1862-12-17",
+          "at": "adelaide-2",
+          "title": "Carried home",
+          "text": "On the way back Stuart had scurvy and could barely see; for long stretches he was carried between two horses. He reached Adelaide alive, with all his men.",
+          "approx": true
+        }
+      ],
+      "attemptOf": {
+        "goal": "first-european-crossing-of-australia",
+        "earlier": [
+          { "who": "John McDouall Stuart", "year": 1860, "outcome": "failed", "note": "Passed the centre, turned back at Attack Creek." },
+          { "who": "Burke and Wills", "year": 1860, "outcome": "lost", "note": "Reached the Gulf's tidal rivers in February 1861 and died returning." },
+          { "who": "John McDouall Stuart", "year": 1861, "outcome": "failed", "note": "Got as far as Newcastle Waters and turned back." }
+        ]
+      }
+    }
+  ]
+}

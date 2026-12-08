@@ -1,0 +1,496 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "adelaide",
+    "name": "North Adelaide",
+    "arrive": "1861-10-25",
+    "approx": true,
+    "source": "Stuart, The Journals of John McDouall Stuart (1864)",
+    "note": "Sources give 23 or 25 October 1861. Stuart, hurt by a horse soon after, caught up with the party later."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     138.6,
+     -34.92
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "chambers-creek",
+    "name": "Chambers Creek",
+    "arrive": "1861-12-20",
+    "depart": "1862-01-08",
+    "approx": true,
+    "source": "Stuart, The Journals of John McDouall Stuart (1864)",
+    "note": "The party gathered here; it left on 8 January 1862."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     137.15,
+     -29.65
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "central-mount-stuart",
+    "name": "Central Mount Stuart",
+    "arrive": "1862-03-12",
+    "approx": true,
+    "source": "Stuart, The Journals of John McDouall Stuart (1864)",
+    "note": "Named on his 1860 attempt, near the centre of the continent."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.43,
+     -22.03
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "attack-creek",
+    "name": "Attack Creek",
+    "arrive": "1862-03-24",
+    "approx": true,
+    "source": "Stuart, The Journals of John McDouall Stuart (1864)",
+    "note": "Where he turned back in 1860."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     134.15,
+     -18.98
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "newcastle-waters",
+    "name": "Newcastle Waters",
+    "arrive": "1862-04-05",
+    "depart": "1862-05-20",
+    "approx": true,
+    "source": "Stuart, The Journals of John McDouall Stuart (1864)",
+    "note": "Where he turned back in 1861. Weeks of probing for water to the north."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.4,
+     -17.37
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "daly-waters",
+    "name": "Daly Waters",
+    "arrive": "1862-05-23",
+    "approx": true,
+    "source": "Stuart, The Journals of John McDouall Stuart (1864)"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.37,
+     -16.25
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "katherine",
+    "name": "Katherine River",
+    "arrive": "1862-07-04",
+    "approx": true,
+    "source": "Stuart, The Journals of John McDouall Stuart (1864)"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     132.27,
+     -14.47
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "chambers-bay",
+    "name": "Chambers Bay, Van Diemen Gulf",
+    "arrive": "1862-07-24",
+    "depart": "1862-07-26",
+    "approx": false,
+    "source": "Stuart, The Journals of John McDouall Stuart (1864)",
+    "note": "Reached the beach on 24 July; flag raised and a note buried on 25 July."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     131.6,
+     -12.27
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "adelaide-2",
+    "name": "Adelaide",
+    "arrive": "1862-12-17",
+    "approx": true,
+    "source": "Stuart, The Journals of John McDouall Stuart (1864)"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     138.6,
+     -34.92
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "adelaide",
+    "to": "chambers-creek",
+    "mode": "horse"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      138.6,
+      -34.92
+     ],
+     [
+      138.62,
+      -33.8
+     ],
+     [
+      138.25,
+      -32.6
+     ],
+     [
+      138.1,
+      -31
+     ],
+     [
+      137.6,
+      -30.2
+     ],
+     [
+      137.15,
+      -29.65
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "chambers-creek",
+    "to": "central-mount-stuart",
+    "mode": "horse"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      137.15,
+      -29.65
+     ],
+     [
+      136.6,
+      -29.2
+     ],
+     [
+      135.5,
+      -27.6
+     ],
+     [
+      134.9,
+      -25.9
+     ],
+     [
+      134.25,
+      -25.2
+     ],
+     [
+      133.9,
+      -24.3
+     ],
+     [
+      133.65,
+      -23.6
+     ],
+     [
+      133.43,
+      -22.03
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "central-mount-stuart",
+    "to": "attack-creek",
+    "mode": "horse"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      133.43,
+      -22.03
+     ],
+     [
+      133.8,
+      -21
+     ],
+     [
+      134.15,
+      -18.98
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "attack-creek",
+    "to": "newcastle-waters",
+    "mode": "horse"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      134.15,
+      -18.98
+     ],
+     [
+      133.75,
+      -18.2
+     ],
+     [
+      133.4,
+      -17.37
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "newcastle-waters",
+    "to": "daly-waters",
+    "mode": "horse"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      133.4,
+      -17.37
+     ],
+     [
+      133.37,
+      -16.25
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "daly-waters",
+    "to": "katherine",
+    "mode": "horse"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      133.37,
+      -16.25
+     ],
+     [
+      133.1,
+      -14.9
+     ],
+     [
+      132.27,
+      -14.47
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "katherine",
+    "to": "chambers-bay",
+    "mode": "horse"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      132.27,
+      -14.47
+     ],
+     [
+      131.75,
+      -13.5
+     ],
+     [
+      131.55,
+      -12.75
+     ],
+     [
+      131.6,
+      -12.27
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "chambers-bay",
+    "to": "adelaide-2",
+    "mode": "horse"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      131.6,
+      -12.27
+     ],
+     [
+      131.55,
+      -12.75
+     ],
+     [
+      131.75,
+      -13.5
+     ],
+     [
+      132.27,
+      -14.47
+     ],
+     [
+      133.1,
+      -14.9
+     ],
+     [
+      133.37,
+      -16.25
+     ],
+     [
+      133.4,
+      -17.37
+     ],
+     [
+      133.75,
+      -18.2
+     ],
+     [
+      134.15,
+      -18.98
+     ],
+     [
+      133.8,
+      -21
+     ],
+     [
+      133.43,
+      -22.03
+     ],
+     [
+      133.65,
+      -23.6
+     ],
+     [
+      133.9,
+      -24.3
+     ],
+     [
+      134.25,
+      -25.2
+     ],
+     [
+      134.9,
+      -25.9
+     ],
+     [
+      135.5,
+      -27.6
+     ],
+     [
+      136.6,
+      -29.2
+     ],
+     [
+      137.15,
+      -29.65
+     ],
+     [
+      137.6,
+      -30.2
+     ],
+     [
+      138.1,
+      -31
+     ],
+     [
+      138.25,
+      -32.6
+     ],
+     [
+      138.62,
+      -33.8
+     ],
+     [
+      138.6,
+      -34.92
+     ]
+    ]
+   }
+  }
+ ]
+}
