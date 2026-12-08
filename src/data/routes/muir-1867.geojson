@@ -8,8 +8,8 @@
     "id": "louisville",
     "name": "Louisville, Kentucky",
     "arrive": "1867-09-02",
-    "approx": true,
-    "source": "Muir, A Thousand-Mile Walk to the Gulf (1916), from his 1867–68 journal",
+    "approx": false,
+    "source": "muir-1916",
     "note": "His journal starts on 1 September 1867, leaving Indianapolis by train; the walk began at Louisville."
    },
    "geometry": {
@@ -27,8 +27,8 @@
     "id": "mammoth-cave",
     "name": "Mammoth Cave",
     "arrive": "1867-09-06",
-    "approx": true,
-    "source": "Muir, A Thousand-Mile Walk to the Gulf (1916), from his 1867–68 journal"
+    "approx": false,
+    "source": "muir-1916"
    },
    "geometry": {
     "type": "Point",
@@ -44,9 +44,9 @@
     "kind": "waypoint",
     "id": "cumberland",
     "name": "Cumberland Mountains",
-    "arrive": "1867-09-12",
-    "approx": true,
-    "source": "Muir, A Thousand-Mile Walk to the Gulf (1916), from his 1867–68 journal"
+    "arrive": "1867-09-10",
+    "approx": false,
+    "source": "muir-1916"
    },
    "geometry": {
     "type": "Point",
@@ -62,9 +62,9 @@
     "kind": "waypoint",
     "id": "kingston",
     "name": "Kingston, Tennessee",
-    "arrive": "1867-09-15",
-    "approx": true,
-    "source": "Muir, A Thousand-Mile Walk to the Gulf (1916), from his 1867–68 journal"
+    "arrive": "1867-09-12",
+    "approx": false,
+    "source": "muir-1916"
    },
    "geometry": {
     "type": "Point",
@@ -81,8 +81,8 @@
     "id": "murphy",
     "name": "Murphy, North Carolina",
     "arrive": "1867-09-19",
-    "approx": true,
-    "source": "Muir, A Thousand-Mile Walk to the Gulf (1916), from his 1867–68 journal"
+    "approx": false,
+    "source": "muir-1916"
    },
    "geometry": {
     "type": "Point",
@@ -98,9 +98,9 @@
     "kind": "waypoint",
     "id": "athens",
     "name": "Athens, Georgia",
-    "arrive": "1867-09-28",
-    "approx": true,
-    "source": "Muir, A Thousand-Mile Walk to the Gulf (1916), from his 1867–68 journal"
+    "arrive": "1867-09-26",
+    "approx": false,
+    "source": "muir-1916"
    },
    "geometry": {
     "type": "Point",
@@ -116,9 +116,9 @@
     "kind": "waypoint",
     "id": "augusta",
     "name": "Augusta, Georgia",
-    "arrive": "1867-10-01",
-    "approx": true,
-    "source": "Muir, A Thousand-Mile Walk to the Gulf (1916), from his 1867–68 journal"
+    "arrive": "1867-09-30",
+    "approx": false,
+    "source": "muir-1916"
    },
    "geometry": {
     "type": "Point",
@@ -135,10 +135,10 @@
     "id": "savannah",
     "name": "Bonaventure Cemetery, Savannah",
     "arrive": "1867-10-08",
-    "approx": true,
+    "approx": false,
     "depart": "1867-10-14",
-    "source": "Muir, A Thousand-Mile Walk to the Gulf (1916), from his 1867–68 journal",
-    "note": "Out of money, he camped among the graves for about a week waiting for a remittance from home."
+    "source": "muir-1916",
+    "note": "Reached Savannah on 8 October. Out of money, he camped among the graves for about a week waiting for a remittance; he sailed for Florida the day it came."
    },
    "geometry": {
     "type": "Point",
@@ -155,8 +155,8 @@
     "id": "fernandina",
     "name": "Fernandina, Florida",
     "arrive": "1867-10-15",
-    "approx": true,
-    "source": "Muir, A Thousand-Mile Walk to the Gulf (1916), from his 1867–68 journal"
+    "approx": false,
+    "source": "muir-1916"
    },
    "geometry": {
     "type": "Point",
@@ -172,9 +172,9 @@
     "kind": "waypoint",
     "id": "gainesville",
     "name": "Gainesville, Florida",
-    "arrive": "1867-10-19",
-    "approx": true,
-    "source": "Muir, A Thousand-Mile Walk to the Gulf (1916), from his 1867–68 journal"
+    "arrive": "1867-10-18",
+    "approx": false,
+    "source": "muir-1916"
    },
    "geometry": {
     "type": "Point",
@@ -193,7 +193,7 @@
     "arrive": "1867-10-23",
     "approx": false,
     "depart": "1868-01-06",
-    "source": "Muir, A Thousand-Mile Walk to the Gulf (1916), from his 1867–68 journal",
+    "source": "muir-1916",
     "note": "Fell ill with fever (probably malaria) soon after arriving and spent about three months recovering at the sawmill owner’s house. Sailed for Cuba on the schooner Island Belle in January 1868."
    },
    "geometry": {
@@ -213,7 +213,7 @@
     "arrive": "1868-01-12",
     "approx": true,
     "depart": "1868-02-10",
-    "source": "Muir, A Thousand-Mile Walk to the Gulf (1916), from his 1867–68 journal",
+    "source": "muir-1916",
     "note": "About a month in Havana, botanising around the harbour. From here he went to New York and on to California, not South America."
    },
    "geometry": {

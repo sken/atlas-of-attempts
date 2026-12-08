@@ -1,6 +1,7 @@
 // Checks every person in src/data/people against the data model:
 // required fields present, filter values from the allowed lists, sourced
-// numbers carry a source, and each journey's route file exists.
+// numbers carry a source, and each journey's route file exists. Every source id
+// used by a waypoint, a number or a quote must be in the journey's source list.
 // Run `npm run check:people`; exits 1 on a problem.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -43,10 +44,37 @@ for (const file of readdirSync(PEOPLE).filter((f) => f.endsWith('.json'))) {
     for (const k of j.knownFor ?? []) oneOf(`${at} knownFor`, k, KNOWN_FOR);
     for (const e of j.attemptOf?.earlier ?? []) oneOf(`${at} attemptOf.earlier ${e.who}`, e.outcome, OUTCOMES);
 
+    // The source list, and every reference to it
+    const ids = new Set<string>();
+    if (!Array.isArray(j.sources) || !j.sources.length) fail(`${at}: needs a sources list`);
+    for (const s of j.sources ?? []) {
+      if (!s.id || ids.has(s.id)) fail(`${at}: source without an id, or a duplicate id "${s.id}"`);
+      ids.add(s.id);
+      for (const k of ['author', 'title', 'url']) if (!s[k]) fail(`${at} source ${s.id}: missing ${k}`);
+      oneOf(`${at} source ${s.id} kind`, s.kind, ['primary', 'secondary']);
+      for (const u of [s.url, ...(s.parts ?? []).map((x: { url: string }) => x.url)])
+        if (!/^https:\/\/[^\s]+$/.test(u ?? '')) fail(`${at} source ${s.id}: bad link ${u}`);
+    }
+    const known = (label: string, ref: unknown) => {
+      const list = Array.isArray(ref) ? ref : [ref];
+      if (!list.length) fail(`${label}: no source`);
+      for (const r of list) if (!ids.has(r as string)) fail(`${label}: source "${r}" is not in the journey's sources`);
+    };
+    if (existsSync(join('src/data/routes', `${j.route}.geojson`))) {
+      const route = JSON.parse(readFileSync(join('src/data/routes', `${j.route}.geojson`), 'utf8'));
+      for (const f of route.features)
+        if (f.properties.kind === 'waypoint') known(`${at} waypoint ${f.properties.id}`, f.properties.source);
+    }
+    for (const tp of j.turningPoints ?? []) {
+      if (!tp.quote) continue;
+      if (!tp.quote.text || !tp.quote.cite) fail(`${at} turning point "${tp.title}": quote needs text and cite`);
+      known(`${at} turning point "${tp.title}" quote`, tp.quote.source);
+    }
+
     for (const k of ['party', 'deaths'] as const) {
       const v = j[k];
       if (!v) continue;
-      if (!v.source) fail(`${at} ${k}: no source`);
+      known(`${at} ${k}`, v.source);
       const n = k === 'party' ? v.size : v.count;
       if (!Number.isInteger(n) || n < 0) fail(`${at} ${k}: needs a whole number`);
     }

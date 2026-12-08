@@ -1,6 +1,6 @@
 // Checks every route in src/data/routes:
 //  - each leg starts and ends at a waypoint, legs chain in order
-//  - waypoint dates never run backwards; every waypoint names a source
+//  - waypoint dates never run backwards; every waypoint names a source (ids, checked by check-people)
 //  - sea legs (ship, canoe) never cross land, except legs marked `inland`
 //    (rivers, lakes, canals: the basemap has no inland water)
 //
@@ -64,7 +64,8 @@ for (const file of readdirSync(ROUTES).filter((f) => f.endsWith('.geojson'))) {
 
   for (const [id, w] of wps) {
     const p = w.properties;
-    if (!p.source) fail(`waypoint ${id} has no source`);
+    const srcs = Array.isArray(p.source) ? p.source : [p.source];
+    if (!srcs.length || !srcs.every((s) => typeof s === 'string' && s)) fail(`waypoint ${id} has no source`);
     if (!p.arrive) fail(`waypoint ${id} has no arrive date`);
     if (p.depart && p.depart < p.arrive) fail(`waypoint ${id} departs before it arrives`);
   }

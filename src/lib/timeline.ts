@@ -15,7 +15,8 @@ export interface WaypointProps {
   arrive: string;
   depart?: string;
   approx?: boolean;
-  source: string;
+  /** Id (or ids) in the journey's source list. */
+  source: string | string[];
   note?: string;
 }
 export interface LegProps {

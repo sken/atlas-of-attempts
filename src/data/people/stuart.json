@@ -17,7 +17,10 @@
         "official": "Cross the continent from Adelaide to the north coast and find a route for an overland telegraph line.",
         "target": {
           "name": "The north coast",
-          "coord": [131.6, -12.1]
+          "coord": [
+            131.6,
+            -12.1
+          ]
         }
       },
       "outcome": {
@@ -27,60 +30,125 @@
       },
       "party": {
         "size": 10,
-        "source": "Stuart, Journals (1864)",
+        "source": "stuart-1864",
         "note": "Stuart and nine men, among them William Kekwick, his second in command, and the naturalist Frederick Waterhouse."
       },
       "deaths": {
         "count": 0,
-        "source": "Stuart, Journals (1864)",
+        "source": "stuart-1864",
         "note": "Everyone came back, but Stuart's health never recovered: scurvy and near-blindness on the return."
       },
       "funding": "state",
-      "knownFor": ["first", "rivalry", "comeback"],
+      "knownFor": [
+        "first",
+        "rivalry",
+        "comeback"
+      ],
       "sourceKind": "journal",
       "turningPoints": [
         {
-          "date": "1861-10-25",
+          "date": "1861-10-21",
           "at": "adelaide",
           "title": "Third time",
           "text": "Stuart left Adelaide less than six months after coming back from his second attempt. Soon after the start a horse struck him and crushed his hand, and the party went ahead without him for weeks.",
-          "approx": true
+          "quote": {
+            "text": "In no way discouraged either by his own unlucky accident and previous want of success, or by the melancholy end of his brother explorers, Burke and Wills, Mr. Stuart arrived at Moolooloo on Friday, December 20th.",
+            "source": "stuart-1864",
+            "cite": "The editor, William Hardman"
+          }
         },
         {
-          "date": "1862-01-08",
+          "date": "1862-01-21",
           "at": "chambers-creek",
           "title": "Leaving the last station",
           "text": "From Chambers Creek, near Lake Eyre, the party left settled country behind and followed the springs and creeks north that Stuart had found on his earlier trips."
         },
         {
-          "date": "1862-04-05",
+          "date": "1862-04-28",
           "at": "newcastle-waters",
           "title": "The wall of scrub",
           "text": "Here the year before, dense scrub without water had beaten him. For weeks he rode out in every direction looking for a way through, and this time found a chain of waterholes leading north.",
-          "approx": true
+          "quote": {
+            "text": "On ascending I was again disappointed in finding before me a dense forest and scrub. Proceeding in our course, it became thicker than any which I had ever encountered before, and was almost impassable.",
+            "source": "stuart-1864",
+            "cite": "Stuart, journal, 28 April 1862"
+          }
         },
         {
           "date": "1862-07-24",
           "at": "chambers-bay",
           "title": "The beach at Chambers Bay",
-          "text": "Riding ahead through thick scrub, Stuart came out onto a beach. The men washed their hands and feet in the sea; the next day they raised a flag, carved his initials into a tree and buried a note in a tin."
+          "text": "Riding ahead through thick scrub, Stuart came out onto a beach. The men washed their hands and feet in the sea; the next day they raised a flag, carved his initials into a tree and buried a note in a tin.",
+          "quote": {
+            "text": "I advanced a few yards on to the beach, and was gratified and delighted to behold the water of the Indian Ocean in Van Diemen Gulf, before the party with the horses knew anything of its proximity.",
+            "source": "stuart-1864",
+            "cite": "Stuart, journal, 24 July 1862"
+          }
         },
         {
           "date": "1862-12-17",
           "at": "adelaide-2",
           "title": "Carried home",
           "text": "On the way back Stuart had scurvy and could barely see; for long stretches he was carried between two horses. He reached Adelaide alive, with all his men.",
-          "approx": true
+          "approx": true,
+          "quote": {
+            "text": "My limbs so weak and painful that I am obliged to be carried about; my body reduced to that of a living skeleton.",
+            "source": "stuart-1864",
+            "cite": "Stuart, journal, 31 October 1862"
+          }
         }
       ],
       "attemptOf": {
         "goal": "first-european-crossing-of-australia",
         "earlier": [
-          { "who": "John McDouall Stuart", "year": 1860, "outcome": "failed", "note": "Passed the centre, turned back at Attack Creek." },
-          { "who": "Burke and Wills", "year": 1860, "outcome": "lost", "note": "Reached the Gulf's tidal rivers in February 1861 and died returning." },
-          { "who": "John McDouall Stuart", "year": 1861, "outcome": "failed", "note": "Got as far as Newcastle Waters and turned back." }
+          {
+            "who": "John McDouall Stuart",
+            "year": 1860,
+            "outcome": "failed",
+            "note": "Passed the centre, turned back at Attack Creek."
+          },
+          {
+            "who": "Burke and Wills",
+            "year": 1860,
+            "outcome": "lost",
+            "note": "Reached the Gulf's tidal rivers in February 1861 and died returning."
+          },
+          {
+            "who": "John McDouall Stuart",
+            "year": 1861,
+            "outcome": "failed",
+            "note": "Got as far as Newcastle Waters and turned back."
+          }
         ]
-      }
+      },
+      "sources": [
+        {
+          "id": "stuart-1864",
+          "author": "John McDouall Stuart, ed. William Hardman",
+          "title": "Explorations in Australia: The Journals of John McDouall Stuart during the years 1858–1862",
+          "year": 1864,
+          "kind": "primary",
+          "publicDomain": true,
+          "url": "https://www.gutenberg.org/ebooks/8911",
+          "usedFor": "Stuart’s daily journal of the 1861–62 expedition, with the editor’s notes: dates, the party, and the quotes."
+        },
+        {
+          "id": "jms-society",
+          "author": "John McDouall Stuart Society",
+          "title": "The South Australian Great Northern Exploring Expedition 1861–1862",
+          "kind": "secondary",
+          "url": "https://johnmcdouallstuart.org.au/great-northern-exploring-expedition",
+          "usedFor": "Overview of the route."
+        },
+        {
+          "id": "wiki-stuart",
+          "author": "Wikipedia",
+          "title": "John McDouall Stuart",
+          "kind": "secondary",
+          "url": "https://en.wikipedia.org/wiki/John_McDouall_Stuart",
+          "usedFor": "Cross-checking."
+        }
+      ]
     }
   ]
 }

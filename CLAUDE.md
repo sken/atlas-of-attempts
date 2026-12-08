@@ -28,12 +28,18 @@ person                      src/data/people/<id>.json
        │                them, travel mode per leg: ship | foot | horse | canoe | sledge | rail;
        │                inland? on boat legs over rivers, lakes or canals (not in the basemap)
        ├─ outcome       reached | partly | failed | lost  + "found instead"
-       ├─ turningPoints [{ date, at (waypoint id), title, text, approx? }]
+       ├─ turningPoints [{ date, at (waypoint id), title, text, approx?,
+       │                quote? { text, source (id), cite } }]: quotes only from a
+       │                text we have read, checked word for word
        ├─ attemptOf?    links repeated tries at the same goal (e.g. Muir 1867 → 1911)
        ├─ party         { size, source, approx?, note? }   everyone who set out
        ├─ deaths        { count, source, approx?, note? }  who didn't come back
        ├─ funding       state | society | private | commercial
        ├─ sourceKind    journal | expedition-account | reconstruction
+       ├─ sources[]     { id, author, title, year?, kind: primary | secondary, url,
+       │                parts? [{label, url}] per volume, publicDomain?, usedFor? }
+       │                every `source` above (waypoints, party, deaths) is an id
+       │                or list of ids from here; shown numbered and linked
        ├─ region?       override of the computed region(s)
        ├─ knownFor?     first | survival | rivalry | science | tragedy | comeback
        └─ localHelp?    text: Indigenous guides or knowledge that made a difference
@@ -77,6 +83,8 @@ travel mode `horse`; `foot` is for walking without pack animals.
 Routes are **reconstructions** from dated waypoints. There is no GPS data for
 historical voyages. Sea legs between waypoints should follow real channels and
 coastlines, not straight lines across land. Store each waypoint's source.
+Link every source; prefer public-domain editions (Project Gutenberg, archive.org)
+and mark them `publicDomain`, so readers can check dates and quotes themselves.
 
 ## First stories
 

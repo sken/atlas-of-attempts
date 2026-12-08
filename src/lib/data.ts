@@ -2,9 +2,29 @@ import type { RouteCollection } from './timeline';
 import type { Funding, GoalKind, KnownFor, Outcome, Region, SourceKind } from './vocabulary';
 export * from './vocabulary';
 
+/** One entry in a journey's source list; waypoints, numbers and quotes point to it by id. */
+export interface Source {
+  id: string;
+  author: string;
+  title: string;
+  year?: number;
+  /** primary: by someone on the journey. secondary: written about it later. */
+  kind: 'primary' | 'secondary';
+  url: string;
+  /** Separate links for each volume of a multi-volume book. */
+  parts?: Array<{ label: string; url: string }>;
+  /** Out of copyright: free to read and quote in full. */
+  publicDomain?: boolean;
+  usedFor?: string;
+}
+
+/** One source id, or several. */
+export type SourceRef = string | string[];
+export const sourceIds = (ref: SourceRef): string[] => (Array.isArray(ref) ? ref : [ref]);
+
 /** A number that needs a source, like a waypoint date. */
 export interface Sourced {
-  source: string;
+  source: SourceRef;
   approx?: boolean;
   note?: string;
 }
@@ -16,6 +36,8 @@ export interface TurningPoint {
   title: string;
   text: string;
   approx?: boolean;
+  /** Words from someone who was there, checked against the source. */
+  quote?: { text: string; source: string; cite: string };
 }
 
 export interface Journey {
@@ -44,6 +66,7 @@ export interface Journey {
   localHelp?: string;
   /** Best surviving record of the journey. */
   sourceKind: SourceKind;
+  sources: Source[];
   turningPoints: TurningPoint[];
   attemptOf?: {
     goal: string;

@@ -9,7 +9,10 @@
     "name": "Royal Park, Melbourne",
     "arrive": "1860-08-20",
     "approx": false,
-    "source": "Wills, field books and journal (State Library Victoria); Burke & Wills Web (burkeandwills.net.au)",
+    "source": [
+     "wills-1863",
+     "bw-web"
+    ],
     "note": "About 15,000 people watched the start."
    },
    "geometry": {
@@ -29,7 +32,10 @@
     "arrive": "1860-09-06",
     "depart": "1860-09-08",
     "approx": true,
-    "source": "Wills, field books and journal (State Library Victoria); Burke & Wills Web (burkeandwills.net.au)"
+    "source": [
+     "wills-1863",
+     "bw-web"
+    ]
    },
    "geometry": {
     "type": "Point",
@@ -48,7 +54,10 @@
     "arrive": "1860-10-12",
     "depart": "1860-10-19",
     "approx": true,
-    "source": "Wills, field books and journal (State Library Victoria); Burke & Wills Web (burkeandwills.net.au)",
+    "source": [
+     "wills-1863",
+     "bw-web"
+    ],
     "note": "Arrival dates differ between sources; the advance party left on 19 October."
    },
    "geometry": {
@@ -67,7 +76,10 @@
     "name": "Torowotto Swamp",
     "arrive": "1860-10-29",
     "approx": true,
-    "source": "Wills, field books and journal (State Library Victoria); Burke & Wills Web (burkeandwills.net.au)",
+    "source": [
+     "wills-1863",
+     "bw-web"
+    ],
     "note": "Wright turned back from here to fetch the stores left at Menindee."
    },
    "geometry": {
@@ -87,7 +99,10 @@
     "arrive": "1860-11-11",
     "depart": "1860-12-16",
     "approx": false,
-    "source": "Wills, field books and journal (State Library Victoria); Burke & Wills Web (burkeandwills.net.au)",
+    "source": [
+     "wills-1863",
+     "bw-web"
+    ],
     "note": "Reached Cooper Creek on 11 November; Camp 65, by the coolibah later called the Dig Tree, was set up later in the month."
    },
    "geometry": {
@@ -107,7 +122,10 @@
     "arrive": "1861-02-09",
     "depart": "1861-02-12",
     "approx": true,
-    "source": "Wills, field books and journal (State Library Victoria); Burke & Wills Web (burkeandwills.net.au)",
+    "source": [
+     "wills-1863",
+     "bw-web"
+    ],
     "note": "About 40 km south-west of present-day Normanton. Burke and Wills walked on towards the sea from here."
    },
    "geometry": {
@@ -126,7 +144,10 @@
     "name": "Where Gray died",
     "arrive": "1861-04-17",
     "approx": true,
-    "source": "Wills, field books and journal (State Library Victoria); Burke & Wills Web (burkeandwills.net.au)",
+    "source": [
+     "wills-1863",
+     "bw-web"
+    ],
     "note": "Charles Gray died on 17 April 1861. Exact place uncertain."
    },
    "geometry": {
@@ -146,7 +167,10 @@
     "arrive": "1861-04-21",
     "depart": "1861-04-23",
     "approx": false,
-    "source": "Wills, field books and journal (State Library Victoria); Burke & Wills Web (burkeandwills.net.au)",
+    "source": [
+     "wills-1863",
+     "bw-web"
+    ],
     "note": "Brahe had left the same morning, about nine hours earlier."
    },
    "geometry": {
@@ -166,7 +190,10 @@
     "arrive": "1861-06-30",
     "depart": "1861-09-15",
     "approx": true,
-    "source": "Wills, field books and journal (State Library Victoria); Burke & Wills Web (burkeandwills.net.au)",
+    "source": [
+     "wills-1863",
+     "bw-web"
+    ],
     "note": "Wills and Burke died here on or about 30 June 1861, two days apart. King was found by Howitt’s relief party on 15 September."
    },
    "geometry": {

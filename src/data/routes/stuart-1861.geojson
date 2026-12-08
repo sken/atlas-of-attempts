@@ -7,10 +7,10 @@
     "kind": "waypoint",
     "id": "adelaide",
     "name": "North Adelaide",
-    "arrive": "1861-10-25",
-    "approx": true,
-    "source": "Stuart, The Journals of John McDouall Stuart (1864)",
-    "note": "Sources give 23 or 25 October 1861. Stuart, hurt by a horse soon after, caught up with the party later."
+    "arrive": "1861-10-21",
+    "approx": false,
+    "source": "stuart-1864",
+    "note": "The party left Adelaide on 21 October 1861 (the 1864 edition). Stuart, kicked by a horse that day, caught up with them five weeks later."
    },
    "geometry": {
     "type": "Point",
@@ -27,10 +27,10 @@
     "id": "chambers-creek",
     "name": "Chambers Creek",
     "arrive": "1861-12-20",
-    "depart": "1862-01-08",
+    "depart": "1862-01-21",
     "approx": true,
-    "source": "Stuart, The Journals of John McDouall Stuart (1864)",
-    "note": "The party gathered here; it left on 8 January 1862."
+    "source": "stuart-1864",
+    "note": "The party gathered in the north of the colony; the editor of the journals says they left Mr Levi’s station, the last one, on 21 January 1862. The position of that station here is approximate."
    },
    "geometry": {
     "type": "Point",
@@ -47,9 +47,9 @@
     "id": "central-mount-stuart",
     "name": "Central Mount Stuart",
     "arrive": "1862-03-12",
-    "approx": true,
-    "source": "Stuart, The Journals of John McDouall Stuart (1864)",
-    "note": "Named on his 1860 attempt, near the centre of the continent."
+    "approx": false,
+    "source": "stuart-1864",
+    "note": "Passed on 12 March 1862. Named on his 1860 attempt, near the centre of the continent."
    },
    "geometry": {
     "type": "Point",
@@ -65,10 +65,10 @@
     "kind": "waypoint",
     "id": "attack-creek",
     "name": "Attack Creek",
-    "arrive": "1862-03-24",
-    "approx": true,
-    "source": "Stuart, The Journals of John McDouall Stuart (1864)",
-    "note": "Where he turned back in 1860."
+    "arrive": "1862-03-28",
+    "approx": false,
+    "source": "stuart-1864",
+    "note": "Camped here on 28 March 1862. Where he turned back in 1860."
    },
    "geometry": {
     "type": "Point",
@@ -85,10 +85,10 @@
     "id": "newcastle-waters",
     "name": "Newcastle Waters",
     "arrive": "1862-04-05",
-    "depart": "1862-05-20",
-    "approx": true,
-    "source": "Stuart, The Journals of John McDouall Stuart (1864)",
-    "note": "Where he turned back in 1861. Weeks of probing for water to the north."
+    "depart": "1862-05-15",
+    "approx": false,
+    "source": "stuart-1864",
+    "note": "Camped at the east end on 5 April 1862, where he turned back in 1861. For six weeks he probed the scrub to the north for water; the party moved on from the depot on 15 May."
    },
    "geometry": {
     "type": "Point",
@@ -105,8 +105,9 @@
     "id": "daly-waters",
     "name": "Daly Waters",
     "arrive": "1862-05-23",
-    "approx": true,
-    "source": "Stuart, The Journals of John McDouall Stuart (1864)"
+    "approx": false,
+    "source": "stuart-1864",
+    "note": "Found and named on 23 May 1862."
    },
    "geometry": {
     "type": "Point",
@@ -122,9 +123,10 @@
     "kind": "waypoint",
     "id": "katherine",
     "name": "Katherine River",
-    "arrive": "1862-07-04",
-    "approx": true,
-    "source": "Stuart, The Journals of John McDouall Stuart (1864)"
+    "arrive": "1862-07-08",
+    "approx": false,
+    "source": "stuart-1864",
+    "note": "Found and named on 8 July 1862."
    },
    "geometry": {
     "type": "Point",
@@ -143,7 +145,7 @@
     "arrive": "1862-07-24",
     "depart": "1862-07-26",
     "approx": false,
-    "source": "Stuart, The Journals of John McDouall Stuart (1864)",
+    "source": "stuart-1864",
     "note": "Reached the beach on 24 July; flag raised and a note buried on 25 July."
    },
    "geometry": {
@@ -162,7 +164,8 @@
     "name": "Adelaide",
     "arrive": "1862-12-17",
     "approx": true,
-    "source": "Stuart, The Journals of John McDouall Stuart (1864)"
+    "source": "stuart-1864",
+    "note": "The journal ends at Moolooloo station on 10 December 1862; the date of arrival in Adelaide is approximate."
    },
    "geometry": {
     "type": "Point",

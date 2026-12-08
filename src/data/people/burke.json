@@ -31,13 +31,19 @@
       },
       "party": {
         "size": 19,
-        "source": "State Library Victoria; Burke & Wills Web",
+        "source": [
+          "bw-web",
+          "wiki-bw"
+        ],
         "approx": true,
         "note": "Nineteen men left Melbourne. Some resigned or were dismissed on the way and others joined, among them William Wright at Menindee."
       },
       "deaths": {
         "count": 7,
-        "source": "State Library Victoria; Burke & Wills Web",
+        "source": [
+          "bw-web",
+          "wiki-bw"
+        ],
         "note": "Burke, Wills and Charles Gray of the party that went north; Ludwig Becker, William Purcell, Charles Stone and William Patton of the supply and depot parties."
       },
       "funding": "society",
@@ -73,32 +79,57 @@
           "at": "camp-119",
           "title": "Mangroves, not the sea",
           "text": "Burke and Wills waded on through swamp towards the coast and found the water rising and falling with the tide. Mangroves stopped them before they could see the open sea. They had crossed the continent, with half their food gone.",
-          "approx": true
+          "approx": true,
+          "quote": {
+            "text": "“Was the water salt?” — “Quite salt.”",
+            "source": "wills-1863",
+            "cite": "John King, questioned by the Royal Commission"
+          }
         },
         {
           "date": "1861-04-17",
           "at": "gray",
           "title": "Gray dies",
-          "text": "Charles Gray, caught taking extra flour and struck by Burke for it, died of exhaustion four days short of the depot."
+          "text": "Charles Gray, caught taking extra flour and struck by Burke for it, died of exhaustion four days short of the depot.",
+          "quote": {
+            "text": "He had not spoken a word distinctly since his first attack, which was just about as we were going to start.",
+            "source": "wills-1863",
+            "cite": "Wills, journal, 17 April 1861"
+          }
         },
         {
           "date": "1861-04-21",
           "at": "dig-tree-2",
           "title": "Nine hours late",
-          "text": "They reached the depot in the evening and found it empty. Brahe had left that morning, after four months, carving a message into a coolibah: DIG. Too weak to catch him, they buried a note of their own and set off for Mount Hopeless, 240 km south-west."
+          "text": "They reached the depot in the evening and found it empty. Brahe had left that morning, after four months, carving a message into a coolibah: DIG. Too weak to catch him, they buried a note of their own and set off for Mount Hopeless, 240 km south-west.",
+          "quote": {
+            "text": "Arrived at the depot this evening, just in time to find it deserted.",
+            "source": "wills-1863",
+            "cite": "Wills, journal, 21 April 1861"
+          }
         },
         {
           "date": "1861-06-30",
           "at": "innamincka",
           "title": "Death on Cooper Creek",
           "text": "The camels died or were shot; they failed to find a way to Mount Hopeless and came back to the creek. Wills died first, around the end of June, and Burke a couple of days later.",
-          "approx": true
+          "approx": true,
+          "quote": {
+            "text": "Nothing now but the greatest good luck can save any of us; and as for myself I may live four or five days if the weather continues warm.",
+            "source": "wills-1863",
+            "cite": "Wills, journal, 29 June 1861"
+          }
         },
         {
           "date": "1861-09-15",
           "at": "innamincka",
           "title": "King is found",
-          "text": "Alfred Howitt's relief party found John King living with the Yandruwandha, the only survivor of the four who had gone north."
+          "text": "Alfred Howitt's relief party found John King living with the Yandruwandha, the only survivor of the four who had gone north.",
+          "quote": {
+            "text": "I found King sitting in a hut which the natives had made for him. He presented a melancholy appearance — wasted to a shadow.",
+            "source": "wills-1863",
+            "cite": "Alfred Howitt, diary, 15 September 1861"
+          }
         }
       ],
       "attemptOf": {
@@ -123,7 +154,35 @@
             "note": "Reached Attack Creek, past the centre, and turned back."
           }
         ]
-      }
+      },
+      "sources": [
+        {
+          "id": "wills-1863",
+          "author": "William John Wills, ed. William Wills",
+          "title": "Successful Exploration Through the Interior of Australia, from Melbourne to the Gulf of Carpentaria",
+          "year": 1863,
+          "kind": "primary",
+          "publicDomain": true,
+          "url": "https://www.gutenberg.org/ebooks/5816",
+          "usedFor": "Wills’s journals and field books, edited by his father, with King’s evidence to the Royal Commission and Howitt’s diary: dates and quotes."
+        },
+        {
+          "id": "bw-web",
+          "author": "Dave Phoenix",
+          "title": "Burke & Wills Web",
+          "kind": "secondary",
+          "url": "https://www.burkeandwills.net.au/",
+          "usedFor": "Camp locations and the expedition timeline."
+        },
+        {
+          "id": "wiki-bw",
+          "author": "Wikipedia",
+          "title": "Burke and Wills expedition",
+          "kind": "secondary",
+          "url": "https://en.wikipedia.org/wiki/Burke_and_Wills_expedition",
+          "usedFor": "Party and deaths, cross-checking dates."
+        }
+      ]
     }
   ]
 }

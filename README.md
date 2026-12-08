@@ -38,7 +38,8 @@ npm run deploy:embedded  # after npm run build: the same site as one Worker with
 A route is a GeoJSON FeatureCollection with two kinds of feature:
 
 - **waypoint** (Point): `id`, `name`, `arrive`, optional `depart` (a stay, e.g. a
-  wintering), `approx` when the date still needs checking, and `source`.
+  wintering), `approx` when the date still needs checking, and `source`: an id
+  (or list of ids) from the journey's `sources` list in the person file.
 - **leg** (LineString): `from` and `to` waypoint ids and `mode`
   (`ship | foot | horse | canoe | sledge | rail`). Its first and last vertices sit on
   those waypoints; the vertices between follow real channels and coastlines.
@@ -54,29 +55,32 @@ in a new narrow-water area should add a region there and re-run `npm run basemap
 
 ## Status
 
-- Amundsen, Gjøa, 1903–06: live. Dates marked `approx` in
-  `src/data/routes/amundsen-gjoa.geojson` (Godhavn, Dalrymple Rock, Matty Island,
-  Gjøa Haven arrival, the Charles Hansson meeting, King Point, Eagle City, Herschel
-  Island) still need checking against Amundsen's *The North West Passage* (1908).
+- Amundsen, Gjøa, 1903–06: live. Gjøa Haven (in sight 9 Sep, anchored 12 Sep 1903)
+  and Herschel Island (13 Jul 1906) are checked against *The North West Passage*
+  (1908, archive.org). Godhavn, Dalrymple Rock, Matty Island, the Charles Hansson
+  meeting, King Point and Eagle City are still `approx`.
   The King Point – Eagle City sledge line is schematic.
 - Burke & Wills, 1860–61, and Stuart, 1861–62: live. Overland routes are
   reconstructed between dated places; the paths between them are rough and many
-  dates are `approx` (Swan Hill, Menindee, Torowotto, Camp 119, where Gray died,
-  the deaths on Cooper Creek; Stuart's departure, Chambers Creek arrival, Central
-  Mount Stuart, Attack Creek, Newcastle Waters, Daly Waters, Katherine, the return).
-  They need checking against Wills's field books and Stuart's *Journals* (1864).
+  Burke & Wills dates are still `approx` at Swan Hill, Menindee, Torowotto, Camp 119,
+  where Gray died and the deaths on Cooper Creek; check them against Wills's
+  journals in *Successful Exploration* (1863, Gutenberg #5816). Stuart's dates are
+  checked against his *Journals* (1864, Gutenberg #8911): departure 21 Oct 1861,
+  Attack Creek 28 Mar, Newcastle Waters 5 Apr–15 May, Daly Waters 23 May, Katherine
+  8 Jul, the beach 24 Jul 1862. The Chambers Creek arrival and the return to
+  Adelaide (the journal ends at Moolooloo, 10 Dec 1862) are still `approx`.
   Burke and Wills's Mount Hopeless detour is schematic.
 - John Muir, 1867–68 and 1911–12: live, linked as two attempts at the Amazon.
-  No book text could be fetched while building them (Project Gutenberg and
-  archive.org were blocked), so only the dates confirmed by search are exact
-  (start 1 Sep 1867, Cedar Keys 23 Oct 1867, Island Belle in January 1868;
-  August 1911 departure, Pará letter 19 Sep 1911, sailing for Mombasa 5 Feb 1912,
-  New York 26 Mar 1912). The rest are `approx` and need checking against
-  *A Thousand-Mile Walk to the Gulf* and *John Muir's Last Journey*. The
+  The 1867 walk is checked against *A Thousand-Mile Walk to the Gulf* (Gutenberg
+  #60749) from Louisville to Cedar Keys; the Havana dates are `approx`. The 1911–12
+  dates confirmed by search are exact (August 1911 departure, Pará letter 19 Sep
+  1911, sailing for Mombasa 5 Feb 1912, New York 26 Mar 1912); the rest are
+  `approx` and need *John Muir's Last Journey* (2001, not public domain). The
   homeward ports after Mombasa are a guess at the usual route via Suez.
 - Humboldt, 1799–1804: live. Confirmed dates: A Coruña 5 Jun 1799, Cumaná
   16 Jul 1799, Havana 19 Dec 1800 and 19 Mar–29 Apr 1804, Chimborazo 23 Jun 1802,
   Philadelphia 20 May 1804, sailing 9 Jul 1804, Bordeaux 3 Aug 1804. The rest are
-  `approx` and need checking against the *Personal Narrative* and the diaries
-  (edition humboldt digital). River and overland paths are rough.
+  `approx` and need checking against the *Personal Narrative* (Gutenberg #6322,
+  #7014, #7254; it stops in 1801) and the diaries (edition humboldt digital).
+  River and overland paths are rough.
 - Cook: listed on the home page as in preparation.

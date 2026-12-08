@@ -9,7 +9,7 @@
     "name": "Kristiania (Oslo)",
     "arrive": "1903-06-16",
     "approx": false,
-    "source": "Amundsen, The North West Passage (1908)"
+    "source": "amundsen-1908"
    },
    "geometry": {
     "type": "Point",
@@ -28,7 +28,7 @@
     "arrive": "1903-07-25",
     "depart": "1903-07-31",
     "approx": true,
-    "source": "Amundsen, The North West Passage (1908)"
+    "source": "amundsen-1908"
    },
    "geometry": {
     "type": "Point",
@@ -47,7 +47,7 @@
     "arrive": "1903-08-15",
     "depart": "1903-08-17",
     "approx": true,
-    "source": "Amundsen, The North West Passage (1908)",
+    "source": "amundsen-1908",
     "note": "Supply depot left by the Scottish whaler Eclipse."
    },
    "geometry": {
@@ -67,7 +67,7 @@
     "arrive": "1903-08-22",
     "depart": "1903-08-24",
     "approx": false,
-    "source": "Amundsen, The North West Passage (1908)"
+    "source": "amundsen-1908"
    },
    "geometry": {
     "type": "Point",
@@ -86,7 +86,7 @@
     "arrive": "1903-09-01",
     "depart": "1903-09-02",
     "approx": true,
-    "source": "Amundsen, The North West Passage (1908)"
+    "source": "amundsen-1908"
    },
    "geometry": {
     "type": "Point",
@@ -104,9 +104,9 @@
     "name": "Gjøa Haven, King William Island",
     "arrive": "1903-09-09",
     "depart": "1905-08-13",
-    "approx": true,
-    "source": "Amundsen, The North West Passage (1908)",
-    "note": "Arrival date to verify; departure 13 Aug 1905."
+    "approx": false,
+    "source": "amundsen-1908",
+    "note": "Hansen spotted the harbour from Pettersen’s Bay on 9 September 1903; the Gjøa waited out a north wind and anchored inside at 8.30 pm on 12 September. Left on 13 August 1905."
    },
    "geometry": {
     "type": "Point",
@@ -124,7 +124,7 @@
     "name": "Meeting the whaler Charles Hansson",
     "arrive": "1905-08-26",
     "approx": true,
-    "source": "Amundsen, The North West Passage (1908)"
+    "source": "amundsen-1908"
    },
    "geometry": {
     "type": "Point",
@@ -143,7 +143,7 @@
     "arrive": "1905-09-03",
     "depart": "1905-10-24",
     "approx": true,
-    "source": "Amundsen, The North West Passage (1908)"
+    "source": "amundsen-1908"
    },
    "geometry": {
     "type": "Point",
@@ -162,7 +162,7 @@
     "arrive": "1906-03-12",
     "depart": "1906-07-10",
     "approx": true,
-    "source": "Amundsen, The North West Passage (1908)",
+    "source": "amundsen-1908",
     "note": "Back from Eagle City; the ship waited here for the ice to clear."
    },
    "geometry": {
@@ -182,7 +182,7 @@
     "arrive": "1905-12-05",
     "depart": "1906-02-03",
     "approx": true,
-    "source": "Amundsen, The North West Passage (1908)",
+    "source": "amundsen-1908",
     "note": "Telegraph station; the news of the transit was sent from here."
    },
    "geometry": {
@@ -199,10 +199,11 @@
     "kind": "waypoint",
     "id": "herschel",
     "name": "Herschel Island",
-    "arrive": "1906-07-11",
-    "depart": "1906-07-12",
+    "arrive": "1906-07-13",
+    "depart": "1906-07-13",
     "approx": true,
-    "source": "Amundsen, The North West Passage (1908)"
+    "source": "amundsen-1908",
+    "note": "Anchored at 2.30 am on 13 July 1906."
    },
    "geometry": {
     "type": "Point",
@@ -220,7 +221,7 @@
     "name": "Nome, Alaska",
     "arrive": "1906-08-31",
     "approx": false,
-    "source": "Amundsen, The North West Passage (1908)"
+    "source": "amundsen-1908"
    },
    "geometry": {
     "type": "Point",

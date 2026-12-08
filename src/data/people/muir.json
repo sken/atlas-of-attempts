@@ -30,11 +30,11 @@
       },
       "party": {
         "size": 1,
-        "source": "Muir, A Thousand-Mile Walk to the Gulf (1916)"
+        "source": "muir-1916"
       },
       "deaths": {
         "count": 0,
-        "source": "Muir, A Thousand-Mile Walk to the Gulf (1916)"
+        "source": "muir-1916"
       },
       "funding": "private",
       "knownFor": [
@@ -46,34 +46,70 @@
           "date": "1867-09-02",
           "at": "louisville",
           "title": "By the wildest way",
-          "text": "Muir crossed the Ohio to Louisville, looked at a map just long enough to pick a direction, and started south, choosing the wildest and least-trodden way he could find. In his notebook he wrote his address as “John Muir, Earth-planet, Universe.”"
+          "text": "Muir crossed the Ohio to Louisville, looked at a map just long enough to pick a direction, and started south, choosing the wildest and least-trodden way he could find. In his notebook he wrote his address as “John Muir, Earth-planet, Universe.”",
+          "quote": {
+            "text": "My plan was simply to push on in a general southward direction by the wildest, leafiest, and least trodden way I could find, promising the greatest extent of virgin forest.",
+            "source": "muir-1916",
+            "cite": "Ch. I, 2 September 1867"
+          }
         },
         {
-          "date": "1867-09-12",
+          "date": "1867-09-10",
           "at": "cumberland",
           "title": "The first real mountains",
           "text": "The Cumberland Mountains were the first big mountains he had ever climbed. He walked through a South still wrecked by the Civil War, sleeping in barns, in the woods, or with families who took him in.",
-          "approx": true
+          "quote": {
+            "text": "I began the ascent of the Cumberland Mountains, the first real mountains that my foot ever touched or eyes beheld.",
+            "source": "muir-1916",
+            "cite": "Ch. II, 10 September 1867"
+          }
         },
         {
           "date": "1867-10-08",
           "at": "savannah",
           "title": "Camping among the tombs",
           "text": "Almost penniless, waiting for money from home, he slept for about a week in Bonaventure Cemetery outside Savannah, under its live oaks, living on a few crackers a day.",
-          "approx": true
+          "approx": true,
+          "quote": {
+            "text": "If that burying-ground across the Sea of Galilee, mentioned in Scripture, was half as beautiful as Bonaventure, I do not wonder that a man should dwell among the tombs.",
+            "source": "muir-1916",
+            "cite": "Ch. IV, 9 October 1867"
+          }
         },
         {
           "date": "1867-10-23",
           "at": "cedar-keys",
           "title": "Fever at Cedar Keys",
-          "text": "He reached the Gulf coast and took a job at a sawmill to pay for a passage south. Within days fever struck. For about three months he lay ill in the mill owner's house, close to dying."
+          "text": "He reached the Gulf coast and took a job at a sawmill to pay for a passage south. Within days fever struck. For about three months he lay ill in the mill owner's house, close to dying.",
+          "quote": {
+            "text": "Thus and here my long walk was interrupted. I thought that a few days’ sail would land me among the famous flower-beds of Texas. But the expected ship came and went while I was helpless with fever.",
+            "source": "muir-1916",
+            "cite": "Ch. VI"
+          }
         },
         {
           "date": "1868-01-12",
           "at": "havana",
           "title": "Not this time",
           "text": "The schooner Island Belle took him to Havana. He spent a month botanising around the harbour, too weak for the tropics and unable to find a ship to South America. So he turned north instead: to New York, and from there to California.",
-          "approx": true
+          "approx": true,
+          "quote": {
+            "text": "Fortunately, as I said, after visiting all the shipping agencies, I could not find a vessel of any sort bound for South America.",
+            "source": "muir-1916",
+            "cite": "Ch. VIII"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "id": "muir-1916",
+          "author": "John Muir, ed. William Frederic Badè",
+          "title": "A Thousand-Mile Walk to the Gulf",
+          "year": 1916,
+          "kind": "primary",
+          "publicDomain": true,
+          "url": "https://www.gutenberg.org/ebooks/60749",
+          "usedFor": "Muir’s 1867–68 journal, published after his death: dated entries for most of the walk, and the quotes."
         }
       ]
     },
@@ -101,12 +137,12 @@
       },
       "party": {
         "size": 1,
-        "source": "John Muir's Last Journey, ed. Branch (2001)",
+        "source": "branch-2001",
         "note": "He travelled alone, staying with hosts and fellow passengers along the way."
       },
       "deaths": {
         "count": 0,
-        "source": "John Muir's Last Journey, ed. Branch (2001)"
+        "source": "branch-2001"
       },
       "funding": "private",
       "knownFor": [
@@ -167,7 +203,34 @@
             "note": "The Thousand-Mile Walk: fever in Florida, and California instead."
           }
         ]
-      }
+      },
+      "sources": [
+        {
+          "id": "muir-journals-1911",
+          "author": "John Muir",
+          "title": "Journal: November 1911–March 1912, Trip to South America, Part III, and Trip to Africa",
+          "kind": "primary",
+          "url": "https://scholarlycommons.pacific.edu/jmj-all/3387/",
+          "usedFor": "His handwritten travel journals, scanned by the University of the Pacific."
+        },
+        {
+          "id": "branch-2001",
+          "author": "John Muir, ed. Michael P. Branch",
+          "title": "John Muir’s Last Journey: South to the Amazon and East to Africa",
+          "year": 2001,
+          "kind": "secondary",
+          "url": "https://books.google.com/books?id=PxC8BwAAQBAJ",
+          "usedFor": "The journals and letters of the trip, edited with a timeline. Not public domain."
+        },
+        {
+          "id": "pacific-chronology",
+          "author": "Holt-Atherton Special Collections, University of the Pacific",
+          "title": "John Muir Life Chronology",
+          "kind": "secondary",
+          "url": "https://www.pacific.edu/university-libraries/find/holt-atherton-special-collections/john-muir-personal-life-chronology",
+          "usedFor": "Dates of departure and return."
+        }
+      ]
     }
   ]
 }

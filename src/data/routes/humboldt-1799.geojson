@@ -9,7 +9,11 @@
     "name": "A Coruña, Spain",
     "arrive": "1799-06-05",
     "approx": false,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal",
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ],
     "note": "Sailed on the corvette Pizarro, slipping past a British blockade."
    },
    "geometry": {
@@ -28,7 +32,11 @@
     "name": "Santa Cruz de Tenerife",
     "arrive": "1799-06-19",
     "approx": true,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal",
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ],
     "depart": "1799-06-25",
     "note": "Climbed the Pico del Teide on 21 June."
    },
@@ -48,7 +56,11 @@
     "name": "Cumaná, Venezuela",
     "arrive": "1799-07-16",
     "approx": false,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal",
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ],
     "depart": "1799-11-18",
     "note": "Fever on board made the Pizarro stop here instead of sailing on to Cuba."
    },
@@ -68,7 +80,11 @@
     "name": "La Guaira and Caracas",
     "arrive": "1799-11-21",
     "approx": true,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal",
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ],
     "depart": "1800-02-07"
    },
    "geometry": {
@@ -87,7 +103,11 @@
     "name": "Calabozo, in the llanos",
     "arrive": "1800-03-14",
     "approx": true,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal",
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ],
     "depart": "1800-03-24"
    },
    "geometry": {
@@ -106,7 +126,11 @@
     "name": "San Fernando de Apure",
     "arrive": "1800-03-27",
     "approx": true,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal",
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ],
     "depart": "1800-03-30",
     "note": "From here by canoe, down the Apure to the Orinoco."
    },
@@ -126,7 +150,11 @@
     "name": "Atures rapids, Orinoco",
     "arrive": "1800-04-16",
     "approx": true,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal"
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ]
    },
    "geometry": {
     "type": "Point",
@@ -144,7 +172,11 @@
     "name": "San Fernando de Atabapo",
     "arrive": "1800-04-24",
     "approx": true,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal"
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ]
    },
    "geometry": {
     "type": "Point",
@@ -162,7 +194,11 @@
     "name": "Yavita",
     "arrive": "1800-05-01",
     "approx": true,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal",
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ],
     "note": "The canoe was dragged overland to the Pimichín, in the Amazon basin."
    },
    "geometry": {
@@ -181,7 +217,11 @@
     "name": "Pimichín",
     "arrive": "1800-05-05",
     "approx": true,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal"
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ]
    },
    "geometry": {
     "type": "Point",
@@ -199,7 +239,11 @@
     "name": "San Carlos de Río Negro",
     "arrive": "1800-05-07",
     "approx": true,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal"
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ]
    },
    "geometry": {
     "type": "Point",
@@ -217,7 +261,11 @@
     "name": "Esmeralda, upper Orinoco",
     "arrive": "1800-05-21",
     "approx": true,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal",
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ],
     "note": "Back on the Orinoco after travelling the length of the Casiquiare."
    },
    "geometry": {
@@ -236,7 +284,11 @@
     "name": "Angostura (Ciudad Bolívar)",
     "arrive": "1800-06-13",
     "approx": true,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal",
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ],
     "depart": "1800-07-10",
     "note": "Both men fell ill with fever here."
    },
@@ -256,7 +308,11 @@
     "name": "Nueva Barcelona",
     "arrive": "1800-07-23",
     "approx": true,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal",
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ],
     "depart": "1800-11-24",
     "note": "A last stay on the Venezuelan coast, including Cumaná, before sailing for Cuba."
    },
@@ -276,7 +332,11 @@
     "name": "Havana, Cuba",
     "arrive": "1800-12-19",
     "approx": false,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal",
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ],
     "depart": "1801-03-06"
    },
    "geometry": {
@@ -295,7 +355,11 @@
     "name": "Batabanó, south coast of Cuba",
     "arrive": "1801-03-08",
     "approx": true,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal",
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ],
     "depart": "1801-03-09"
    },
    "geometry": {
@@ -314,7 +378,11 @@
     "name": "Cartagena de Indias",
     "arrive": "1801-03-30",
     "approx": true,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal",
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ],
     "depart": "1801-04-19"
    },
    "geometry": {
@@ -333,7 +401,11 @@
     "name": "Honda, on the Magdalena",
     "arrive": "1801-06-15",
     "approx": true,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal"
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ]
    },
    "geometry": {
     "type": "Point",
@@ -351,7 +423,11 @@
     "name": "Santa Fe de Bogotá",
     "arrive": "1801-07-06",
     "approx": true,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal",
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ],
     "depart": "1801-09-08",
     "note": "Weeks with the botanist José Celestino Mutis."
    },
@@ -371,7 +447,11 @@
     "name": "Popayán",
     "arrive": "1801-11-01",
     "approx": true,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal",
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ],
     "depart": "1801-11-25"
    },
    "geometry": {
@@ -390,7 +470,11 @@
     "name": "Quito",
     "arrive": "1802-01-06",
     "approx": true,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal",
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ],
     "depart": "1802-06-09",
     "note": "Five months among the volcanoes around Quito; Carlos Montúfar joined them here."
    },
@@ -410,7 +494,11 @@
     "name": "Chimborazo",
     "arrive": "1802-06-23",
     "approx": false,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal"
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ]
    },
    "geometry": {
     "type": "Point",
@@ -428,7 +516,11 @@
     "name": "Jaén, on the upper Marañón (Amazon)",
     "arrive": "1802-08-04",
     "approx": true,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal"
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ]
    },
    "geometry": {
     "type": "Point",
@@ -446,7 +538,11 @@
     "name": "Lima and Callao",
     "arrive": "1802-10-23",
     "approx": true,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal",
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ],
     "depart": "1802-12-24",
     "note": "Observed the transit of Mercury at Callao on 9 November 1802."
    },
@@ -466,7 +562,11 @@
     "name": "Guayaquil",
     "arrive": "1803-01-04",
     "approx": true,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal",
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ],
     "depart": "1803-02-17"
    },
    "geometry": {
@@ -485,7 +585,11 @@
     "name": "Acapulco, New Spain",
     "arrive": "1803-03-23",
     "approx": true,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal",
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ],
     "note": "Sources give February or March 1803."
    },
    "geometry": {
@@ -504,7 +608,11 @@
     "name": "Mexico City",
     "arrive": "1803-04-12",
     "approx": true,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal",
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ],
     "depart": "1804-01-20",
     "note": "Based here for most of a year, with trips to the silver mines of Guanajuato and the volcano Jorullo."
    },
@@ -524,7 +632,11 @@
     "name": "Veracruz",
     "arrive": "1804-02-15",
     "approx": true,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal",
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ],
     "depart": "1804-03-07"
    },
    "geometry": {
@@ -543,7 +655,11 @@
     "name": "Havana",
     "arrive": "1804-03-19",
     "approx": false,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal",
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ],
     "depart": "1804-04-29"
    },
    "geometry": {
@@ -562,7 +678,11 @@
     "name": "Philadelphia",
     "arrive": "1804-05-20",
     "approx": true,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal",
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ],
     "depart": "1804-05-29"
    },
    "geometry": {
@@ -581,7 +701,11 @@
     "name": "Washington",
     "arrive": "1804-06-01",
     "approx": true,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal",
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ],
     "depart": "1804-06-13",
     "note": "Guest of President Thomas Jefferson."
    },
@@ -601,7 +725,11 @@
     "name": "Philadelphia",
     "arrive": "1804-06-16",
     "approx": true,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal",
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ],
     "depart": "1804-07-09",
     "note": "Sailed for France on 9 July 1804."
    },
@@ -621,7 +749,11 @@
     "name": "Bordeaux",
     "arrive": "1804-08-03",
     "approx": false,
-    "source": "Humboldt, Personal Narrative (1814–29) and travel diaries (edition humboldt digital); Staatsbibliothek Berlin Humboldt portal"
+    "source": [
+     "humboldt-narrative",
+     "humboldt-diaries",
+     "stabi-humboldt"
+    ]
    },
    "geometry": {
     "type": "Point",

@@ -31,12 +31,12 @@
       },
       "party": {
         "size": 7,
-        "source": "Amundsen, The North West Passage (1908)",
+        "source": "amundsen-1908",
         "note": "Amundsen and six crew."
       },
       "deaths": {
         "count": 1,
-        "source": "Amundsen, The North West Passage (1908)",
+        "source": "amundsen-1908",
         "approx": true,
         "note": "Gustav Juel Wiik fell ill and died during the third winter, 1906. To verify."
       },
@@ -51,47 +51,82 @@
           "date": "1903-06-16",
           "at": "kristiania",
           "title": "Leaving at midnight",
-          "text": "The Gjøa slipped out of Kristiania at midnight in pouring rain. One of Amundsen's creditors was threatening to have the ship seized, so they didn't wait for morning."
+          "text": "The Gjøa slipped out of Kristiania at midnight in pouring rain. One of Amundsen's creditors was threatening to have the ship seized, so they didn't wait for morning.",
+          "quote": {
+            "text": "When we cast off on the night of June 16th, 1903, the rain fell in torrents.",
+            "source": "amundsen-1908",
+            "cite": "Vol. I, ch. II"
+          }
         },
         {
           "date": "1903-08-22",
           "at": "beechey",
           "title": "Franklin's last winter camp",
-          "text": "Beechey Island, where Franklin's expedition spent the winter of 1845–46 before it vanished. Three of his men are buried here. Amundsen stopped to take magnetic readings, then turned south into Peel Sound, the way Franklin had gone."
+          "text": "Beechey Island, where Franklin's expedition spent the winter of 1845–46 before it vanished. Three of his men are buried here. Amundsen stopped to take magnetic readings, then turned south into Peel Sound, the way Franklin had gone.",
+          "quote": {
+            "text": "I was sitting on one of the chain lockers looking towards the land with a deep, solemn feeling that I was on holy ground, Franklin’s last safe winter harbour.",
+            "source": "amundsen-1908",
+            "cite": "Vol. I, ch. II"
+          }
         },
         {
           "date": "1903-09-01",
           "at": "matty",
           "title": "Fire, then a reef",
           "text": "First a fire in the engine room, put out just in time. Then the Gjøa ran onto a reef near Matty Island in a gale. The crew threw deck cargo overboard and the waves lifted her over the reef.",
-          "approx": true
+          "approx": true,
+          "quote": {
+            "text": "A fire had broken out in the engine-room, right among the tanks holding 2,200 gallons of petroleum.",
+            "source": "amundsen-1908",
+            "cite": "Vol. I, ch. III"
+          }
         },
         {
           "date": "1903-09-09",
           "at": "gjoahavn",
           "title": "“The finest little harbour in the world”",
           "text": "A sheltered bay on King William Island. They stayed nearly two years, taking magnetic readings, sledging towards the pole, and living alongside the Netsilik Inuit, who taught them how to live in the cold.",
-          "approx": true
+          "approx": true,
+          "quote": {
+            "text": "But Hansen, who was on the look-out aloft, saw more than we did. He suddenly called out: “I see the finest little harbour in the world.”",
+            "source": "amundsen-1908",
+            "cite": "Vol. I, ch. III"
+          }
         },
         {
           "date": "1905-08-26",
           "at": "hansson",
           "title": "“Vessel in sight!”",
           "text": "A sail to the west: the Charles Hansson, a whaler from San Francisco that had come in from the Pacific. Seeing her meant the way ahead was open water. Amundsen wrote that the North West Passage was done.",
-          "approx": true
+          "approx": true,
+          "quote": {
+            "text": "The North West Passage had been accomplished — my dream from childhood. This very moment it was fulfilled.",
+            "source": "amundsen-1908",
+            "cite": "Vol. II, ch. X"
+          }
         },
         {
           "date": "1905-12-05",
           "at": "eagle",
           "title": "Telling the world",
           "text": "Ice stopped the Gjøa at King Point for a third winter. Amundsen went inland by dog sled to the telegraph at Eagle City, Alaska, roughly 800 km, and wired the news home.",
-          "approx": true
+          "approx": true,
+          "quote": {
+            "text": "I despatched my precious telegram, which was only just in time, as shortly afterwards the wires broke down, owing to the intense cold.",
+            "source": "amundsen-1908",
+            "cite": "Vol. II, ch. XII"
+          }
         },
         {
           "date": "1906-08-31",
           "at": "nome",
           "title": "Nome",
-          "text": "Three years and two months after leaving Kristiania, the Gjøa came into Nome on the Bering Sea. The Northwest Passage had finally been sailed, Atlantic to Pacific."
+          "text": "Three years and two months after leaving Kristiania, the Gjøa came into Nome on the Bering Sea. The Northwest Passage had finally been sailed, Atlantic to Pacific.",
+          "quote": {
+            "text": "The reception they gave us at Nome defies my powers of description.",
+            "source": "amundsen-1908",
+            "cite": "Vol. II, ch. XIII"
+          }
         }
       ],
       "attemptOf": {
@@ -129,7 +164,37 @@
             "note": "Crossed partly on foot over the ice; his ship stayed behind."
           }
         ]
-      }
+      },
+      "sources": [
+        {
+          "id": "amundsen-1908",
+          "author": "Roald Amundsen",
+          "title": "The North West Passage: being the record of a voyage of exploration of the ship \"Gjöa\" 1903–1907",
+          "year": 1908,
+          "kind": "primary",
+          "publicDomain": true,
+          "url": "https://archive.org/details/northwestpassage01amunuoft",
+          "parts": [
+            {
+              "label": "Vol. I",
+              "url": "https://archive.org/details/northwestpassage01amunuoft"
+            },
+            {
+              "label": "Vol. II",
+              "url": "https://archive.org/details/northwestpassage02amun"
+            }
+          ],
+          "usedFor": "Amundsen’s own account in English, two volumes: dates, the party, and the quotes."
+        },
+        {
+          "id": "wiki-gjoa",
+          "author": "Wikipedia",
+          "title": "Gjøa",
+          "kind": "secondary",
+          "url": "https://en.wikipedia.org/wiki/Gj%C3%B8a",
+          "usedFor": "Overview and cross-checking."
+        }
+      ]
     }
   ]
 }
