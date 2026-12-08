@@ -27,6 +27,8 @@ const stories = people
         person: person.name,
         title: journey.title,
         years: journey.years,
+        // First sentence of the summary, for the selected card
+        teaser: journey.summary.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? journey.summary,
         outcome: journey.outcome.status,
         goal: journey.goal.kind,
         travel: facets.travel,
@@ -83,11 +85,12 @@ const upcoming = [
   { name: 'James Cook', title: 'The Endeavour and the southern continent that wasn’t there', years: '1768–71' },
 ];
 
-const payload = stories.map(({ id, href, title, person, outcome, start, bounds, lines }) => ({
+const payload = stories.map(({ id, href, title, person, years, outcome, start, bounds, lines }) => ({
   id,
   href,
   title,
   person,
+  years,
   outcome,
   start,
   bounds,
@@ -109,6 +112,7 @@ const fmtDays = (d: number) => (d < 365 ? `${Math.round(d / 30.44)} months` : `$
         }
       </p>
       <div class="tooltip" hidden></div>
+      <p class="hint">Pick a story on the globe or in the list</p>
     </section>
 
     <aside class="panel">
@@ -168,7 +172,7 @@ const fmtDays = (d: number) => (d < 365 ? `${Math.round(d / 30.44)} months` : `$
                 data-km={s.km}
                 data-party={s.party}
               >
-                <a href={s.href} class="story">
+                <a href={s.href} class="story" aria-expanded="false">
                   <span class="eyebrow">
                     {s.person} · {s.years}
                   </span>
@@ -180,6 +184,10 @@ const fmtDays = (d: number) => (d < 365 ? `${Math.round(d / 30.44)} months` : `$
                     </span>
                   </span>
                 </a>
+                <div class="detail" hidden>
+                  <p>{s.teaser}</p>
+                  <a class="open" href={s.href}>Open the story →</a>
+                </div>
               </li>
             ))
           }
@@ -208,7 +216,7 @@ const fmtDays = (d: number) => (d < 365 ? `${Math.round(d / 30.44)} months` : `$
 </Base>
 
 <script>
-  import { Map as MapLibre } from 'maplibre-gl';
+  import { Map as MapLibre, Marker } from 'maplibre-gl';
   import type { MapGeoJSONFeature } from 'maplibre-gl';
   import { chartStyle, cssVar, OVERVIEW } from '../lib/mapstyle';
 
@@ -217,6 +225,7 @@ const fmtDays = (d: number) => (d < 365 ? `${Math.round(d / 30.44)} months` : `$
     href: string;
     title: string;
     person: string;
+    years: string;
     outcome: string;
     start: [number, number];
     bounds: [number, number, number, number];
@@ -228,6 +237,7 @@ const fmtDays = (d: number) => (d < 365 ? `${Math.round(d / 30.44)} months` : `$
 
   const globeEl = document.querySelector<HTMLElement>('.globe')!;
   const tooltip = document.querySelector<HTMLElement>('.tooltip')!;
+  const hint = document.querySelector<HTMLElement>('.hint')!;
   const items = [...document.querySelectorAll<HTMLLIElement>('.stories li')];
   const list = document.querySelector<HTMLUListElement>('.stories')!;
   const shownEl = document.querySelector<HTMLElement>('.shown')!;
@@ -342,28 +352,77 @@ const fmtDays = (d: number) => (d < 365 ? `${Math.round(d / 30.44)} months` : `$
     renderWorldCopies: false,
   });
 
-  // --- hover: route ↔ list ---
+  // --- hover previews a route; a click selects it ---
+  // Hover only highlights. Selecting (a click on the list or the globe) flies to
+  // the route, fades the others, labels it and opens its card in the list; a
+  // second click opens the story. The selection lives in the URL hash, so the
+  // back button from a story page returns to the same view.
   let ready = false;
   let hovered: string | null = null;
-  function setHover(id: string | null, fly = false) {
-    if (id === hovered || !ready) return;
-    hovered = id;
-    map.setFilter('routes-halo', ['==', ['get', 'id'], id ?? '']);
-    const width = (base: number) => ['case', ['==', ['get', 'id'], id ?? ''], base + 1.8, base] as any;
+  let chosen: string | null = null;
+  const chosenLabel = document.createElement('div');
+  chosenLabel.className = 'chosen-label';
+  const chosenMarker = new Marker({ element: chosenLabel, anchor: 'bottom', offset: [0, -8] });
+  chosenMarker.setOpacity('1', '0');
+
+  function paintRoutes() {
+    const on = [hovered, chosen].filter(Boolean) as string[];
+    const isOn = ['in', ['get', 'id'], ['literal', on]] as any;
+    const isChosen = ['==', ['get', 'id'], chosen ?? ''] as any;
+    map.setFilter('routes-halo', isOn);
+    const width = (base: number) => ['case', isOn, base + 1.8, base] as any;
     map.setPaintProperty('routes', 'line-width', width(2.2));
     map.setPaintProperty('routes-land', 'line-width', width(2));
-    for (const li of items) li.classList.toggle('hover', li.dataset.id === id);
-    if (id && fly) {
-      const s = byId.get(id)!;
-      stopSpin();
-      map.fitBounds(
-        [
-          [s.bounds[0], s.bounds[1]],
-          [s.bounds[2], s.bounds[3]],
-        ],
-        { padding: 80, maxZoom: 3.2, duration: reducedMotion ? 0 : 1400 },
-      );
+    // With a story selected, the others fade back (but brighten again on hover).
+    const fade = chosen ? (['case', isChosen, 1, ['==', ['get', 'id'], hovered ?? ''], 0.7, 0.22] as any) : 1;
+    map.setPaintProperty('routes', 'line-opacity', fade);
+    map.setPaintProperty('routes-land', 'line-opacity', fade);
+    map.setPaintProperty('starts', 'circle-opacity', fade);
+    map.setPaintProperty('starts', 'circle-stroke-opacity', fade);
+    for (const li of items) li.classList.toggle('hover', li.dataset.id === hovered);
+  }
+
+  function setHover(id: string | null) {
+    if (id === hovered || !ready) return;
+    hovered = id;
+    paintRoutes();
+  }
+
+  function fitStory(id: string, animate = true) {
+    const s = byId.get(id)!;
+    map.fitBounds(
+      [
+        [s.bounds[0], s.bounds[1]],
+        [s.bounds[2], s.bounds[3]],
+      ],
+      { padding: 80, maxZoom: 3.2, duration: reducedMotion || !animate ? 0 : 1400 },
+    );
+  }
+
+  function select(id: string | null, { fly = true, scroll = false } = {}) {
+    if (!ready || id === chosen) return;
+    chosen = id;
+    paintRoutes();
+    for (const li of items) {
+      const on = li.dataset.id === id;
+      li.classList.toggle('selected', on);
+      li.querySelector('.detail')!.toggleAttribute('hidden', !on);
+      li.querySelector('.story')!.setAttribute('aria-expanded', String(on));
+      // Wait a frame so the card has opened before measuring it.
+      if (on && scroll)
+        requestAnimationFrame(() => li.scrollIntoView({ block: 'nearest', behavior: reducedMotion ? 'auto' : 'smooth' }));
     }
+    history.replaceState(null, '', id ? `#${id}` : location.pathname + location.search);
+    hint.hidden = !!id;
+    if (!id) {
+      chosenMarker.remove();
+      return;
+    }
+    stopSpin();
+    const s = byId.get(id)!;
+    chosenLabel.textContent = `${s.person} · ${s.years}`;
+    chosenMarker.setLngLat(s.start).addTo(map);
+    if (fly) fitStory(id);
   }
 
   map.on('mousemove', 'routes-hit', (e) => {
@@ -383,15 +442,29 @@ const fmtDays = (d: number) => (d < 365 ? `${Math.round(d / 30.44)} months` : `$
     map.getCanvas().style.cursor = '';
     tooltip.hidden = true;
   });
-  map.on('click', 'routes-hit', (e) => {
-    const id = e.features?.[0]?.properties.id as string | undefined;
-    if (id) location.href = byId.get(id)!.href;
+  // A click on a route selects it; a click on the selected route opens it;
+  // a click on empty globe clears the selection.
+  map.on('click', (e) => {
+    const f = map.queryRenderedFeatures(e.point, { layers: ['routes-hit'] })[0];
+    const id = f?.properties.id as string | undefined;
+    if (!id) return select(null);
+    if (id === chosen) location.href = byId.get(id)!.href;
+    else select(id, { scroll: true });
   });
   for (const li of items) {
-    li.addEventListener('mouseenter', () => setHover(li.dataset.id!, true));
+    const id = li.dataset.id!;
+    li.addEventListener('mouseenter', () => setHover(id));
     li.addEventListener('mouseleave', () => setHover(null));
-    li.addEventListener('focusin', () => setHover(li.dataset.id!, true));
+    // First click (or Enter) selects; on the selected story it opens the page.
+    li.querySelector('.story')!.addEventListener('click', (e) => {
+      if (chosen === id) return;
+      e.preventDefault();
+      select(id, { scroll: true });
+    });
   }
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && chosen) select(null);
+  });
 
   // --- a slow turn until someone touches the globe ---
   let spinning = !reducedMotion;
@@ -400,7 +473,7 @@ const fmtDays = (d: number) => (d < 365 ? `${Math.round(d / 30.44)} months` : `$
   }
   function spin() {
     if (!spinning) return;
-    if (!map.isMoving() && !hovered) {
+    if (!map.isMoving() && !hovered && !chosen) {
       const c = map.getCenter();
       map.jumpTo({ center: [c.lng + 0.04, c.lat] });
     }
@@ -423,6 +496,12 @@ const fmtDays = (d: number) => (d < 365 ? `${Math.round(d / 30.44)} months` : `$
     fitGlobe();
     ready = true;
     applyFilters();
+    // Back from a story page (or a shared link): restore the selection.
+    const fromHash = decodeURIComponent(location.hash.slice(1));
+    if (byId.has(fromHash)) {
+      select(fromHash, { fly: false, scroll: true });
+      fitStory(fromHash, false);
+    }
     requestAnimationFrame(spin);
   });
 
@@ -471,6 +550,8 @@ const fmtDays = (d: number) => (d < 365 ? `${Math.round(d / 30.44)} months` : `$
     map.setFilter('routes-hit', inList);
     map.setFilter('starts', inList);
     map.setFilter('routes-dim', ['!', inList]);
+    // A selected story that the filters hide is no longer selected.
+    if (chosen && !visible.includes(chosen)) select(null);
   }
 
   sortSel.addEventListener('change', () => {
@@ -636,8 +717,63 @@ const fmtDays = (d: number) => (d < 365 ? `${Math.round(d / 30.44)} months` : `$
   .story .title {
     font-size: 1.3rem;
   }
-  .stories li.hover .title {
+  .stories li.hover .title,
+  .stories li.selected .title {
     color: var(--route);
+  }
+  .stories li.selected .story {
+    background: #fffdf8;
+    border-bottom-color: transparent;
+    box-shadow: inset 3px 0 0 var(--route);
+  }
+  .detail {
+    margin: 0 -12px;
+    padding: 0 12px 16px 15px;
+    background: #fffdf8;
+    border-bottom: 1px solid var(--rule);
+    box-shadow: inset 3px 0 0 var(--route);
+  }
+  .detail[hidden] {
+    display: none;
+  }
+  .detail p {
+    margin: 0 0 10px;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+  .detail .open {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 3px;
+    background: var(--ink);
+    color: #fffdf8;
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    text-decoration: none;
+  }
+  .detail .open:hover,
+  .detail .open:focus-visible {
+    background: var(--route);
+  }
+  .hint {
+    position: absolute;
+    top: 16px;
+    left: 20px;
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+    pointer-events: none;
+  }
+  :global(.chosen-label) {
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: var(--ink);
+    color: #fffdf8;
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    white-space: nowrap;
+    pointer-events: none;
   }
   .meta {
     display: flex;
