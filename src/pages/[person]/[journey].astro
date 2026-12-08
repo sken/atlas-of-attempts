@@ -87,7 +87,7 @@ const glance: Array<[string, string]> = [
     'Party',
     party.size === 1
       ? `Alone${deaths.count ? ', did not come back' : ''}`
-      : `${party.size}${deaths.count ? `, ${deaths.count} did not come back` : ', all came back'}${deaths.approx ? ' (to verify)' : ''}`,
+      : `${party.size}${deaths.count >= party.size ? ', none came back' : deaths.count ? `, ${deaths.count} did not come back` : ', all came back'}${deaths.approx ? ' (to verify)' : ''}`,
   ],
   ['Leader’s age', `${facets.leaderAge} at departure`],
   ['Funded by', fundingLabel[journey.funding]],

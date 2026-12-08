@@ -1,0 +1,201 @@
+{
+  "id": "franklin",
+  "name": "John Franklin",
+  "lived": "1786–1847",
+  "born": "1786-04-16",
+  "nationality": "British naval officer and explorer",
+  "journeys": [
+    {
+      "id": "erebus-terror-1845",
+      "title": "Franklin: Erebus and Terror, the lost expedition",
+      "years": "1845–48",
+      "vessel": "HMS Erebus and HMS Terror",
+      "route": "franklin-1845",
+      "summary": "The Admiralty sent two ships and 129 men to sail the last unknown stretch of the Northwest Passage. Whalers saw them in Baffin Bay in July 1845; nobody from Europe saw them again. Fourteen years later a note in a cairn on King William Island told the story: the ships had been trapped in the ice for nineteen months, Franklin was dead, and 105 survivors had set out on foot for the Back River. None of them reached it.",
+      "goal": {
+        "kind": "passage",
+        "official": "Sail the Northwest Passage from Lancaster Sound to the Bering Strait, and record magnetic data on the way.",
+        "target": {
+          "name": "Bering Strait",
+          "coord": [
+            -168.9,
+            65.8
+          ]
+        }
+      },
+      "outcome": {
+        "status": "lost",
+        "text": "Beset off King William Island on 12 September 1846 and deserted there on 22 April 1848. Franklin had died on 11 June 1847. All 129 men died, the last of them on the Adelaide Peninsula, about 40 miles short of the Back River.",
+        "foundInstead": "In the spring of 1847 the ships lay within about 90 miles of coast already mapped from the west: they had all but linked the known waters. The ten years of searching for them mapped much of the Arctic archipelago. The wreck of the Erebus was found in 2014 and the Terror in 2016."
+      },
+      "turningPoints": [
+        {
+          "date": "1845-07-26",
+          "at": "last-seen",
+          "title": "Last seen",
+          "text": "Two whaling ships met the Erebus and Terror in Baffin Bay, waiting for the ice to let them cross to Lancaster Sound. No European saw them again."
+        },
+        {
+          "date": "1846-01-01",
+          "at": "beechey",
+          "title": "Three graves",
+          "text": "John Torrington died on New Year’s Day 1846 and John Hartnell three days later; William Braine in April. Searchers found their graves on Beechey Island in 1850, the first trace of the expedition, but no message."
+        },
+        {
+          "date": "1846-09-12",
+          "at": "beset",
+          "title": "Beset",
+          "text": "Heading south past the north tip of King William Island, the ships were caught in the pack ice. They are thought never to have sailed again."
+        },
+        {
+          "date": "1847-05-28",
+          "at": "beset",
+          "title": "“All well”",
+          "text": "Lieutenant Graham Gore took a sledge party ashore and left a printed record form in a cairn, filled in with the expedition’s story so far.",
+          "quote": {
+            "text": "Sir John Franklin commanding the expedition. All well.",
+            "source": "mcclintock-1859",
+            "cite": "ch. XV, Gore’s record"
+          }
+        },
+        {
+          "date": "1848-04-25",
+          "at": "victory-point",
+          "title": "The margin",
+          "text": "Eleven months later someone dug up the same paper and wrote round its edges. The ships had been deserted three days earlier; 105 men had come ashore.",
+          "quote": {
+            "text": "Sir John Franklin died on the 11th June, 1847; and the total loss by deaths in the expedition has been to this date 9 officers and 15 men.",
+            "source": "mcclintock-1859",
+            "cite": "ch. XV, Crozier’s record"
+          }
+        },
+        {
+          "date": "1848-04-26",
+          "at": "victory-point",
+          "title": "For the Back River",
+          "text": "Captain Crozier, now in command, added one line. The Back River led south onto the mainland, still hundreds of miles from the nearest outpost.",
+          "quote": {
+            "text": "and start (on) to-morrow, 26th, for Back’s Fish River.",
+            "source": "mcclintock-1859",
+            "cite": "ch. XV, Crozier’s record"
+          }
+        },
+        {
+          "date": "1848-05-20",
+          "at": "boat-place",
+          "approx": true,
+          "title": "The boat",
+          "text": "In 1859 McClintock’s party found a ship’s boat on a sledge here, with two skeletons, clothing, books and silver. The sledge pointed north-east, back towards the ships."
+        },
+        {
+          "date": "1848-06-01",
+          "at": "terror-bay",
+          "approx": true,
+          "title": "The Terror",
+          "text": "The Terror sank in this bay. In 2016 Sammy Kogvik, an Inuk hunter and Canadian Ranger, remembered seeing a mast sticking out of the ice here seven years before. The search ship changed course and found the wreck in two and a half hours."
+        },
+        {
+          "date": "1848-06-15",
+          "at": "gladman-point",
+          "approx": true,
+          "title": "As they walked",
+          "text": "On this coast McClintock found a skeleton lying on its face on a bare ridge, dressed like a steward or an officer’s servant. An old Inuit woman had already told him how the men had died.",
+          "quote": {
+            "text": "they fell down and died as they walked along.",
+            "source": "mcclintock-1859",
+            "cite": "ch. XIV, A skeleton discovered"
+          }
+        },
+        {
+          "date": "1848-07-01",
+          "at": "starvation-cove",
+          "approx": true,
+          "title": "Starvation Cove",
+          "text": "Inuit told John Rae in 1854 of 35 to 40 white men who had starved near the mouth of the Back River. In 1879 Schwatka’s party, guided by Inuit, built a monument over the remains found here."
+        }
+      ],
+      "attemptOf": {
+        "goal": "northwest-passage",
+        "earlier": [
+          {
+            "who": "Martin Frobisher",
+            "year": 1576,
+            "outcome": "failed"
+          },
+          {
+            "who": "Henry Hudson",
+            "year": 1610,
+            "outcome": "lost"
+          },
+          {
+            "who": "William Baffin",
+            "year": 1616,
+            "outcome": "failed"
+          },
+          {
+            "who": "William Edward Parry",
+            "year": 1819,
+            "outcome": "partly"
+          }
+        ]
+      },
+      "party": {
+        "size": 129,
+        "source": "wiki-franklin",
+        "note": "134 men sailed from Greenhithe; five were sent home sick from Greenland."
+      },
+      "deaths": {
+        "count": 129,
+        "source": [
+          "mcclintock-1859",
+          "wiki-franklin"
+        ],
+        "note": "Nobody survived. The April 1848 record counts 24 dead; the rest died on the march or near the ships."
+      },
+      "funding": "state",
+      "knownFor": [
+        "tragedy"
+      ],
+      "sourceKind": "reconstruction",
+      "localHelp": "Inuit knew what had happened long before the records were found. They told John Rae in 1854 that the men had starved, and Charles Hall and Frederick Schwatka gathered much more of their testimony. A century and a half later, Inuit knowledge helped find both wrecks: the Inuk historian Louie Kamookak, who had spent years gathering the stories, joined the searches, and Sammy Kogvik’s memory led to the Terror.",
+      "sources": [
+        {
+          "id": "mcclintock-1859",
+          "author": "Francis Leopold McClintock",
+          "title": "In the Arctic Seas: A Narrative of the Discovery of the Fate of Sir John Franklin and His Companions (US edition of The Voyage of the ‘Fox’)",
+          "year": 1859,
+          "kind": "primary",
+          "publicDomain": true,
+          "url": "https://www.gutenberg.org/ebooks/37669",
+          "usedFor": "The text of the 1847 and 1848 records, the positions they give, the boat, the skeleton, the Inuit woman’s words."
+        },
+        {
+          "id": "gilder-1881",
+          "author": "William H. Gilder",
+          "title": "Schwatka’s Search: Sledging in the Arctic in Quest of the Franklin Records",
+          "year": 1881,
+          "kind": "primary",
+          "publicDomain": true,
+          "url": "https://www.gutenberg.org/ebooks/6594",
+          "usedFor": "Starvation Cove, near Richardson Point, and the remains found there."
+        },
+        {
+          "id": "wiki-franklin",
+          "author": "Wikipedia",
+          "title": "Franklin’s lost expedition",
+          "kind": "secondary",
+          "url": "https://en.wikipedia.org/wiki/Franklin%27s_lost_expedition",
+          "usedFor": "Dates of the voyage to Baffin Bay, the crew, the Beechey Island graves, Rae’s report, the wreck of the Erebus."
+        },
+        {
+          "id": "wiki-terror",
+          "author": "Wikipedia",
+          "title": "HMS Terror (1813)",
+          "kind": "secondary",
+          "url": "https://en.wikipedia.org/wiki/HMS_Terror_(1813)",
+          "usedFor": "The wreck of the Terror and how Sammy Kogvik’s memory led to it."
+        }
+      ]
+    }
+  ]
+}

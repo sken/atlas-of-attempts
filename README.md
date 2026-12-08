@@ -109,4 +109,12 @@ in a new narrow-water area should add a region there and re-run `npm run basemap
   the book has Nansen arriving 21 Aug 1896, but the Fram's telegram reached him
   there on the 20th; the route uses 18 Aug, after Wikipedia. 10 m basemap regions
   cover the Norwegian coast, Yugor Strait, Franz Josef Land and north-west Spitsbergen.
+- Franklin, Erebus and Terror 1845–48: live, linked to Amundsen's Gjøa as the
+  earlier attempt. Dates to Baffin Bay from Wikipedia; the Wellington Channel loop,
+  Beechey Island, the besetment and the desertion from the Victory Point note as
+  printed by McClintock (1859). The note's positions are off by a few km from the
+  10 m coast; points sit on the coast and the notes give the recorded figures.
+  The march south (boat place, Terror Bay, Gladman Point, Starvation Cove) is
+  placed from where remains were found and dated by estimate (`approx`).
+  The Thames to Sheerness is an `inland` leg.
 - Cook: listed on the home page as in preparation.

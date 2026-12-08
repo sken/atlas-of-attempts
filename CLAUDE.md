@@ -107,6 +107,14 @@ Louis Blériot, first aeroplane across the Channel, 25 Jul 1909 (`attemptOf.goal
 13 Aug 1896. Both from *Farthest North* (Gutenberg #30197, #34120; Sverdrup's
 narrative is in vol. II). The drift is mode `ship`.
 
+**Franklin's lost expedition, Erebus and Terror, 1845–48** (built, `franklin`,
+`erebus-terror-1845`, outcome `lost`): linked to the Gjøa by `attemptOf.previous`
+on Amundsen's journey. The only first-hand record is the Victory Point note
+(1847, with the 1848 margin), quoted from McClintock, *In the Arctic Seas*
+(Gutenberg #37669). Everything after 26 Apr 1848 is reconstructed from where
+remains were found: those waypoints are `approx`. Credit the Inuit testimony
+(Rae, Hall, Schwatka; Kamookak and Kogvik for the wrecks) in `localHelp`.
+
 Routes are **reconstructions** from dated waypoints. There is no GPS data for
 historical voyages. Sea legs between waypoints should follow real channels and
 coastlines, not straight lines across land. Store each waypoint's source.

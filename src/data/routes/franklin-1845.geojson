@@ -1,0 +1,877 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "greenhithe",
+    "name": "Greenhithe, on the Thames",
+    "arrive": "1845-05-19",
+    "approx": false,
+    "source": "wiki-franklin",
+    "note": "134 men on the two ships."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.28,
+     51.455
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "sheerness",
+    "name": "Sheerness, mouth of the Thames",
+    "arrive": "1845-05-26",
+    "approx": true,
+    "source": "wiki-franklin",
+    "note": "Towed down the Thames. Date as in the Wikipedia timeline, which flags its source."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.76,
+     51.45
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "stromness",
+    "name": "Stromness, Orkney",
+    "arrive": "1845-05-31",
+    "approx": false,
+    "source": "wiki-franklin",
+    "depart": "1845-06-03",
+    "note": "Fresh water and the last letters from Britain."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.296,
+     58.962
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "whalefish",
+    "name": "Whalefish Islands, Disko Bay",
+    "arrive": "1845-07-04",
+    "approx": false,
+    "source": "wiki-franklin",
+    "depart": "1845-07-12",
+    "note": "Stores moved over from the transport ship, which took five sick men home."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -53.3,
+     68.98
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "last-seen",
+    "name": "Last seen, Baffin Bay",
+    "arrive": "1845-07-26",
+    "approx": true,
+    "source": "wiki-franklin",
+    "note": "Two whalers met the ships waiting to cross to Lancaster Sound. Position estimated."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -66.2,
+     74.8
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "wellington-77",
+    "name": "Up Wellington Channel to 77° N",
+    "arrive": "1845-08-25",
+    "approx": true,
+    "source": "mcclintock-1859",
+    "note": "The 1847 record: “ascended Wellington Channel to lat. 77°”. Date estimated."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -96.6,
+     77.1
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "beechey",
+    "name": "Beechey Island",
+    "arrive": "1845-09-15",
+    "approx": true,
+    "source": "mcclintock-1859",
+    "depart": "1846-08-01",
+    "note": "First winter, 1845–46. The record gives 74° 43′ 28″ N, 91° 39′ 15″ W. Arrival and departure dates estimated."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -91.82,
+     74.715
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "beset",
+    "name": "Beset in the ice",
+    "arrive": "1846-09-12",
+    "approx": false,
+    "source": "mcclintock-1859",
+    "depart": "1847-05-28",
+    "note": "Beset on 12 September 1846; wintered at 70° 05′ N, 98° 23′ W, the position given in May 1847."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -98.383,
+     70.083
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "deserted",
+    "name": "Ships deserted",
+    "arrive": "1848-04-22",
+    "approx": false,
+    "source": "mcclintock-1859",
+    "note": "“5 leagues N.N.W.” of the landing place. The ice had carried the ships south-west over the second winter."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -98.96,
+     69.86
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "victory-point",
+    "name": "Victory Point (Crozier’s Landing)",
+    "arrive": "1848-04-25",
+    "approx": false,
+    "source": "mcclintock-1859",
+    "depart": "1848-04-26",
+    "note": "105 men landed here. The record gives 69° 37′ 42″ N, 98° 41′ W; the point is placed on the coast."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -98.33,
+     69.62
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "boat-place",
+    "name": "The boat, Erebus Bay",
+    "arrive": "1848-05-20",
+    "approx": true,
+    "source": "mcclintock-1859",
+    "note": "Where McClintock’s party found a ship’s boat on a sledge, with two skeletons, in 1859. When the men left it is unknown."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -99.15,
+     69.15
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "terror-bay",
+    "name": "Terror Bay",
+    "arrive": "1848-06-01",
+    "approx": true,
+    "source": [
+     "mcclintock-1859",
+     "wiki-terror"
+    ],
+    "note": "The wreck of the Terror lies in the bay, found in 2016. Date estimated."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -98.95,
+     68.89
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "gladman-point",
+    "name": "South coast, near Gladman Point",
+    "arrive": "1848-06-15",
+    "approx": true,
+    "source": "mcclintock-1859",
+    "note": "McClintock found a skeleton lying face down on this coast. Position and date estimated."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -97.85,
+     68.665
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "starvation-cove",
+    "name": "Starvation Cove, Adelaide Peninsula",
+    "arrive": "1848-07-01",
+    "approx": true,
+    "source": [
+     "gilder-1881",
+     "wiki-franklin"
+    ],
+    "note": "Remains of the last men were found here, about 40 miles short of the Back River. Position and date approximate: when they died is unknown."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -96.2,
+     68.05
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "greenhithe",
+    "to": "sheerness",
+    "mode": "ship",
+    "inland": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0.28,
+      51.455
+     ],
+     [
+      0.45,
+      51.47
+     ],
+     [
+      0.6,
+      51.475
+     ],
+     [
+      0.76,
+      51.45
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "sheerness",
+    "to": "stromness",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0.76,
+      51.45
+     ],
+     [
+      1.1,
+      51.5
+     ],
+     [
+      1.7,
+      51.75
+     ],
+     [
+      2.3,
+      52.8
+     ],
+     [
+      1.3,
+      55
+     ],
+     [
+      -1,
+      57.5
+     ],
+     [
+      -1.8,
+      58.6
+     ],
+     [
+      -2.85,
+      58.72
+     ],
+     [
+      -3.2,
+      58.68
+     ],
+     [
+      -3.45,
+      58.73
+     ],
+     [
+      -3.42,
+      58.88
+     ],
+     [
+      -3.39,
+      58.915
+     ],
+     [
+      -3.32,
+      58.935
+     ],
+     [
+      -3.296,
+      58.962
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "stromness",
+    "to": "whalefish",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -3.296,
+      58.962
+     ],
+     [
+      -3.42,
+      58.93
+     ],
+     [
+      -4.5,
+      59
+     ],
+     [
+      -20,
+      59.3
+     ],
+     [
+      -35,
+      59
+     ],
+     [
+      -43.5,
+      59.2
+     ],
+     [
+      -48.16,
+      60.755
+     ],
+     [
+      -49.5,
+      61.5
+     ],
+     [
+      -53,
+      65
+     ],
+     [
+      -53.68,
+      66.24
+     ],
+     [
+      -54.8,
+      68.3
+     ],
+     [
+      -54,
+      68.85
+     ],
+     [
+      -53.3,
+      68.98
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "whalefish",
+    "to": "last-seen",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -53.3,
+      68.98
+     ],
+     [
+      -54.5,
+      69
+     ],
+     [
+      -58,
+      71
+     ],
+     [
+      -62,
+      73.3
+     ],
+     [
+      -66.2,
+      74.8
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "last-seen",
+    "to": "wellington-77",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -66.2,
+      74.8
+     ],
+     [
+      -72,
+      74.4
+     ],
+     [
+      -80,
+      74.3
+     ],
+     [
+      -88,
+      74.45
+     ],
+     [
+      -92.3,
+      74.6
+     ],
+     [
+      -92.6,
+      75.2
+     ],
+     [
+      -92.8,
+      75.95
+     ],
+     [
+      -93.5,
+      76.2
+     ],
+     [
+      -95,
+      76.23
+     ],
+     [
+      -95.08,
+      76.225
+     ],
+     [
+      -95.38,
+      76.235
+     ],
+     [
+      -95.6,
+      76.33
+     ],
+     [
+      -95.99,
+      76.44
+     ],
+     [
+      -96.5,
+      76.6
+     ],
+     [
+      -97.3,
+      76.65
+     ],
+     [
+      -97.3,
+      76.85
+     ],
+     [
+      -96.6,
+      77.1
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "wellington-77",
+    "to": "beechey",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -96.6,
+      77.1
+     ],
+     [
+      -97.2,
+      76.85
+     ],
+     [
+      -97.3,
+      76.5
+     ],
+     [
+      -97.24,
+      76.2
+     ],
+     [
+      -97.46,
+      75.7
+     ],
+     [
+      -97.41,
+      75.7
+     ],
+     [
+      -97.28,
+      75.62
+     ],
+     [
+      -97.28,
+      75.4
+     ],
+     [
+      -97.6,
+      75.2
+     ],
+     [
+      -97.4,
+      74.95
+     ],
+     [
+      -95.34,
+      74.61
+     ],
+     [
+      -95,
+      74.45
+     ],
+     [
+      -92.5,
+      74.45
+     ],
+     [
+      -92,
+      74.62
+     ],
+     [
+      -91.82,
+      74.715
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "beechey",
+    "to": "beset",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -91.82,
+      74.715
+     ],
+     [
+      -92.5,
+      74.55
+     ],
+     [
+      -95.5,
+      74.2
+     ],
+     [
+      -96.4,
+      73.7
+     ],
+     [
+      -96,
+      72.8
+     ],
+     [
+      -96.2,
+      72
+     ],
+     [
+      -96.4,
+      71.6
+     ],
+     [
+      -97.4,
+      71.3
+     ],
+     [
+      -98,
+      70.6
+     ],
+     [
+      -98.383,
+      70.083
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "beset",
+    "to": "deserted",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -98.383,
+      70.083
+     ],
+     [
+      -98.6,
+      70
+     ],
+     [
+      -98.96,
+      69.86
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "deserted",
+    "to": "victory-point",
+    "mode": "foot"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -98.96,
+      69.86
+     ],
+     [
+      -98.6,
+      69.72
+     ],
+     [
+      -98.33,
+      69.62
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "victory-point",
+    "to": "boat-place",
+    "mode": "foot"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -98.33,
+      69.62
+     ],
+     [
+      -98.45,
+      69.45
+     ],
+     [
+      -98.65,
+      69.3
+     ],
+     [
+      -98.95,
+      69.18
+     ],
+     [
+      -99.15,
+      69.15
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "boat-place",
+    "to": "terror-bay",
+    "mode": "foot"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -99.15,
+      69.15
+     ],
+     [
+      -99.45,
+      69.13
+     ],
+     [
+      -99.45,
+      68.97
+     ],
+     [
+      -99.2,
+      68.9
+     ],
+     [
+      -98.95,
+      68.89
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "terror-bay",
+    "to": "gladman-point",
+    "mode": "foot"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -98.95,
+      68.89
+     ],
+     [
+      -98.7,
+      68.84
+     ],
+     [
+      -98.25,
+      68.73
+     ],
+     [
+      -97.85,
+      68.665
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "gladman-point",
+    "to": "starvation-cove",
+    "mode": "foot"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -97.85,
+      68.665
+     ],
+     [
+      -97.3,
+      68.6
+     ],
+     [
+      -96.8,
+      68.45
+     ],
+     [
+      -96.4,
+      68.25
+     ],
+     [
+      -96.2,
+      68.05
+     ]
+    ]
+   }
+  }
+ ]
+}
