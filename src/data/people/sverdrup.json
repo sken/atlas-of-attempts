@@ -1,0 +1,123 @@
+{
+  "id": "sverdrup",
+  "name": "Otto Sverdrup",
+  "lived": "1854–1930",
+  "born": "1854-10-31",
+  "nationality": "Norwegian sea captain and explorer",
+  "journeys": [
+    {
+      "id": "fram-drift-1895",
+      "title": "Sverdrup: bringing the Fram home",
+      "years": "1895–96",
+      "vessel": "Fram",
+      "route": "sverdrup-fram",
+      "summary": "When Nansen left on skis for the Pole, Sverdrup was left with the Fram, ten men and no idea whether he would see Nansen again. He let the ice carry them west for seventeen months more, to within 19 nautical miles of Nansen’s record, then blasted and forced the ship out north of Spitsbergen.",
+      "goal": {
+        "kind": "survey",
+        "official": "Carry on the drift and the observations, and bring the Fram and her crew home.",
+        "target": {
+          "name": "Open sea north of Spitsbergen",
+          "coord": [
+            14.5,
+            80.6
+          ]
+        }
+      },
+      "outcome": {
+        "status": "reached",
+        "text": "Steered out of the last ice into open water at 3.45 am on 13 August 1896, at about 80°N, and reached Skjervøy, Norway, on 20 August.",
+        "foundInstead": "On 15 November 1895 the Fram reached 85°55′N, farther north than any ship before her. Soundings of more than 3,000 metres showed there was no land on the way."
+      },
+      "turningPoints": [
+        {
+          "date": "1895-03-14",
+          "at": "nansen-leaves",
+          "title": "In command",
+          "text": "Nansen and Johansen skied away north. The eleven who stayed kept up observations through the third winter in the ice."
+        },
+        {
+          "date": "1895-11-15",
+          "at": "fram-farthest",
+          "title": "Farthest north for a ship",
+          "text": "The drift carried the Fram to 85°55′N, only 19 nautical miles short of Nansen’s mark. From here on it ran south-west."
+        },
+        {
+          "date": "1896-05-29",
+          "at": "may96",
+          "approx": true,
+          "title": "Blasting free",
+          "text": "With open water in sight to the south, they began to blow the ice apart with gunpowder.",
+          "quote": {
+            "text": "At 1 P.M. we set off a mine of 110 pounds of gunpowder.",
+            "source": "nansen-1897",
+            "cite": "Vol. II, Sverdrup’s narrative, ch. V, The Third Summer"
+          }
+        },
+        {
+          "date": "1896-08-13T03:45",
+          "at": "free",
+          "title": "Free",
+          "text": "After 35 months in the ice the Fram broke out into open sea.",
+          "quote": {
+            "text": "WE WERE FREE! Behind us lay three years of work and hardships",
+            "source": "nansen-1897",
+            "cite": "Vol. II, Sverdrup’s narrative, ch. V, The Third Summer"
+          }
+        },
+        {
+          "date": "1896-08-14",
+          "at": "danes-island",
+          "title": "Andrée’s balloon",
+          "text": "At Danes Island they found the Swedish balloonist S. A. Andrée, waiting for a wind to fly to the Pole. He had no news of Nansen either; they feared they would be first home."
+        }
+      ],
+      "party": {
+        "size": 11,
+        "source": "nansen-1897",
+        "note": "Sverdrup and ten men, after Nansen and Johansen left."
+      },
+      "deaths": {
+        "count": 0,
+        "source": [
+          "nansen-1897",
+          "wiki-fram"
+        ]
+      },
+      "funding": "state",
+      "knownFor": [
+        "science"
+      ],
+      "sourceKind": "expedition-account",
+      "sources": [
+        {
+          "id": "nansen-1897",
+          "author": "Fridtjof Nansen",
+          "title": "Farthest North: Being the Record of a Voyage of Exploration of the Ship Fram 1893–96 (with an appendix by Otto Sverdrup)",
+          "year": 1897,
+          "kind": "primary",
+          "publicDomain": true,
+          "url": "https://www.gutenberg.org/ebooks/30197",
+          "parts": [
+            {
+              "label": "Vol. I",
+              "url": "https://www.gutenberg.org/ebooks/30197"
+            },
+            {
+              "label": "Vol. II",
+              "url": "https://www.gutenberg.org/ebooks/34120"
+            }
+          ],
+          "usedFor": "Dates and positions of the voyage, the drift, the sledge journey and the return; party; every quote."
+        },
+        {
+          "id": "wiki-fram",
+          "author": "Wikipedia",
+          "title": "Nansen’s Fram expedition",
+          "kind": "secondary",
+          "url": "https://en.wikipedia.org/wiki/Nansen%27s_Fram_expedition",
+          "usedFor": "Funding, the Fram’s farthest north, dates in Norway on the way home (citing Fleming and Huntford)."
+        }
+      ]
+    }
+  ]
+}

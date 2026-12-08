@@ -42,7 +42,7 @@ A route is a GeoJSON FeatureCollection with two kinds of feature:
   wintering), `approx` when the date still needs checking, and `source`: an id
   (or list of ids) from the journey's `sources` list in the person file.
 - **leg** (LineString): `from` and `to` waypoint ids and `mode`
-  (`ship | foot | horse | canoe | sledge | rail | swim`). Its first and last vertices sit on
+  (`ship | foot | horse | canoe | sledge | rail | swim | air`). Its first and last vertices sit on
   those waypoints; the vertices between follow real channels and coastlines.
   `schematic: true` marks an overland line that only joins the endpoints.
   `inland: true` marks a boat leg on a river, lake or canal. The basemap has no
@@ -53,6 +53,8 @@ a waypoint has no source, or a ship/canoe leg crosses land. Land is the same
 Natural Earth data the map draws: 10 m coastline in regions where routes thread
 narrow channels (`REGIONS` in `build-basemap.mjs`), 50 m elsewhere. A new story
 in a new narrow-water area should add a region there and re-run `npm run basemap`.
+`scripts/seapath.mjs` finds sea paths on that same land for route generators
+(`seaPath`, and `repairLeg` to fix only the segments that cross land).
 
 ## Status
 
@@ -97,4 +99,14 @@ in a new narrow-water area should add a region there and re-run `npm run basemap
   loc.gov. Start 7.05 am at Cap Gris-Nez, ashore at Kingsdown 9.39 pm: 14 h 34 min
   (other sources give 14 h 39 min). Positions are estimated from the distances and
   bearings in the reports; where the 1925 attempt ended is a guess.
+- Louis Blériot, Channel flight 1909 (category *first crossings*): live. Times and
+  quotes from the *New-York Tribune*, 26 Jul 1909 (Chronicling America); the
+  position off Deal is estimated. Travel mode `air`.
+- Nansen's Fram expedition 1893–96: live as two stories, Nansen (voyage, drift,
+  sledge journey to 86°14′, the winter on Franz Josef Land) and Sverdrup (the
+  Fram's drift home, 1895–96). Dates and positions from *Farthest North* (1897,
+  Gutenberg), with the noon positions it gives for the drift. Hammerfest:
+  the book has Nansen arriving 21 Aug 1896, but the Fram's telegram reached him
+  there on the 20th; the route uses 18 Aug, after Wikipedia. 10 m basemap regions
+  cover the Norwegian coast, Yugor Strait, Franz Josef Land and north-west Spitsbergen.
 - Cook: listed on the home page as in preparation.

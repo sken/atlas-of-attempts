@@ -28,7 +28,7 @@ person                      src/data/people/<id>.json
        │                (arrive, depart?, approx?, source; dates may carry a local
        │                time, YYYY-MM-DDTHH:MM, when the source gives one) and legs
        │                between them, travel mode per leg:
-       │                ship | foot | horse | canoe | sledge | rail | swim;
+       │                ship | foot | horse | canoe | sledge | rail | swim | air;
        │                inland? on boat legs over rivers, lakes or canals (not in the basemap)
        ├─ outcome       reached | partly | failed | lost  + "found instead"
        ├─ turningPoints [{ date, at (waypoint id), title, text, approx?,
@@ -95,12 +95,26 @@ come from reports cabled from the escort tugs and printed in the *Evening Star*
 (Washington), read on the Library of Congress's Chronicling America. US newspapers
 from 1926 and earlier are public domain. Their OCR is noisy: check every quote
 against the page by eye.
+Louis Blériot, first aeroplane across the Channel, 25 Jul 1909 (`attemptOf.goal`
+`first-channel-flight`, Latham's failed try of 19 Jul in `earlier`). Travel mode
+`air`: no land check. Times and his own account from the *New-York Tribune*,
+26 Jul 1909 (Chronicling America); the take-off time follows Wikipedia.
+
+**Nansen's Fram expedition, 1893–96** (built): two journeys. Nansen (`nansen`,
+`fram-1893`): the voyage, the drift, the sledge march with Johansen to 86°14′ on
+8 Apr 1895, the winter hut and the meeting with Jackson. Sverdrup (`sverdrup`,
+`fram-drift-1895`): the Fram's drift after Nansen left, out of the ice on
+13 Aug 1896. Both from *Farthest North* (Gutenberg #30197, #34120; Sverdrup's
+narrative is in vol. II). The drift is mode `ship`.
 
 Routes are **reconstructions** from dated waypoints. There is no GPS data for
 historical voyages. Sea legs between waypoints should follow real channels and
 coastlines, not straight lines across land. Store each waypoint's source.
 Link every source; prefer public-domain editions (Project Gutenberg, archive.org)
 and mark them `publicDomain`, so readers can check dates and quotes themselves.
+`scripts/seapath.mjs` helps route generators: `seaPath(a, b)` finds a sea path
+on the check's own land, `repairLeg(coords)` reroutes only the segments of a
+drawn leg that cross land.
 
 ## First stories
 

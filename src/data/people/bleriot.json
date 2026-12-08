@@ -1,0 +1,145 @@
+{
+  "id": "bleriot",
+  "name": "Louis Blériot",
+  "lived": "1872–1936",
+  "born": "1872-07-01",
+  "nationality": "French engineer and aviator",
+  "journeys": [
+    {
+      "id": "channel-flight-1909",
+      "title": "Blériot: the first flight across the Channel",
+      "years": "1909",
+      "vessel": "Blériot XI monoplane, 25 horsepower",
+      "route": "bleriot-1909",
+      "category": "first-crossing",
+      "summary": "Balloons had drifted over the Channel since 1785, but no aeroplane had crossed it. With a foot still burned from an earlier flight, Blériot hobbled to his monoplane on crutches at dawn, beat his rival Hubert Latham into the air, and landed above Dover 36 minutes later.",
+      "goal": {
+        "kind": "passage",
+        "official": "Fly an aeroplane from France to England and win the Daily Mail’s prize for the first to do it.",
+        "target": {
+          "name": "Dover",
+          "coord": [
+            1.31,
+            51.125
+          ]
+        }
+      },
+      "outcome": {
+        "status": "reached",
+        "text": "Landed in Northfall Meadow, beside Dover Castle, at about 5.17 am on 25 July 1909. The hard landing broke the undercarriage and a propeller blade; Blériot was unhurt.",
+        "foundInstead": "Fame, the prize of £1,000, and a business: by the end of the year he had orders for more than 100 copies of his Type XI."
+      },
+      "party": {
+        "size": 1,
+        "source": "tribune-1909",
+        "note": "Blériot flew alone; the French destroyer Escopette, with his wife on board, set out to follow and was soon left behind."
+      },
+      "deaths": {
+        "count": 0,
+        "source": "tribune-1909"
+      },
+      "funding": "private",
+      "knownFor": [
+        "first",
+        "rivalry"
+      ],
+      "sourceKind": "expedition-account",
+      "sources": [
+        {
+          "id": "tribune-1909",
+          "author": "New-York Tribune",
+          "title": "“Bleriot’s flight across Channel”, with Blériot’s own account, 26 July 1909",
+          "year": 1909,
+          "kind": "primary",
+          "publicDomain": true,
+          "url": "https://www.loc.gov/resource/sn83030214/1909-07-26/ed-1/?sp=1",
+          "parts": [
+            {
+              "label": "p. 1",
+              "url": "https://www.loc.gov/resource/sn83030214/1909-07-26/ed-1/?sp=1"
+            },
+            {
+              "label": "p. 2",
+              "url": "https://www.loc.gov/resource/sn83030214/1909-07-26/ed-1/?sp=2"
+            }
+          ],
+          "usedFor": "The start, the flight in his own words, the landing."
+        },
+        {
+          "id": "wiki-bleriot",
+          "author": "Wikipedia",
+          "title": "Louis Blériot",
+          "kind": "secondary",
+          "url": "https://en.wikipedia.org/wiki/Louis_Bl%C3%A9riot",
+          "usedFor": "Take-off time and flight time (citing Elliott 2000), the landing place, what came after."
+        },
+        {
+          "id": "wiki-latham",
+          "author": "Wikipedia",
+          "title": "Hubert Latham",
+          "kind": "secondary",
+          "url": "https://en.wikipedia.org/wiki/Hubert_Latham",
+          "usedFor": "Latham’s attempt of 19 July 1909."
+        }
+      ],
+      "turningPoints": [
+        {
+          "date": "1909-07-25T04:41",
+          "at": "les-baraques",
+          "title": "On crutches",
+          "text": "Blériot threw his crutches aside, climbed in and, after a short test flight, took off as soon as the sun was up: the rules allowed no flying in the dark. Latham, at Sangatte down the coast, had judged the wind too strong to start that morning.",
+          "quote": {
+            "text": "If I can’t walk, I will show the world that I can fly.",
+            "source": "tribune-1909",
+            "cite": "p. 2"
+          }
+        },
+        {
+          "date": "1909-07-25T04:51",
+          "at": "out-of-sight",
+          "title": "Nothing in sight",
+          "text": "With no compass, he had planned to follow the destroyer. He soon overtook it, and the haze hid both coasts.",
+          "quote": {
+            "text": "After ten minutes I was out of sight of land and had left the warship well behind.",
+            "source": "tribune-1909",
+            "cite": "p. 1"
+          }
+        },
+        {
+          "date": "1909-07-25T05:08",
+          "at": "off-deal",
+          "approx": true,
+          "title": "Wrong part of England",
+          "text": "When the coast came back into view it was the wrong stretch of it. He turned and followed the cliffs south, looking for a waving flag.",
+          "quote": {
+            "text": "The first objects I saw were ships off the English coast; then I observed Deal, and I discovered that the wind, which was southwest, was carrying me thither.",
+            "source": "tribune-1909",
+            "cite": "p. 1"
+          }
+        },
+        {
+          "date": "1909-07-25T05:17",
+          "at": "northfall",
+          "title": "A hard landing",
+          "text": "A French journalist waved a tricolour from a hollow behind the castle. Gusts caught the little plane as it came down.",
+          "quote": {
+            "text": "I made two circles while lessening the speed, and then dived down, but I came in contact with the ground sooner than I expected.",
+            "source": "tribune-1909",
+            "cite": "p. 1"
+          }
+        }
+      ],
+      "attemptOf": {
+        "goal": "first-channel-flight",
+        "earlier": [
+          {
+            "who": "Hubert Latham",
+            "year": 1909,
+            "outcome": "failed",
+            "note": "19 July: his engine failed about eight miles out. He landed on the sea, lit a cigarette and waited for the destroyer."
+          }
+        ]
+      }
+    }
+  ]
+}

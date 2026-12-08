@@ -57,6 +57,7 @@ const travelLabel: Record<string, string> = {
   sledge: 'By sledge',
   rail: 'By rail',
   swim: 'Swimming',
+  air: 'Flying',
   mixed: 'Mixed',
 };
 const eraLabel: Record<string, string> = {
@@ -269,7 +270,7 @@ const fmtDays = (d: number, hours: number) =>
     cssVar('--lost'),
   ] as any;
 
-  const WATER = ['in', ['get', 'mode'], ['literal', ['ship', 'canoe', 'swim']]] as any;
+  const WATER = ['in', ['get', 'mode'], ['literal', ['ship', 'canoe', 'swim', 'air']]] as any;
 
   const routes: GeoJSON.FeatureCollection = {
     type: 'FeatureCollection',

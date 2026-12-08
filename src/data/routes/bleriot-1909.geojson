@@ -1,0 +1,153 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "les-baraques",
+    "name": "Les Baraques, near Calais",
+    "arrive": "1909-07-25T04:41",
+    "approx": false,
+    "source": [
+     "wiki-bleriot",
+     "tribune-1909"
+    ],
+    "note": "Took off at 4.41 am (Wikipedia, citing Elliott 2000). The Tribune’s Calais report says 4.36."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.8,
+     50.955
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "out-of-sight",
+    "name": "Out of sight of land",
+    "arrive": "1909-07-25T04:51",
+    "approx": false,
+    "source": "tribune-1909",
+    "note": "“After ten minutes I was out of sight of land.” He had no compass. Position estimated."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.62,
+     51.035
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "off-deal",
+    "name": "Off Deal",
+    "arrive": "1909-07-25T05:08",
+    "approx": true,
+    "source": "tribune-1909",
+    "note": "The south-west wind had carried him east of Dover; he saw Deal and turned south along the cliffs. Time and position estimated."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.47,
+     51.2
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "northfall",
+    "name": "Northfall Meadow, Dover",
+    "arrive": "1909-07-25T05:17",
+    "approx": false,
+    "source": [
+     "wiki-bleriot",
+     "tribune-1909"
+    ],
+    "note": "Landed near Dover Castle after 36 minutes 30 seconds. A granite outline of the aircraft marks the spot."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.326,
+     51.131
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "les-baraques",
+    "to": "out-of-sight",
+    "mode": "air"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      1.8,
+      50.955
+     ],
+     [
+      1.62,
+      51.035
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "out-of-sight",
+    "to": "off-deal",
+    "mode": "air"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      1.62,
+      51.035
+     ],
+     [
+      1.47,
+      51.2
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "off-deal",
+    "to": "northfall",
+    "mode": "air"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      1.47,
+      51.2
+     ],
+     [
+      1.326,
+      51.131
+     ]
+    ]
+   }
+  }
+ ]
+}

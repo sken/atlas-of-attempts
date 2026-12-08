@@ -5,7 +5,7 @@
 // Each step of the timeline is either a move along a leg or a stay at a
 // waypoint, with its own real dates and its own screen duration.
 
-export type Mode = 'ship' | 'foot' | 'horse' | 'canoe' | 'sledge' | 'rail' | 'swim';
+export type Mode = 'ship' | 'foot' | 'horse' | 'canoe' | 'sledge' | 'rail' | 'swim' | 'air';
 export type LngLat = [number, number];
 
 export interface WaypointProps {

@@ -35,6 +35,13 @@ const REGIONS = {
   oslofjord: [7, 57, 12, 60.5],
   // Strait of Dover, where Webb swam the Channel
   dover: [0.8, 50.6, 2.4, 51.4],
+  // The Fram, 1893-96: Norway's coast inside the skerries (Bergen to Vardø),
+  // Yugor Strait, Franz Josef Land and northwest Spitsbergen
+  westnorway: [4, 59.5, 7, 60.5],
+  norway: [4, 60.5, 32, 71.5],
+  yugor: [57, 68.5, 62, 71],
+  franzjosef: [42, 79.5, 66, 82],
+  spitsbergen: [9, 79, 13, 80.2],
 };
 
 for (const f of [

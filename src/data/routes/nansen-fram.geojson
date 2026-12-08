@@ -1,0 +1,1723 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "christiania",
+    "name": "Christiania (Oslo)",
+    "arrive": "1893-06-24",
+    "approx": false,
+    "source": "nansen-1897",
+    "note": "Left on Midsummer Day."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.72,
+     59.89
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "bergen",
+    "name": "Bergen",
+    "arrive": "1893-07-01",
+    "approx": false,
+    "source": "wiki-fram"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.31,
+     60.39
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "trondheim",
+    "name": "Trondheim",
+    "arrive": "1893-07-05",
+    "approx": false,
+    "source": "wiki-fram"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.39,
+     63.44
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "tromso-out",
+    "name": "Tromsø",
+    "arrive": "1893-07-12",
+    "approx": true,
+    "source": "wiki-fram",
+    "note": "“A week later” than Trondheim."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.96,
+     69.65
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "vardo-out",
+    "name": "Vardø",
+    "arrive": "1893-07-18",
+    "approx": true,
+    "source": [
+     "wiki-fram",
+     "nansen-1897"
+    ],
+    "depart": "1893-07-21",
+    "note": "Last Norwegian port. Departure date estimated."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     31.1,
+     70.37
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "khabarova",
+    "name": "Khabarova, Yugor Strait",
+    "arrive": "1893-07-30",
+    "approx": false,
+    "source": "nansen-1897",
+    "depart": "1893-08-03",
+    "note": "Took on 34 dogs; left on 3 August and passed into the Kara Sea next morning."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     60.42,
+     69.668
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "sverdrup-island",
+    "name": "Sverdrup Island",
+    "arrive": "1893-08-18",
+    "approx": false,
+    "source": "wiki-fram",
+    "note": "An uncharted island, named after the Fram’s captain."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     79.4,
+     74.75
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "chelyuskin",
+    "name": "Cape Chelyuskin",
+    "arrive": "1893-09-10",
+    "approx": false,
+    "source": [
+     "wiki-fram",
+     "nansen-1897"
+    ],
+    "note": "The northern tip of Asia; the Fram was only the second ship to round it."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.4,
+     77.9
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "frozen-in",
+    "name": "Frozen in",
+    "arrive": "1893-09-22",
+    "approx": false,
+    "source": "nansen-1897",
+    "note": "North of Kotelny, at about 78° 43′–78° 50′ N. Longitude estimated."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     136,
+     78.8
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "drift-jan94",
+    "name": "Drifting: 30 January 1894",
+    "arrive": "1894-01-30",
+    "approx": false,
+    "source": "nansen-1897",
+    "note": "79° 49′ N, 134° 57′ E."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     134.95,
+     79.82
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "drift-may94",
+    "name": "Drifting: 8 May 1894",
+    "arrive": "1894-05-08",
+    "approx": false,
+    "source": "nansen-1897",
+    "note": "80° 55′ N, 129° 58′ E."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     129.97,
+     80.92
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "drift-sep94",
+    "name": "Drifting: 5 September 1894",
+    "arrive": "1894-09-05",
+    "approx": false,
+    "source": "nansen-1897",
+    "note": "81° 14′ N, 123° 36′ E."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     123.6,
+     81.23
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "drift-oct94",
+    "name": "Drifting: 31 October 1894",
+    "arrive": "1894-10-31",
+    "approx": false,
+    "source": "nansen-1897",
+    "note": "82° 0.2′ N, 114° 9′ E."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.15,
+     82
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "leave-fram",
+    "name": "Nansen and Johansen leave the Fram",
+    "arrive": "1895-03-14",
+    "approx": false,
+    "source": "nansen-1897",
+    "note": "84° 4′ N, about 102° 27′ E. Two earlier starts, on 26 and 28 February, had ended in broken sledges."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.45,
+     84.07
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "march-29",
+    "name": "85° 56′ N",
+    "arrive": "1895-03-29",
+    "approx": false,
+    "source": [
+     "wiki-fram",
+     "nansen-1897"
+    ],
+    "note": "Longitude estimated."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.5,
+     85.93
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "farthest-north",
+    "name": "Farthest North, 86° 14′",
+    "arrive": "1895-04-08",
+    "approx": false,
+    "source": "nansen-1897",
+    "note": "86° 13.6′ N, 95° 7′ E: the nearest anyone had come to the Pole."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.12,
+     86.23
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "may-9",
+    "name": "84° 3′ N",
+    "arrive": "1895-05-09",
+    "approx": false,
+    "source": [
+     "wiki-fram",
+     "nansen-1897"
+    ],
+    "note": "Their watches had stopped, so the longitude is a guess."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80,
+     84.05
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "may-31",
+    "name": "82° 21′ N",
+    "arrive": "1895-05-31",
+    "approx": false,
+    "source": [
+     "wiki-fram",
+     "nansen-1897"
+    ],
+    "note": "Longitude estimated."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     67,
+     82.35
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "land-sighted",
+    "name": "Land in sight",
+    "arrive": "1895-07-23",
+    "approx": true,
+    "source": [
+     "wiki-fram",
+     "nansen-1897"
+    ],
+    "note": "The first certain glimpse of land, after weeks camped on the ice. Position estimated."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     64,
+     81.85
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "ice-edge",
+    "name": "Edge of the ice",
+    "arrive": "1895-08-06",
+    "approx": false,
+    "source": "nansen-1897",
+    "note": "Four glacier-covered islands at about 81° 30′ N. They shot the last dogs and lashed the kayaks together."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     62.6,
+     81.42
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "hut",
+    "name": "Winter hut, Jackson Island",
+    "arrive": "1895-08-26",
+    "approx": false,
+    "source": "nansen-1897",
+    "depart": "1896-05-19",
+    "note": "A stone hut roofed with walrus hides: nine months on bear meat and blubber."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.6,
+     81.22
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "cape-flora",
+    "name": "Cape Flora",
+    "arrive": "1896-06-17",
+    "approx": false,
+    "source": [
+     "wiki-fram",
+     "nansen-1897"
+    ],
+    "depart": "1896-08-07",
+    "note": "Met Frederick Jackson, whose English expedition was based here."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     50,
+     79.95
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "vardo-home",
+    "name": "Vardø",
+    "arrive": "1896-08-13",
+    "approx": false,
+    "source": [
+     "wiki-fram",
+     "nansen-1897"
+    ],
+    "depart": "1896-08-16",
+    "note": "Landed from Jackson’s ship, the Windward."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     31.1,
+     70.37
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "hammerfest",
+    "name": "Hammerfest",
+    "arrive": "1896-08-18",
+    "approx": false,
+    "source": "wiki-fram",
+    "note": "Nansen’s book says 21 August; the Windward left Vardø on Sunday the 16th and the news of the Fram came on the 20th, so Wikipedia’s 18 August is used."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.68,
+     70.66
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "tromso-home",
+    "name": "Tromsø: the Fram again",
+    "arrive": "1896-08-21",
+    "approx": false,
+    "source": [
+     "wiki-fram",
+     "nansen-1897"
+    ],
+    "depart": "1896-08-26",
+    "note": "Reunited with the Fram and her crew."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.96,
+     69.65
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "christiania-home",
+    "name": "Christiania (Oslo)",
+    "arrive": "1896-09-09",
+    "approx": false,
+    "source": "nansen-1897"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.72,
+     59.89
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "christiania",
+    "to": "bergen",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      10.72,
+      59.89
+     ],
+     [
+      10.65,
+      59.86
+     ],
+     [
+      10.55,
+      59.8
+     ],
+     [
+      10.53,
+      59.73
+     ],
+     [
+      10.57,
+      59.69
+     ],
+     [
+      10.605,
+      59.66
+     ],
+     [
+      10.62,
+      59.63
+     ],
+     [
+      10.628,
+      59.6
+     ],
+     [
+      10.63,
+      59.55
+     ],
+     [
+      10.6,
+      59.5
+     ],
+     [
+      10.55,
+      59.42
+     ],
+     [
+      10.6,
+      59.3
+     ],
+     [
+      10.58,
+      59.15
+     ],
+     [
+      10.45,
+      59
+     ],
+     [
+      10.3,
+      58.95
+     ],
+     [
+      9.8,
+      58.4
+     ],
+     [
+      8.8,
+      57.95
+     ],
+     [
+      7,
+      57.75
+     ],
+     [
+      4.5,
+      58.3
+     ],
+     [
+      4.6,
+      59.6
+     ],
+     [
+      4.6,
+      60.25
+     ],
+     [
+      4.96,
+      60.445
+     ],
+     [
+      4.97,
+      60.445
+     ],
+     [
+      5.13,
+      60.4
+     ],
+     [
+      5.31,
+      60.39
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "bergen",
+    "to": "trondheim",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      5.31,
+      60.39
+     ],
+     [
+      5.27,
+      60.405
+     ],
+     [
+      5.27,
+      60.41
+     ],
+     [
+      4.7,
+      60.87
+     ],
+     [
+      4.45,
+      61
+     ],
+     [
+      4.55,
+      61.5
+     ],
+     [
+      4.9,
+      62.3
+     ],
+     [
+      6.5,
+      63.2
+     ],
+     [
+      7.6,
+      63.6
+     ],
+     [
+      9.16,
+      63.69
+     ],
+     [
+      9.45,
+      63.69
+     ],
+     [
+      9.52,
+      63.66
+     ],
+     [
+      9.7,
+      63.655
+     ],
+     [
+      9.9,
+      63.54
+     ],
+     [
+      9.92,
+      63.51
+     ],
+     [
+      9.98,
+      63.49
+     ],
+     [
+      10.34,
+      63.47
+     ],
+     [
+      10.39,
+      63.44
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "trondheim",
+    "to": "tromso-out",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      10.39,
+      63.44
+     ],
+     [
+      10.34,
+      63.47
+     ],
+     [
+      9.98,
+      63.49
+     ],
+     [
+      9.92,
+      63.51
+     ],
+     [
+      9.9,
+      63.54
+     ],
+     [
+      9.7,
+      63.655
+     ],
+     [
+      9.52,
+      63.66
+     ],
+     [
+      9.45,
+      63.69
+     ],
+     [
+      9.16,
+      63.69
+     ],
+     [
+      7.6,
+      63.6
+     ],
+     [
+      8,
+      64.1
+     ],
+     [
+      10.5,
+      65.3
+     ],
+     [
+      11.8,
+      66.8
+     ],
+     [
+      12.6,
+      68
+     ],
+     [
+      14.5,
+      69.2
+     ],
+     [
+      17,
+      70
+     ],
+     [
+      17.6,
+      70.25
+     ],
+     [
+      18.98,
+      69.84
+     ],
+     [
+      19.07,
+      69.79
+     ],
+     [
+      19.06,
+      69.76
+     ],
+     [
+      19.05,
+      69.75
+     ],
+     [
+      18.96,
+      69.65
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "tromso-out",
+    "to": "vardo-out",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      18.96,
+      69.65
+     ],
+     [
+      19.12,
+      69.75
+     ],
+     [
+      19.38,
+      69.825
+     ],
+     [
+      19.42,
+      69.845
+     ],
+     [
+      19.54,
+      69.925
+     ],
+     [
+      19.69,
+      69.985
+     ],
+     [
+      19.65,
+      70.185
+     ],
+     [
+      19.54,
+      70.24
+     ],
+     [
+      19.53,
+      70.29
+     ],
+     [
+      19.8,
+      70.55
+     ],
+     [
+      21.5,
+      70.75
+     ],
+     [
+      24,
+      71.3
+     ],
+     [
+      26,
+      71.35
+     ],
+     [
+      28.5,
+      71.2
+     ],
+     [
+      30.4,
+      70.75
+     ],
+     [
+      31.1,
+      70.39
+     ],
+     [
+      31.1,
+      70.37
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "vardo-out",
+    "to": "khabarova",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      31.1,
+      70.37
+     ],
+     [
+      32.2,
+      70.5
+     ],
+     [
+      42,
+      70.4
+     ],
+     [
+      49,
+      70.1
+     ],
+     [
+      55,
+      70
+     ],
+     [
+      58.6,
+      69.9
+     ],
+     [
+      59.6,
+      69.708
+     ],
+     [
+      59.61,
+      69.708
+     ],
+     [
+      59.92,
+      69.668
+     ],
+     [
+      60.42,
+      69.668
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "khabarova",
+    "to": "sverdrup-island",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      60.42,
+      69.668
+     ],
+     [
+      60.76,
+      69.853
+     ],
+     [
+      61.9,
+      70
+     ],
+     [
+      63.5,
+      70.4
+     ],
+     [
+      67.5,
+      72.2
+     ],
+     [
+      70.5,
+      73.9
+     ],
+     [
+      74.5,
+      74.4
+     ],
+     [
+      79.4,
+      74.75
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "sverdrup-island",
+    "to": "chelyuskin",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      79.4,
+      74.75
+     ],
+     [
+      92.6,
+      77.91
+     ],
+     [
+      104.4,
+      77.9
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "chelyuskin",
+    "to": "frozen-in",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      104.4,
+      77.9
+     ],
+     [
+      108,
+      77.6
+     ],
+     [
+      114,
+      77
+     ],
+     [
+      120,
+      76.4
+     ],
+     [
+      127,
+      76
+     ],
+     [
+      132,
+      76.7
+     ],
+     [
+      134.5,
+      77.6
+     ],
+     [
+      136,
+      78.8
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "frozen-in",
+    "to": "drift-jan94",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      136,
+      78.8
+     ],
+     [
+      138.1,
+      77.72
+     ],
+     [
+      139.4,
+      78.45
+     ],
+     [
+      134.95,
+      79.82
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "drift-jan94",
+    "to": "drift-may94",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      134.95,
+      79.82
+     ],
+     [
+      129.97,
+      80.92
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "drift-may94",
+    "to": "drift-sep94",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      129.97,
+      80.92
+     ],
+     [
+      121.8,
+      81.52
+     ],
+     [
+      126.1,
+      81.03
+     ],
+     [
+      123.6,
+      81.23
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "drift-sep94",
+    "to": "drift-oct94",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      123.6,
+      81.23
+     ],
+     [
+      114.15,
+      82
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "drift-oct94",
+    "to": "leave-fram",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      114.15,
+      82
+     ],
+     [
+      102.45,
+      84.07
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "leave-fram",
+    "to": "march-29",
+    "mode": "sledge"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      102.45,
+      84.07
+     ],
+     [
+      102.5,
+      85.93
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "march-29",
+    "to": "farthest-north",
+    "mode": "sledge"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      102.5,
+      85.93
+     ],
+     [
+      95.12,
+      86.23
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "farthest-north",
+    "to": "may-9",
+    "mode": "sledge"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      95.12,
+      86.23
+     ],
+     [
+      80,
+      84.05
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "may-9",
+    "to": "may-31",
+    "mode": "sledge"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      80,
+      84.05
+     ],
+     [
+      67,
+      82.35
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "may-31",
+    "to": "land-sighted",
+    "mode": "sledge"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      67,
+      82.35
+     ],
+     [
+      64,
+      81.85
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "land-sighted",
+    "to": "ice-edge",
+    "mode": "sledge"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      64,
+      81.85
+     ],
+     [
+      62.6,
+      81.42
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "ice-edge",
+    "to": "hut",
+    "mode": "canoe"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      62.6,
+      81.42
+     ],
+     [
+      58.56,
+      81.41
+     ],
+     [
+      57.8,
+      81.27
+     ],
+     [
+      56.57,
+      81.175
+     ],
+     [
+      56.5,
+      81.17
+     ],
+     [
+      55.82,
+      81.18
+     ],
+     [
+      55.68,
+      81.2
+     ],
+     [
+      55.64,
+      81.2
+     ],
+     [
+      55.6,
+      81.22
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "hut",
+    "to": "cape-flora",
+    "mode": "canoe"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      55.6,
+      81.22
+     ],
+     [
+      52.08,
+      80.86
+     ],
+     [
+      51.7,
+      80.67
+     ],
+     [
+      50.06,
+      79.98
+     ],
+     [
+      50.03,
+      79.97
+     ],
+     [
+      50,
+      79.95
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "cape-flora",
+    "to": "vardo-home",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      50,
+      79.95
+     ],
+     [
+      49,
+      79
+     ],
+     [
+      44,
+      76
+     ],
+     [
+      37.5,
+      73
+     ],
+     [
+      32.2,
+      70.5
+     ],
+     [
+      31.1,
+      70.37
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "vardo-home",
+    "to": "hammerfest",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      31.1,
+      70.37
+     ],
+     [
+      31.1,
+      70.39
+     ],
+     [
+      30.4,
+      70.75
+     ],
+     [
+      28.5,
+      71.2
+     ],
+     [
+      26,
+      71.35
+     ],
+     [
+      24,
+      71.15
+     ],
+     [
+      23.63,
+      70.69
+     ],
+     [
+      23.68,
+      70.66
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "hammerfest",
+    "to": "tromso-home",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      23.68,
+      70.66
+     ],
+     [
+      22.96,
+      70.56
+     ],
+     [
+      22.88,
+      70.53
+     ],
+     [
+      20.64,
+      70.32
+     ],
+     [
+      19.72,
+      69.86
+     ],
+     [
+      19.14,
+      69.76
+     ],
+     [
+      18.96,
+      69.66
+     ],
+     [
+      18.96,
+      69.65
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "tromso-home",
+    "to": "christiania-home",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      18.96,
+      69.65
+     ],
+     [
+      19.05,
+      69.75
+     ],
+     [
+      19.07,
+      69.785
+     ],
+     [
+      19.07,
+      69.79
+     ],
+     [
+      18.98,
+      69.84
+     ],
+     [
+      17.6,
+      70.25
+     ],
+     [
+      17,
+      70
+     ],
+     [
+      14.5,
+      69.2
+     ],
+     [
+      12.6,
+      68
+     ],
+     [
+      11.8,
+      66.8
+     ],
+     [
+      10.5,
+      65.3
+     ],
+     [
+      8,
+      64.1
+     ],
+     [
+      7.6,
+      63.6
+     ],
+     [
+      6.5,
+      63.2
+     ],
+     [
+      4.9,
+      62.3
+     ],
+     [
+      4.55,
+      61.5
+     ],
+     [
+      4.45,
+      61
+     ],
+     [
+      4.5,
+      60.5
+     ],
+     [
+      4.5,
+      58.3
+     ],
+     [
+      7,
+      57.75
+     ],
+     [
+      8.8,
+      57.95
+     ],
+     [
+      9.8,
+      58.4
+     ],
+     [
+      10.3,
+      58.95
+     ],
+     [
+      10.45,
+      59
+     ],
+     [
+      10.58,
+      59.15
+     ],
+     [
+      10.6,
+      59.3
+     ],
+     [
+      10.55,
+      59.42
+     ],
+     [
+      10.6,
+      59.5
+     ],
+     [
+      10.63,
+      59.55
+     ],
+     [
+      10.628,
+      59.6
+     ],
+     [
+      10.62,
+      59.63
+     ],
+     [
+      10.605,
+      59.66
+     ],
+     [
+      10.57,
+      59.69
+     ],
+     [
+      10.53,
+      59.73
+     ],
+     [
+      10.55,
+      59.8
+     ],
+     [
+      10.65,
+      59.86
+     ],
+     [
+      10.72,
+      59.89
+     ]
+    ]
+   }
+  }
+ ]
+}

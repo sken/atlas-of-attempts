@@ -87,7 +87,7 @@ const payload = {
           id: 'trail-ship',
           type: 'line',
           source: 'trail',
-          filter: ['in', ['get', 'mode'], ['literal', ['ship', 'canoe', 'swim']]],
+          filter: ['in', ['get', 'mode'], ['literal', ['ship', 'canoe', 'swim', 'air']]],
           layout: { 'line-cap': 'round', 'line-join': 'round' },
           paint: { 'line-color': v('--route'), 'line-width': ['interpolate', ['linear'], ['zoom'], 2, 1.6, 7, 3] },
         },
@@ -95,7 +95,7 @@ const payload = {
           id: 'trail-land',
           type: 'line',
           source: 'trail',
-          filter: ['!', ['in', ['get', 'mode'], ['literal', ['ship', 'canoe', 'swim']]]],
+          filter: ['!', ['in', ['get', 'mode'], ['literal', ['ship', 'canoe', 'swim', 'air']]]],
           layout: { 'line-cap': 'round', 'line-join': 'round' },
           paint: { 'line-color': v('--route-sledge'), 'line-width': 2, 'line-dasharray': [1.5, 2] },
         },
@@ -122,6 +122,10 @@ const payload = {
     if (mode === 'foot') {
       // Two footprints.
       return `<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="1.5"/><ellipse cx="11" cy="16.5" rx="2.2" ry="3.6" fill="currentColor"/><ellipse cx="17" cy="11" rx="2.2" ry="3.6" fill="currentColor"/></svg>`;
+    }
+    if (mode === 'air') {
+      // A monoplane seen from above: wings, tail and the line of the fuselage.
+      return `<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="1.5"/><path d="M14 6.5v15M6 12.5h16M10.5 20h7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
     }
     if (mode === 'swim') {
       // A swimmer's head above two waves.
@@ -414,6 +418,7 @@ const payload = {
       }
       if (s.mode === 'sledge') return 'By dog sled';
       if (s.mode === 'swim') return 'Swimming';
+      if (s.mode === 'air') return 'Flying';
       if (s.mode === 'foot') return 'On foot';
       if (s.mode === 'horse') return 'Overland, with pack animals';
       if (s.mode === 'canoe') return 'By canoe';
