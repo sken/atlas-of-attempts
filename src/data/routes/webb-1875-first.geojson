@@ -1,0 +1,71 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "dover",
+    "name": "Admiralty Pier, Dover",
+    "arrive": "1875-08-12T12:00",
+    "approx": true,
+    "source": [
+     "dnb-1899",
+     "wiki-webb"
+    ],
+    "note": "The start time is not in the sources I could read. Wikipedia (citing Watson 2001) says he gave up after about seven hours, so the map assumes a midday start."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.333,
+     51.108
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "gave-up",
+    "name": "Where he gave up",
+    "arrive": "1875-08-12T19:00",
+    "approx": true,
+    "source": [
+     "dnb-1899",
+     "wiki-webb"
+    ],
+    "note": "A guess: the sources say only that he had drifted more than nine miles off course when he climbed into the boat."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.56,
+     51.1
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "dover",
+    "to": "gave-up",
+    "mode": "swim"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      1.333,
+      51.108
+     ],
+     [
+      1.56,
+      51.1
+     ]
+    ]
+   }
+  }
+ ]
+}

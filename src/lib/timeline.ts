@@ -5,13 +5,14 @@
 // Each step of the timeline is either a move along a leg or a stay at a
 // waypoint, with its own real dates and its own screen duration.
 
-export type Mode = 'ship' | 'foot' | 'horse' | 'canoe' | 'sledge' | 'rail';
+export type Mode = 'ship' | 'foot' | 'horse' | 'canoe' | 'sledge' | 'rail' | 'swim';
 export type LngLat = [number, number];
 
 export interface WaypointProps {
   kind: 'waypoint';
   id: string;
   name: string;
+  /** 'YYYY-MM-DD', or 'YYYY-MM-DDTHH:MM' where the source gives the time of day. */
   arrive: string;
   depart?: string;
   approx?: boolean;
@@ -72,7 +73,11 @@ const LONG_STAY_BASE_MS = 2200;
 const LONG_STAY_MS_PER_MONTH = 120;
 
 const DAY = 86_400_000;
-export const parseDate = (s: string) => Date.parse(`${s}T12:00:00Z`);
+/** True for 'YYYY-MM-DDTHH:MM' (a time of day, local to the place) rather than a plain date. */
+export const hasTime = (s: string) => s.length > 10;
+// Plain dates count from noon. Times are local clock times, read as if UTC and
+// always shown in UTC, so they come out as written.
+export const parseDate = (s: string) => Date.parse(hasTime(s) ? `${s}:00Z` : `${s}T12:00:00Z`);
 
 function haversineKm([lon1, lat1]: LngLat, [lon2, lat2]: LngLat) {
   const r = Math.PI / 180;

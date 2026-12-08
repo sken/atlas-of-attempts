@@ -37,11 +37,12 @@ npm run deploy:embedded  # after npm run build: the same site as one Worker with
 
 A route is a GeoJSON FeatureCollection with two kinds of feature:
 
-- **waypoint** (Point): `id`, `name`, `arrive`, optional `depart` (a stay, e.g. a
+- **waypoint** (Point): `id`, `name`, `arrive` (`YYYY-MM-DD`, or `YYYY-MM-DDTHH:MM`
+  in local time where the source gives the time of day), optional `depart` (a stay, e.g. a
   wintering), `approx` when the date still needs checking, and `source`: an id
   (or list of ids) from the journey's `sources` list in the person file.
 - **leg** (LineString): `from` and `to` waypoint ids and `mode`
-  (`ship | foot | horse | canoe | sledge | rail`). Its first and last vertices sit on
+  (`ship | foot | horse | canoe | sledge | rail | swim`). Its first and last vertices sit on
   those waypoints; the vertices between follow real channels and coastlines.
   `schematic: true` marks an overland line that only joins the endpoints.
   `inland: true` marks a boat leg on a river, lake or canal. The basemap has no
@@ -83,4 +84,11 @@ in a new narrow-water area should add a region there and re-run `npm run basemap
   `approx` and need checking against the *Personal Narrative* (Gutenberg #6322,
   #7014, #7254; it stops in 1801) and the diaries (edition humboldt digital).
   River and overland paths are rough.
+- Matthew Webb, Channel swim 1875 (category *first crossings*): live, with the
+  failed first attempt of 12 Aug 1875. The swim follows the timed log in Randall,
+  *Captain Webb* (1875, archive.org): times are exact, positions are worked out
+  from its bearings and distances (nautical miles fit best), and the dawn,
+  jellyfish and half-mile points are estimated between fixes. The first attempt's
+  start time and the place he gave up are guesses (`approx`). A 10 m basemap
+  covers the Strait of Dover.
 - Cook: listed on the home page as in preparation.

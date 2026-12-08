@@ -65,7 +65,7 @@ const payload = {
   import { Map as MapLibre, Marker, LngLatBounds } from 'maplibre-gl';
   import type { GeoJSONSource, StyleSpecification } from 'maplibre-gl';
   import { chartStyle, cssVar, DETAILED } from '../lib/mapstyle';
-  import { buildTimeline, frameAt, timeForDate, parseDate, type Frame, type LngLat, type RouteCollection } from '../lib/timeline';
+  import { buildTimeline, frameAt, timeForDate, parseDate, hasTime, type Frame, type LngLat, type RouteCollection } from '../lib/timeline';
   import type { TurningPoint, Outcome } from '../lib/data';
 
   const REVEAL_KM = 140;
@@ -75,6 +75,8 @@ const payload = {
   const docked = matchMedia('(max-width: 860px)');
 
   const fmtDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  // Journeys of hours rather than months (a Channel swim) show the clock too.
+  const fmtTime = new Intl.DateTimeFormat('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'UTC' });
 
   function style(): StyleSpecification {
     const v = cssVar;
@@ -85,7 +87,7 @@ const payload = {
           id: 'trail-ship',
           type: 'line',
           source: 'trail',
-          filter: ['in', ['get', 'mode'], ['literal', ['ship', 'canoe']]],
+          filter: ['in', ['get', 'mode'], ['literal', ['ship', 'canoe', 'swim']]],
           layout: { 'line-cap': 'round', 'line-join': 'round' },
           paint: { 'line-color': v('--route'), 'line-width': ['interpolate', ['linear'], ['zoom'], 2, 1.6, 7, 3] },
         },
@@ -93,7 +95,7 @@ const payload = {
           id: 'trail-land',
           type: 'line',
           source: 'trail',
-          filter: ['!', ['in', ['get', 'mode'], ['literal', ['ship', 'canoe']]]],
+          filter: ['!', ['in', ['get', 'mode'], ['literal', ['ship', 'canoe', 'swim']]]],
           layout: { 'line-cap': 'round', 'line-join': 'round' },
           paint: { 'line-color': v('--route-sledge'), 'line-width': 2, 'line-dasharray': [1.5, 2] },
         },
@@ -121,6 +123,10 @@ const payload = {
       // Two footprints.
       return `<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="1.5"/><ellipse cx="11" cy="16.5" rx="2.2" ry="3.6" fill="currentColor"/><ellipse cx="17" cy="11" rx="2.2" ry="3.6" fill="currentColor"/></svg>`;
     }
+    if (mode === 'swim') {
+      // A swimmer's head above two waves.
+      return `<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="10.5" r="2.6" fill="currentColor"/><path d="M6.5 15.5c1.25-1.2 2.5-1.2 3.75 0s2.5 1.2 3.75 0 2.5-1.2 3.75 0 2.5 1.2 3.75 0M6.5 19.5c1.25-1.2 2.5-1.2 3.75 0s2.5 1.2 3.75 0 2.5-1.2 3.75 0 2.5 1.2 3.75 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+    }
     if (mode === 'sledge') {
       // A dog sled seen from the side: load lashed on, runners curling up at the front.
       return `<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="1.5"/><rect x="6.5" y="9.5" width="10" height="5" rx="1" fill="currentColor"/><path d="M5 19h14.5c2.2 0 3.5-1.4 3.5-3.6M6 15h15M8 15v4M13 15v4M18 15v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -137,6 +143,17 @@ const payload = {
       outcome: Outcome;
     };
     const tl = buildTimeline(payload.route);
+    // Show clock times only when the source gives them (an estimated time stays hidden).
+    const timed = payload.route.features.some(
+      (f) => f.properties.kind === 'waypoint' && hasTime((f.properties as { arrive: string }).arrive) && !f.properties.approx,
+    );
+    // A swim across a strait needs a much closer camera than an ocean voyage.
+    const routeLons = [...tl.waypoints.values()].map((w) => w.coord[0]);
+    const routeLats = [...tl.waypoints.values()].map((w) => w.coord[1]);
+    const small = Math.max(Math.max(...routeLons) - Math.min(...routeLons), Math.max(...routeLats) - Math.min(...routeLats)) < 3;
+    const MAX_ZOOM = small ? 9.5 : 6;
+    const when = (ms: number, withTime = timed) =>
+      fmtDate.format(new Date(ms)) + (withTime ? `, ${fmtTime.format(new Date(ms)).replace(':', '.')}` : '');
     // Rivers, lakes and canals: 'By boat' rather than 'At sea'.
     const legInland = payload.route.features
       .filter((f) => f.properties.kind === 'leg')
@@ -191,7 +208,7 @@ const payload = {
       container: mapEl,
       style: style(),
       bounds: cameraWindow(first, 0).bounds,
-      fitBoundsOptions: { padding: 80, maxZoom: 6 },
+      fitBoundsOptions: { padding: 80, maxZoom: MAX_ZOOM },
       attributionControl: { compact: true, customAttribution: 'Coastlines: <a href="https://www.naturalearthdata.com/">Natural Earth</a>' },
       renderWorldCopies: false,
     });
@@ -365,7 +382,7 @@ const payload = {
         ship.dataset.mode = mode;
         shipMode = mode;
       }
-      dateEl.textContent = fmtDate.format(new Date(frame.date));
+      dateEl.textContent = when(frame.date);
       statusEl.textContent = statusFor(frame);
       range.value = String(Math.round((t / tl.duration) * 1000));
       // Narrow screens name only the latest place; the others keep their dot.
@@ -396,6 +413,7 @@ const payload = {
         return days > 90 ? `Wintering at ${name}` : `At ${name}`;
       }
       if (s.mode === 'sledge') return 'By dog sled';
+      if (s.mode === 'swim') return 'Swimming';
       if (s.mode === 'foot') return 'On foot';
       if (s.mode === 'horse') return 'Overland, with pack animals';
       if (s.mode === 'canoe') return 'By canoe';
@@ -428,7 +446,7 @@ const payload = {
       const padding = docked.matches
         ? { top: 80, bottom: 56, left: 40, right: 40 }
         : { top: 90, bottom: 110, left: 60, right: Math.min(420, Math.round(mapEl.clientWidth * 0.45)) };
-      map.fitBounds(win.bounds, { padding, maxZoom: 6, duration: reducedMotion ? 0 : 1600, essential: false });
+      map.fitBounds(win.bounds, { padding, maxZoom: MAX_ZOOM, duration: reducedMotion ? 0 : 1600, essential: false });
     }
 
     // --- playback ---
@@ -479,7 +497,8 @@ const payload = {
     function showCard(i: number) {
       shownTp = i;
       const tp = tps[i];
-      card.querySelector('.card-date')!.textContent = (tp.approx ? 'c. ' : '') + fmtDate.format(new Date(parseDate(tp.date)));
+      card.querySelector('.card-date')!.textContent =
+        (tp.approx ? 'c. ' : '') + when(parseDate(tp.date), hasTime(tp.date) && !tp.approx);
       card.querySelector('.card-title')!.textContent = tp.title;
       card.querySelector('.card-text')!.textContent = tp.text;
       const quoteEl = card.querySelector<HTMLElement>('.card-quote')!;

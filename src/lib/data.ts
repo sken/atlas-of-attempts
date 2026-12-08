@@ -1,5 +1,5 @@
 import type { RouteCollection } from './timeline';
-import type { Funding, GoalKind, KnownFor, Outcome, Region, SourceKind } from './vocabulary';
+import type { Category, Funding, GoalKind, KnownFor, Outcome, Region, SourceKind } from './vocabulary';
 export * from './vocabulary';
 
 /** One entry in a journey's source list; waypoints, numbers and quotes point to it by id. */
@@ -59,6 +59,8 @@ export interface Journey {
   /** Who didn't come back: none, some or all of the party. */
   deaths: Sourced & { count: number };
   funding: Funding;
+  /** Kind of story; leave out for an expedition. */
+  category?: Category;
   /** Overrides the region computed from the route. */
   region?: Region[];
   knownFor?: KnownFor[];

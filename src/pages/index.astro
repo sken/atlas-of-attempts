@@ -1,7 +1,7 @@
 ---
 import 'maplibre-gl/dist/maplibre-gl.css';
 import Base from '../layouts/Base.astro';
-import { people, getRoute, outcomeLabel, goalKindLabel, regionLabel } from '../lib/data';
+import { people, getRoute, outcomeLabel, goalKindLabel, regionLabel, categoryLabel } from '../lib/data';
 import { computeFacets } from '../lib/facets';
 import type { LegProps, LngLat } from '../lib/timeline';
 
@@ -31,6 +31,8 @@ const stories = people
         teaser: journey.summary.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? journey.summary,
         outcome: journey.outcome.status,
         goal: journey.goal.kind,
+        category: journey.category ?? 'expedition',
+        hours: facets.hours,
         travel: facets.travel,
         era: facets.era,
         regions: facets.regions,
@@ -54,6 +56,7 @@ const travelLabel: Record<string, string> = {
   canoe: 'By canoe',
   sledge: 'By sledge',
   rail: 'By rail',
+  swim: 'Swimming',
   mixed: 'Mixed',
 };
 const eraLabel: Record<string, string> = {
@@ -63,6 +66,7 @@ const eraLabel: Record<string, string> = {
   'after-1900': 'After 1900',
 };
 const groups = [
+  { key: 'category', label: 'Story', names: categoryLabel as Record<string, string> },
   { key: 'goal', label: 'Goal', names: goalKindLabel as Record<string, string> },
   { key: 'outcome', label: 'Outcome', names: outcomeLabel as Record<string, string> },
   { key: 'travel', label: 'Travel', names: travelLabel },
@@ -96,8 +100,15 @@ const payload = stories.map(({ id, href, title, person, years, outcome, start, b
   bounds,
   lines,
 }));
-const fmtKm = (km: number) => `${(Math.round(km / 100) * 100).toLocaleString('en-GB')} km`;
-const fmtDays = (d: number) => (d < 365 ? `${Math.round(d / 30.44)} months` : `${(d / 365.25).toFixed(1)} years`);
+const fmtKm = (km: number) => `${(km < 1000 ? Math.round(km) : Math.round(km / 100) * 100).toLocaleString('en-GB')} km`;
+const fmtDays = (d: number, hours: number) =>
+  hours < 48
+    ? `${Math.round(hours)} hours`
+    : d < 61
+      ? `${d} days`
+      : d < 365
+        ? `${Math.round(d / 30.44)} months`
+        : `${(d / 365.25).toFixed(1)} years`;
 ---
 
 <Base>
@@ -163,6 +174,7 @@ const fmtDays = (d: number) => (d < 365 ? `${Math.round(d / 30.44)} months` : `$
               <li
                 data-id={s.id}
                 data-goal={s.goal}
+                data-category={s.category}
                 data-outcome={s.outcome}
                 data-travel={s.travel}
                 data-era={s.era}
@@ -180,7 +192,7 @@ const fmtDays = (d: number) => (d < 365 ? `${Math.round(d / 30.44)} months` : `$
                   <span class="meta">
                     <span class={`outcome outcome-${s.outcome}`}>{outcomeLabel[s.outcome]}</span>
                     <span>
-                      {fmtDays(s.days)} · {fmtKm(s.km)} · {s.party === 1 ? 'alone' : `${s.party} people`}
+                      {fmtDays(s.days, s.hours)} · {fmtKm(s.km)} · {s.party === 1 ? 'alone' : `${s.party} people`}
                     </span>
                   </span>
                 </a>
@@ -257,7 +269,7 @@ const fmtDays = (d: number) => (d < 365 ? `${Math.round(d / 30.44)} months` : `$
     cssVar('--lost'),
   ] as any;
 
-  const WATER = ['in', ['get', 'mode'], ['literal', ['ship', 'canoe']]] as any;
+  const WATER = ['in', ['get', 'mode'], ['literal', ['ship', 'canoe', 'swim']]] as any;
 
   const routes: GeoJSON.FeatureCollection = {
     type: 'FeatureCollection',
@@ -395,7 +407,13 @@ const fmtDays = (d: number) => (d < 365 ? `${Math.round(d / 30.44)} months` : `$
         [s.bounds[0], s.bounds[1]],
         [s.bounds[2], s.bounds[3]],
       ],
-      { padding: globeEl.clientHeight < 500 ? 36 : 80, maxZoom: 3.2, duration: reducedMotion || !animate ? 0 : 1400 },
+      // Short routes (a Channel swim) zoom in further, but not past what the
+      // globe's coarse coastline can show.
+      {
+        padding: globeEl.clientHeight < 500 ? 36 : 80,
+        maxZoom: Math.max(s.bounds[2] - s.bounds[0], s.bounds[3] - s.bounds[1]) < 3 ? 4.6 : 3.2,
+        duration: reducedMotion || !animate ? 0 : 1400,
+      },
     );
   }
 

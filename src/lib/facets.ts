@@ -2,11 +2,13 @@
 // them entered by hand. Hand-entered filters live on the journey (data.ts).
 
 import type { Journey, Person, Region } from './data';
-import type { LngLat, Mode, RouteCollection, WaypointProps, LegProps } from './timeline';
+import { parseDate, type LngLat, type Mode, type RouteCollection, type WaypointProps, type LegProps } from './timeline';
 
 export interface Facets {
   /** Days from the first departure to the last arrival. */
   days: number;
+  /** Same span in hours, for journeys shorter than a couple of days. */
+  hours: number;
   durationBand: 'under-6-months' | '6-18-months' | '18-36-months' | 'longer';
   km: number;
   distanceBand: 'under-2000' | '2000-10000' | 'over-10000';
@@ -28,7 +30,7 @@ export interface Facets {
 }
 
 const DAY = 86_400_000;
-const date = (s: string) => Date.parse(`${s}T12:00:00Z`);
+const date = parseDate;
 
 function haversineKm([lon1, lat1]: LngLat, [lon2, lat2]: LngLat) {
   const r = Math.PI / 180;
@@ -112,6 +114,7 @@ export function computeFacets(person: Person, journey: Journey, route: RouteColl
 
   return {
     days,
+    hours: (end - start) / 3_600_000,
     durationBand: days < 183 ? 'under-6-months' : days < 548 ? '6-18-months' : days < 1096 ? '18-36-months' : 'longer',
     km: Math.round(km),
     distanceBand: km < 2000 ? 'under-2000' : km <= 10000 ? '2000-10000' : 'over-10000',

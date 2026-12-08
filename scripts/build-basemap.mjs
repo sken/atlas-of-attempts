@@ -33,6 +33,8 @@ const REGIONS = {
   arctic: [-170, 60, -55, 80],
   // Oslofjord and Skagerrak, where the Gjøa set out
   oslofjord: [7, 57, 12, 60.5],
+  // Strait of Dover, where Webb swam the Channel
+  dover: [0.8, 50.6, 2.4, 51.4],
 };
 
 for (const f of [

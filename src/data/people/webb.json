@@ -1,0 +1,243 @@
+{
+  "id": "webb",
+  "name": "Matthew Webb",
+  "lived": "1848–1883",
+  "born": "1848-01-18",
+  "nationality": "English merchant-navy captain",
+  "journeys": [
+    {
+      "id": "first-attempt-1875",
+      "title": "Webb: the first attempt",
+      "years": "1875",
+      "route": "webb-1875-first",
+      "summary": "Twelve days before his crossing, Webb set out from Dover in rising wind. The current carried him far off course, and after about seven hours he gave up and climbed into the boat.",
+      "category": "first-crossing",
+      "goal": {
+        "kind": "passage",
+        "official": "Swim from England to France with no artificial aid: no float, no life-jacket.",
+        "target": {
+          "name": "Calais",
+          "coord": [
+            1.85,
+            50.96
+          ]
+        }
+      },
+      "party": {
+        "size": 1,
+        "source": "randall-1875",
+        "note": "Webb swam alone, with a lugger and a rowing boat alongside."
+      },
+      "deaths": {
+        "count": 0,
+        "source": "randall-1875"
+      },
+      "funding": "private",
+      "sources": [
+        {
+          "id": "randall-1875",
+          "author": "John Randall",
+          "title": "Captain Webb: the intrepid champion Channel swimmer",
+          "year": 1875,
+          "kind": "primary",
+          "publicDomain": true,
+          "url": "https://archive.org/details/captain-webb-1875",
+          "usedFor": "The timed log of the swim, minute by minute, with bearings and distances."
+        },
+        {
+          "id": "dnb-1899",
+          "author": "Thomas Seccombe",
+          "title": "“Webb, Matthew”, Dictionary of National Biography, vol. 60",
+          "year": 1899,
+          "kind": "secondary",
+          "publicDomain": true,
+          "url": "https://en.wikisource.org/wiki/Dictionary_of_National_Biography,_1885-1900/Webb,_Matthew",
+          "usedFor": "The failed first attempt of 12 August and the life."
+        },
+        {
+          "id": "wiki-webb",
+          "author": "Wikipedia",
+          "title": "Matthew Webb",
+          "kind": "secondary",
+          "url": "https://en.wikipedia.org/wiki/Matthew_Webb",
+          "usedFor": "Length of the first attempt (citing Watson 2001)."
+        }
+      ],
+      "outcome": {
+        "status": "failed",
+        "text": "Gave up after about seven hours, more than nine miles off course.",
+        "foundInstead": "He learned how far the tides in the Strait would carry him sideways, and waited for calmer weather."
+      },
+      "sourceKind": "reconstruction",
+      "turningPoints": [
+        {
+          "date": "1875-08-12",
+          "at": "gave-up",
+          "approx": true,
+          "title": "Blown off course",
+          "text": "The wind got up and the sea grew rough. Webb was swept far from any line to France, and his boat crew took him out of the water.",
+          "quote": {
+            "text": "His first attempt on 12 Aug. was a failure, owing to the fact that he drifted upwards of nine miles out of his proper course in consequence of the strong current and the stress of weather.",
+            "source": "dnb-1899",
+            "cite": "DNB, vol. 60"
+          }
+        }
+      ],
+      "attemptOf": {
+        "goal": "first-channel-swim",
+        "earlier": [
+          {
+            "who": "J. B. Johnson",
+            "year": 1872,
+            "outcome": "failed",
+            "note": "The DNB says his attempt “had ended in a fiasco”."
+          }
+        ]
+      }
+    },
+    {
+      "id": "channel-1875",
+      "title": "Webb: swimming the Channel",
+      "years": "1875",
+      "vessel": "Breaststroke, with the lugger Ann alongside",
+      "route": "webb-1875",
+      "summary": "Webb dived from Dover’s Admiralty Pier on a calm afternoon. The tides swept him back and forth across the Strait in a long S-curve, and he reached the sands at Calais almost 22 hours later: the first person known to swim the Channel without help.",
+      "category": "first-crossing",
+      "goal": {
+        "kind": "passage",
+        "official": "Swim from England to France with no artificial aid: no float, no life-jacket.",
+        "target": {
+          "name": "Calais",
+          "coord": [
+            1.85,
+            50.96
+          ]
+        }
+      },
+      "party": {
+        "size": 1,
+        "source": "randall-1875",
+        "note": "Webb swam alone, with a lugger and a rowing boat alongside."
+      },
+      "deaths": {
+        "count": 0,
+        "source": "randall-1875"
+      },
+      "funding": "private",
+      "sources": [
+        {
+          "id": "randall-1875",
+          "author": "John Randall",
+          "title": "Captain Webb: the intrepid champion Channel swimmer",
+          "year": 1875,
+          "kind": "primary",
+          "publicDomain": true,
+          "url": "https://archive.org/details/captain-webb-1875",
+          "usedFor": "The timed log of the swim, minute by minute, with bearings and distances."
+        },
+        {
+          "id": "dnb-1899",
+          "author": "Thomas Seccombe",
+          "title": "“Webb, Matthew”, Dictionary of National Biography, vol. 60",
+          "year": 1899,
+          "kind": "secondary",
+          "publicDomain": true,
+          "url": "https://en.wikisource.org/wiki/Dictionary_of_National_Biography,_1885-1900/Webb,_Matthew",
+          "usedFor": "The failed first attempt of 12 August and the life."
+        },
+        {
+          "id": "wiki-webb",
+          "author": "Wikipedia",
+          "title": "Matthew Webb",
+          "kind": "secondary",
+          "url": "https://en.wikipedia.org/wiki/Matthew_Webb",
+          "usedFor": "Length of the first attempt (citing Watson 2001)."
+        }
+      ],
+      "outcome": {
+        "status": "reached",
+        "text": "Touched ground near Calais at 10.41 am on 25 August 1875, after 21 hours 45 minutes in the water.",
+        "foundInstead": "Fame, and a living from it: exhibitions, endurance stunts and, in 1883, a fatal attempt to swim the rapids below Niagara Falls. No one swam the Channel again until 1911."
+      },
+      "knownFor": [
+        "first",
+        "comeback"
+      ],
+      "sourceKind": "expedition-account",
+      "turningPoints": [
+        {
+          "date": "1875-08-24T12:56",
+          "at": "dover",
+          "title": "Into the water",
+          "text": "Well greased, Webb dived off the end of the pier and set out at a slow breaststroke, about 24 strokes a minute.",
+          "quote": {
+            "text": "he took the water at four minutes to one o’clock p.m., in the presence of a crowd assembled in his honour",
+            "source": "randall-1875",
+            "cite": "narrative of the swim"
+          }
+        },
+        {
+          "date": "1875-08-24T16:00",
+          "at": "off-dover",
+          "approx": true,
+          "title": "Back where he started",
+          "text": "The ebb tide had carried him west towards Folkestone. Then the flood turned and brought him back east, so that three hours in he was again level with Dover.",
+          "quote": {
+            "text": "The flood tide has now brought us to abreast the Admiralty Pier",
+            "source": "randall-1875",
+            "cite": "timed log, 4 p.m."
+          }
+        },
+        {
+          "date": "1875-08-24T21:20",
+          "at": "sting",
+          "title": "Stung",
+          "text": "In the dark a jellyfish stung him. He asked for brandy, and kept going.",
+          "quote": {
+            "text": "I have got stung on the shoulder.",
+            "source": "randall-1875",
+            "cite": "timed log, 9.20 p.m."
+          }
+        },
+        {
+          "date": "1875-08-24T23:20",
+          "at": "off-grisnez",
+          "approx": true,
+          "title": "Four more hours",
+          "text": "With Cap Gris-Nez in reach, the crew told him he might land before dawn. But the tides carried him along the coast instead, and he was still off the cape at dawn.",
+          "quote": {
+            "text": "if he could hold out four hours longer he might be on shore",
+            "source": "randall-1875",
+            "cite": "timed log, 11.20 p.m."
+          }
+        },
+        {
+          "date": "1875-08-25T04:30",
+          "at": "dawn",
+          "title": "No land in sight",
+          "text": "At dawn he was off the cape, but in the haze nobody could see the shore, and the crew began to fear he would not finish.",
+          "quote": {
+            "text": "No sign of land. Orders for coffee and hot bricks: looking ominous.",
+            "source": "randall-1875",
+            "cite": "timed log, 4.30 a.m."
+          }
+        },
+        {
+          "date": "1875-08-25T10:41",
+          "at": "calais",
+          "title": "Touching ground",
+          "text": "For three hours the wind kept him half a mile out. When he finally touched bottom he could hardly stand.",
+          "quote": {
+            "text": "Webb, who feared to sound before, has touched ground in about three feet of water and tries to stand up, but falls heavily forward",
+            "source": "randall-1875",
+            "cite": "Land and Water account, 10.41 a.m."
+          }
+        }
+      ],
+      "attemptOf": {
+        "goal": "first-channel-swim",
+        "previous": "webb/first-attempt-1875"
+      }
+    }
+  ]
+}

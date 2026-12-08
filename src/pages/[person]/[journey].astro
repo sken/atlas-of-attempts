@@ -1,9 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import JourneyMap from '../../components/JourneyMap.astro';
-import { people, getRoute, outcomeLabel, goalKindLabel, fundingLabel, regionLabel, sourceIds, type Journey, type Person } from '../../lib/data';
+import { people, getRoute, outcomeLabel, goalKindLabel, fundingLabel, regionLabel, categoryLabel, sourceIds, type Journey, type Person } from '../../lib/data';
 import { computeFacets } from '../../lib/facets';
-import type { WaypointProps } from '../../lib/timeline';
+import { hasTime, type WaypointProps } from '../../lib/timeline';
 
 export function getStaticPaths() {
   return people.flatMap((person) =>
@@ -36,10 +36,16 @@ const waypoints = route.features
   .filter((f) => f.properties.kind === 'waypoint')
   .map((f) => f.properties as WaypointProps);
 
-const fmt = (d: string) =>
+const fmtDay = (d: string) =>
   new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(
-    new Date(`${d}T12:00:00Z`),
+    new Date(`${d.slice(0, 10)}T12:00:00Z`),
   );
+// With a time of day (and a date that isn't approximate), show the clock: '24 Aug 1875, 12.56 pm'.
+const fmtClock = (d: string) => {
+  const [h, m] = d.slice(11, 16).split(':').map(Number);
+  return `${h % 12 || 12}.${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
+};
+const fmt = (d: string, approx = false) => (hasTime(d) && !approx ? `${fmtDay(d)}, ${fmtClock(d)}` : fmtDay(d));
 // Sources are numbered in list order; dates, numbers and quotes show those numbers.
 const sources = journey.sources;
 const sourceNo = new Map(sources.map((s, i) => [s.id, i + 1]));
@@ -49,22 +55,32 @@ const quotes = [...journey.turningPoints]
   .filter((tp) => tp.quote)
   .sort((a, b) => a.date.localeCompare(b.date));
 const facets = computeFacets(person, journey, route);
-const modeLabel: Record<string, string> = { ship: 'ship', foot: 'foot', horse: 'horse/camel', canoe: 'canoe', sledge: 'sledge', rail: 'rail' };
+const modeLabel: Record<string, string> = { ship: 'ship', foot: 'foot', horse: 'horse/camel', canoe: 'canoe', sledge: 'sledge', rail: 'rail', swim: 'swimming' };
 const years = Math.floor(facets.days / 365.25);
 const months = Math.floor((facets.days - years * 365.25) / 30.44);
-const duration = [years && `${years} year${years > 1 ? 's' : ''}`, months && `${months} month${months > 1 ? 's' : ''}`]
-  .filter(Boolean)
-  .join(' ');
+const hrs = Math.floor(facets.hours);
+const mins = Math.round((facets.hours - hrs) * 60);
+const duration =
+  facets.hours < 48
+    ? `${hrs} hours${mins ? ` ${mins} minutes` : ''}`
+    : facets.days < 31
+      ? `${facets.days} days`
+      : [years && `${years} year${years > 1 ? 's' : ''}`, months && `${months} month${months > 1 ? 's' : ''}`]
+          .filter(Boolean)
+          .join(' ');
 const travel = Object.entries(facets.modeShare)
   .sort((a, b) => b[1] - a[1])
   .map(([m, share]) => `${modeLabel[m]} ${share < 0.01 ? '<1' : Math.round(share * 100)}%`)
   .join(' · ');
 const { party, deaths } = journey;
 const glance: Array<[string, string]> = [
+  ...(journey.category && journey.category !== 'expedition'
+    ? ([['Story', categoryLabel[journey.category].replace(/s$/, '')]] as Array<[string, string]>)
+    : []),
   ['Goal', goalKindLabel[journey.goal.kind]],
   ['Region', facets.regions.map((r) => regionLabel[r]).join(', ')],
   ['Duration', duration],
-  ['Distance', `c. ${(Math.round(facets.km / 100) * 100).toLocaleString('en-GB')} km`],
+  ['Distance', `c. ${(facets.km < 1000 ? Math.round(facets.km) : Math.round(facets.km / 100) * 100).toLocaleString('en-GB')} km`],
   ['Travel', travel],
   ['Winters', String(facets.winters)],
   [
@@ -76,6 +92,16 @@ const glance: Array<[string, string]> = [
   ['Leader’s age', `${facets.leaderAge} at departure`],
   ['Funded by', fundingLabel[journey.funding]],
 ];
+const legModes = new Set(route.features.filter((f) => f.properties.kind === 'leg').map((f) => (f.properties as { mode: string }).mode));
+const waterModes = ['ship', 'canoe', 'swim'].filter((m) => legModes.has(m));
+const waterLabel = waterModes.length
+  ? waterModes.length === 1 && waterModes[0] === 'swim'
+    ? 'swimming'
+    : waterModes.includes('swim')
+      ? 'by boat or swimming'
+      : 'by ship or boat'
+  : '';
+const hasLand = [...legModes].some((m) => !['ship', 'canoe', 'swim'].includes(m));
 const hasSchematic = route.features.some((f) => f.properties.kind === 'leg' && f.properties.schematic);
 ---
 
@@ -213,7 +239,8 @@ const hasSchematic = route.features.some((f) => f.properties.kind === 'leg' && f
           against the sources listed below, most of them out of copyright and free to read.
         </p>
         <p class="legend">
-          <span class="key key-ship"></span> by ship <span class="key key-land"></span> overland
+          {waterLabel && <><span class="key key-ship"></span> {waterLabel} </>}
+          {hasLand && <><span class="key key-land"></span> overland</>}
           {hasSchematic && <span class="schematic">(overland paths are schematic: they join the endpoints, not the actual trail)</span>}
         </p>
         <table>
@@ -227,8 +254,8 @@ const hasSchematic = route.features.some((f) => f.properties.kind === 'leg' && f
                   <td>{w.name}</td>
                   <td>
                     {w.approx && 'c. '}
-                    {fmt(w.arrive)}
-                    {w.depart && w.depart !== w.arrive && <> – {fmt(w.depart)}</>}
+                    {fmt(w.arrive, w.approx)}
+                    {w.depart && w.depart !== w.arrive && <> – {fmt(w.depart, w.approx)}</>}
                   </td>
                   <td class="src-col">
                     {refs(w.source).map((n) => (

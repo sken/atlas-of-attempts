@@ -1,0 +1,434 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "dover",
+    "name": "Admiralty Pier, Dover",
+    "arrive": "1875-08-24T12:56",
+    "approx": false,
+    "source": "randall-1875",
+    "note": "Dived in at 12.56 pm, from the end of the pier."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.333,
+     51.108
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "shakespeare",
+    "name": "Off Shakespeare Cliff",
+    "arrive": "1875-08-24T13:30",
+    "approx": false,
+    "source": "randall-1875",
+    "note": "The ebb tide carried him west, towards Folkestone."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.282,
+     51.094
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "off-dover",
+    "name": "Five miles off Dover",
+    "arrive": "1875-08-24T16:20",
+    "approx": false,
+    "source": "randall-1875",
+    "note": "The flood tide had brought him back abreast the Admiralty Pier by 4 pm. Position worked out from the compass bearings and distances in the timed log."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.4125,
+     51.049
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "six-pm",
+    "name": "Six miles out",
+    "arrive": "1875-08-24T18:00",
+    "approx": false,
+    "source": "randall-1875",
+    "note": "Position worked out from the compass bearings and distances in the timed log."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.435,
+     51.0415
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "ten-miles",
+    "name": "Ten miles from the South Foreland",
+    "arrive": "1875-08-24T20:25",
+    "approx": false,
+    "source": "randall-1875",
+    "note": "The log gives only the distance; the direction is estimated."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.5575,
+     51.022
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "sting",
+    "name": "Stung by a jellyfish",
+    "arrive": "1875-08-24T21:20",
+    "approx": false,
+    "source": "randall-1875",
+    "note": "The tide turned west at 9.15 pm. Position estimated between the fixes."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.58,
+     51.012
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "off-grisnez",
+    "name": "Eight miles off Cap Gris-Nez",
+    "arrive": "1875-08-24T23:00",
+    "approx": false,
+    "source": "randall-1875",
+    "note": "The log: eight miles from Cape Gris-Nez, nine from Calais, 12½ from the South Foreland (nautical miles fit these best). Position worked out from the compass bearings and distances in the timed log."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.62,
+     51.0025
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "dawn",
+    "name": "Off Cap Gris-Nez at dawn",
+    "arrive": "1875-08-25T04:30",
+    "approx": false,
+    "source": "randall-1875",
+    "note": "The log says only “off Cape Grisnez”; position estimated."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.59,
+     50.93
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "sangatte",
+    "name": "Off Sangatte",
+    "arrive": "1875-08-25T06:00",
+    "approx": false,
+    "source": "randall-1875",
+    "note": "The tide now carried him east along the coast, towards Calais."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.73,
+     50.958
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "half-mile",
+    "name": "Half a mile from shore",
+    "arrive": "1875-08-25T07:50",
+    "approx": false,
+    "source": "randall-1875",
+    "note": "Wind and waves kept him off the beach for nearly three more hours. Position estimated."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.795,
+     50.976
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "calais",
+    "name": "Calais sands",
+    "arrive": "1875-08-25T10:41",
+    "approx": false,
+    "source": "randall-1875",
+    "note": "Touched ground at 10.41 am, near the harbour pier."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.83,
+     50.967
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "dover",
+    "to": "shakespeare",
+    "mode": "swim"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      1.333,
+      51.108
+     ],
+     [
+      1.282,
+      51.094
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "shakespeare",
+    "to": "off-dover",
+    "mode": "swim"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      1.282,
+      51.094
+     ],
+     [
+      1.4125,
+      51.049
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "off-dover",
+    "to": "six-pm",
+    "mode": "swim"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      1.4125,
+      51.049
+     ],
+     [
+      1.435,
+      51.0415
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "six-pm",
+    "to": "ten-miles",
+    "mode": "swim"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      1.435,
+      51.0415
+     ],
+     [
+      1.5575,
+      51.022
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "ten-miles",
+    "to": "sting",
+    "mode": "swim"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      1.5575,
+      51.022
+     ],
+     [
+      1.58,
+      51.012
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "sting",
+    "to": "off-grisnez",
+    "mode": "swim"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      1.58,
+      51.012
+     ],
+     [
+      1.62,
+      51.0025
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "off-grisnez",
+    "to": "dawn",
+    "mode": "swim"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      1.62,
+      51.0025
+     ],
+     [
+      1.59,
+      50.93
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "dawn",
+    "to": "sangatte",
+    "mode": "swim"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      1.59,
+      50.93
+     ],
+     [
+      1.73,
+      50.958
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "sangatte",
+    "to": "half-mile",
+    "mode": "swim"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      1.73,
+      50.958
+     ],
+     [
+      1.795,
+      50.976
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "half-mile",
+    "to": "calais",
+    "mode": "swim"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      1.795,
+      50.976
+     ],
+     [
+      1.83,
+      50.967
+     ]
+    ]
+   }
+  }
+ ]
+}

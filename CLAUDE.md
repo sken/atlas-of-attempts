@@ -23,9 +23,12 @@ person                      src/data/people/<id>.json
        ├─ id, title, years, vessel?, summary
        ├─ goal          { kind, official, secret?, target? }
        │                kind: passage | summit | quest | survey | personal
+       ├─ category?     expedition (default) | first-crossing
        ├─ route         id of src/data/routes/<id>.geojson: dated waypoints
-       │                (arrive, depart?, approx?, source) and legs between
-       │                them, travel mode per leg: ship | foot | horse | canoe | sledge | rail;
+       │                (arrive, depart?, approx?, source; dates may carry a local
+       │                time, YYYY-MM-DDTHH:MM, when the source gives one) and legs
+       │                between them, travel mode per leg:
+       │                ship | foot | horse | canoe | sledge | rail | swim;
        │                inland? on boat legs over rivers, lakes or canals (not in the basemap)
        ├─ outcome       reached | partly | failed | lost  + "found instead"
        ├─ turningPoints [{ date, at (waypoint id), title, text, approx?,
@@ -79,6 +82,13 @@ Category **first European crossing of Australia** (built): Burke & Wills
 the first *European* crossing. Both journeys share `attemptOf.goal`
 `first-european-crossing-of-australia`. Overland legs with horses or camels use
 travel mode `horse`; `foot` is for walking without pack animals.
+
+Category **first crossings** (built, `category: "first-crossing"`): Matthew
+Webb's Channel swim, 24–25 Aug 1875, and his failed first attempt of 12 Aug,
+linked by `attemptOf.goal` `first-channel-swim`. Swims are dated to the minute
+from the timed log in Randall, *Captain Webb* (1875). The first attempt's start
+time and where he gave up are not in any source we have read: both are `approx`
+and the map then shows dates without clock times.
 
 Routes are **reconstructions** from dated waypoints. There is no GPS data for
 historical voyages. Sea legs between waypoints should follow real channels and

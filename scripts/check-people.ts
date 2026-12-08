@@ -6,6 +6,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
+  CATEGORIES,
   FUNDING,
   GOAL_KINDS,
   KNOWN_FOR,
@@ -24,6 +25,7 @@ const oneOf = (label: string, value: unknown, allowed: readonly string[]) => {
   if (!allowed.includes(value as string)) fail(`${label}: "${value}" is not one of ${allowed.join(', ')}`);
 };
 const isDate = (s: unknown) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
+const isDateTime = (s: unknown) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/.test(s);
 
 for (const file of readdirSync(PEOPLE).filter((f) => f.endsWith('.json'))) {
   console.log(file);
@@ -39,6 +41,7 @@ for (const file of readdirSync(PEOPLE).filter((f) => f.endsWith('.json'))) {
     oneOf(`${at} goal.kind`, j.goal?.kind, GOAL_KINDS);
     oneOf(`${at} outcome.status`, j.outcome?.status, OUTCOMES);
     oneOf(`${at} funding`, j.funding, FUNDING);
+    if (j.category !== undefined) oneOf(`${at} category`, j.category, CATEGORIES);
     oneOf(`${at} sourceKind`, j.sourceKind, SOURCE_KINDS);
     for (const r of j.region ?? []) oneOf(`${at} region`, r, REGIONS);
     for (const k of j.knownFor ?? []) oneOf(`${at} knownFor`, k, KNOWN_FOR);
@@ -79,7 +82,7 @@ for (const file of readdirSync(PEOPLE).filter((f) => f.endsWith('.json'))) {
       if (!Number.isInteger(n) || n < 0) fail(`${at} ${k}: needs a whole number`);
     }
     if (j.party && j.deaths && j.deaths.count > j.party.size) fail(`${at}: more deaths than people in the party`);
-    for (const tp of j.turningPoints ?? []) if (!isDate(tp.date)) fail(`${at} turning point "${tp.title}": bad date`);
+    for (const tp of j.turningPoints ?? []) if (!isDateTime(tp.date)) fail(`${at} turning point "${tp.title}": bad date`);
   }
 }
 

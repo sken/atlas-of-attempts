@@ -1,7 +1,7 @@
 // Checks every route in src/data/routes:
 //  - each leg starts and ends at a waypoint, legs chain in order
 //  - waypoint dates never run backwards; every waypoint names a source (ids, checked by check-people)
-//  - sea legs (ship, canoe) never cross land, except legs marked `inland`
+//  - sea legs (ship, canoe, swim) never cross land, except legs marked `inland`
 //    (rivers, lakes, canals: the basemap has no inland water)
 //
 // Land comes from public/basemap (10 m coast in regional files, 50 m
@@ -12,8 +12,8 @@ import * as turf from '@turf/turf';
 
 const ROUTES = 'src/data/routes';
 const BASEMAP = 'public/basemap';
-const SEA_MODES = new Set(['ship', 'canoe']);
-const MODES = new Set(['ship', 'foot', 'horse', 'canoe', 'sledge', 'rail']);
+const SEA_MODES = new Set(['ship', 'canoe', 'swim']);
+const MODES = new Set(['ship', 'foot', 'horse', 'canoe', 'sledge', 'rail', 'swim']);
 // Allowance at a waypoint that is a harbour: a coastal town may sit on the
 // land polygon at 10 m resolution.
 const HARBOUR_KM = 2;
@@ -66,7 +66,10 @@ for (const file of readdirSync(ROUTES).filter((f) => f.endsWith('.geojson'))) {
     const p = w.properties;
     const srcs = Array.isArray(p.source) ? p.source : [p.source];
     if (!srcs.length || !srcs.every((s) => typeof s === 'string' && s)) fail(`waypoint ${id} has no source`);
+    // Dates compare as strings, so 'YYYY-MM-DD' and 'YYYY-MM-DDTHH:MM' mix safely.
+    const DATE = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/;
     if (!p.arrive) fail(`waypoint ${id} has no arrive date`);
+    for (const d of [p.arrive, p.depart]) if (d && !DATE.test(d)) fail(`waypoint ${id}: bad date ${d}`);
     if (p.depart && p.depart < p.arrive) fail(`waypoint ${id} departs before it arrives`);
   }
 
