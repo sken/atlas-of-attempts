@@ -12,7 +12,8 @@
     "check:routes": "node scripts/check-routes.mjs",
     "check": "npm run check:routes && npm run check:people",
     "check:people": "node scripts/check-people.ts",
-    "build:preview": "npm run check && node scripts/build-preview.mjs"
+    "build:preview": "npm run check && node scripts/build-preview.mjs",
+    "deploy:embedded": "node scripts/build-embedded-worker.mjs && wrangler deploy --config .wrangler-embedded/wrangler.jsonc"
   },
   "dependencies": {
     "astro": "^7.4.14",

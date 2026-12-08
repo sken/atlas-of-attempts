@@ -14,6 +14,8 @@ npm run dev            # http://localhost:4321
 npm run build          # checks routes and people data, then builds to dist/
 npm run preview        # serves dist/ with wrangler, like production
 npm run deploy         # build + wrangler deploy (needs Cloudflare login)
+npm run deploy:embedded  # after npm run build: the same site as one Worker with the files
+                         # inside it, for environments whose proxy breaks asset uploads
 ```
 
 ## Layout
