@@ -56,17 +56,12 @@ const payload = {
 </div>
 
 <script>
-  import { Map as MapLibre, Marker, LngLatBounds, setWorkerUrl } from 'maplibre-gl';
-  // MapLibre finds its worker next to its own module; bundled, it isn't there.
-  import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
+  import { Map as MapLibre, Marker, LngLatBounds } from 'maplibre-gl';
   import type { GeoJSONSource, StyleSpecification } from 'maplibre-gl';
+  import { chartStyle, cssVar, DETAILED } from '../lib/mapstyle';
   import { buildTimeline, frameAt, timeForDate, parseDate, type Frame, type LngLat, type RouteCollection } from '../lib/timeline';
   import type { TurningPoint, Outcome } from '../lib/data';
 
-  setWorkerUrl(workerUrl);
-
-  // See scripts/build-basemap.mjs: 50 m for the world, 10 m where routes thread channels.
-  const BASEMAP = ['50m', '10m-arctic', '10m-oslofjord'];
   const REVEAL_KM = 140;
   const FOG = 'rgba(244, 239, 228, ALPHA)';
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -75,54 +70,11 @@ const payload = {
 
   const fmtDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-  function graticule() {
-    const features = [];
-    for (let lon = -180; lon < 180; lon += 15) {
-      const coords = [];
-      for (let lat = -80; lat <= 80; lat += 2) coords.push([lon, lat]);
-      features.push({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: coords } });
-    }
-    for (let lat = -75; lat <= 75; lat += 15) {
-      const coords = [];
-      for (let lon = -180; lon <= 180; lon += 2) coords.push([lon, lat]);
-      features.push({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: coords } });
-    }
-    return { type: 'FeatureCollection', features } as GeoJSON.FeatureCollection;
-  }
-
   function style(): StyleSpecification {
-    const css = getComputedStyle(document.documentElement);
-    const v = (n: string) => css.getPropertyValue(n).trim();
-    const landSources = Object.fromEntries(
-      BASEMAP.flatMap((name) => [
-        [`land-${name}`, { type: 'geojson' as const, data: `/basemap/land-${name}.geojson` }],
-        [`coast-${name}`, { type: 'geojson' as const, data: `/basemap/coast-${name}.geojson` }],
-      ]),
-    );
-    return {
-      version: 8,
-      projection: { type: 'globe' },
-      sky: { 'atmosphere-blend': 0 },
-      sources: {
-        ...landSources,
-        graticule: { type: 'geojson', data: graticule() },
-        trail: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
-      },
+    const v = cssVar;
+    return chartStyle(DETAILED, {
+      sources: { trail: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } } },
       layers: [
-        { id: 'sea', type: 'background', paint: { 'background-color': v('--sea') } },
-        { id: 'graticule', type: 'line', source: 'graticule', paint: { 'line-color': '#ffffff', 'line-opacity': 0.55, 'line-width': 0.6 } },
-        ...BASEMAP.map((name) => ({
-          id: `land-${name}`,
-          type: 'fill' as const,
-          source: `land-${name}`,
-          paint: { 'fill-color': v('--land') },
-        })),
-        ...BASEMAP.map((name) => ({
-            id: `coast-${name}`,
-            type: 'line' as const,
-            source: `coast-${name}`,
-            paint: { 'line-color': v('--coast'), 'line-width': ['interpolate', ['linear'], ['zoom'], 2, 0.4, 7, 1.1] as any },
-        })),
         {
           id: 'trail-ship',
           type: 'line',
@@ -140,7 +92,7 @@ const payload = {
           paint: { 'line-color': v('--route-sledge'), 'line-width': 2, 'line-dasharray': [1.5, 2] },
         },
       ],
-    };
+    });
   }
 
   // Densify a path in lon/lat so it bends with the globe when drawn on the fog canvas.

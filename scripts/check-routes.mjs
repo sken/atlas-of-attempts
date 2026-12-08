@@ -23,7 +23,8 @@ const polys = (fc) =>
 
 // The basemap files together cover all land once (see build-basemap.mjs).
 const land = readdirSync(BASEMAP)
-  .filter((f) => f.startsWith('land-') && f.endsWith('.geojson'))
+  // 110 m is the overview layer: too coarse for channels, and it repeats the rest.
+  .filter((f) => f.startsWith('land-') && f.endsWith('.geojson') && f !== 'land-110m.geojson')
   .flatMap((f) => polys(read(join(BASEMAP, f))).map((c) => ({ file: f, c, bbox: turf.bbox(turf.polygon(c)) })));
 
 const overlaps = (a, b) => a[0] <= b[2] && a[2] >= b[0] && a[1] <= b[3] && a[3] >= b[1];

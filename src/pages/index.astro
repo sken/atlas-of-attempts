@@ -1,100 +1,695 @@
 ---
+import 'maplibre-gl/dist/maplibre-gl.css';
 import Base from '../layouts/Base.astro';
-import { people, outcomeLabel } from '../lib/data';
+import { people, getRoute, outcomeLabel, goalKindLabel, regionLabel } from '../lib/data';
+import { computeFacets } from '../lib/facets';
+import type { LegProps, LngLat } from '../lib/timeline';
 
-const live = people.flatMap((p) => p.journeys.map((j) => ({ person: p, journey: j })));
-// Stories on the way. Each moves to the live list once its route data is in src/data.
+// Every live journey, with what the globe and the filters need.
+const stories = people
+  .flatMap((person) =>
+    person.journeys.map((journey) => {
+      const route = getRoute(journey.route);
+      const facets = computeFacets(person, journey, route);
+      const lines = route.features
+        .filter((f) => f.properties.kind === 'leg')
+        .map((f) => ({ mode: (f.properties as LegProps).mode, coords: f.geometry.coordinates as LngLat[] }));
+      const all = lines.flatMap((l) => l.coords);
+      const bounds = [
+        Math.min(...all.map((c) => c[0])),
+        Math.min(...all.map((c) => c[1])),
+        Math.max(...all.map((c) => c[0])),
+        Math.max(...all.map((c) => c[1])),
+      ];
+      return {
+        id: `${person.id}/${journey.id}`,
+        href: `/${person.id}/${journey.id}/`,
+        person: person.name,
+        title: journey.title,
+        years: journey.years,
+        outcome: journey.outcome.status,
+        goal: journey.goal.kind,
+        travel: facets.travel,
+        era: facets.era,
+        regions: facets.regions,
+        startYear: facets.startYear,
+        days: facets.days,
+        km: facets.km,
+        party: journey.party.size,
+        start: lines[0].coords[0],
+        bounds,
+        lines,
+      };
+    }),
+  )
+  .sort((a, b) => a.startYear - b.startYear);
+
+// Filter chips: only values some story has, so the groups grow with the atlas.
+const travelLabel: Record<string, string> = {
+  ship: 'By ship',
+  foot: 'On foot',
+  canoe: 'By canoe',
+  sledge: 'By sledge',
+  rail: 'By rail',
+  mixed: 'Mixed',
+};
+const eraLabel: Record<string, string> = {
+  'before-1600': 'Before 1600',
+  '1600-1800': '1600–1800',
+  '1800-1900': '1800–1900',
+  'after-1900': 'After 1900',
+};
+const groups = [
+  { key: 'goal', label: 'Goal', names: goalKindLabel as Record<string, string> },
+  { key: 'outcome', label: 'Outcome', names: outcomeLabel as Record<string, string> },
+  { key: 'travel', label: 'Travel', names: travelLabel },
+  { key: 'era', label: 'Era', names: eraLabel },
+  { key: 'regions', label: 'Region', names: regionLabel as Record<string, string> },
+].map((g) => {
+  const counts = new Map<string, number>();
+  for (const s of stories) {
+    const v = (s as any)[g.key];
+    for (const x of Array.isArray(v) ? v : [v]) counts.set(x, (counts.get(x) ?? 0) + 1);
+  }
+  const values = Object.keys(g.names)
+    .filter((v) => counts.has(v))
+    .map((v) => ({ value: v, name: g.names[v], count: counts.get(v)! }));
+  return { ...g, values };
+});
+
+// Stories on the way. Each moves to the live list once its data is in src/data.
 const upcoming = [
+  { name: 'Burke & Wills, and Stuart', title: 'The first European crossing of Australia', years: '1860–62' },
   { name: 'John Muir', title: 'Failed young, made it at 73', years: '1867 · 1911–12' },
   { name: 'Alexander von Humboldt', title: 'Up the Orinoco, and almost up Chimborazo', years: '1799–1804' },
   { name: 'James Cook', title: 'The Endeavour and the southern continent that wasn’t there', years: '1768–71' },
 ];
+
+const payload = stories.map(({ id, href, title, person, outcome, start, bounds, lines }) => ({
+  id,
+  href,
+  title,
+  person,
+  outcome,
+  start,
+  bounds,
+  lines,
+}));
+const fmtKm = (km: number) => `${(Math.round(km / 100) * 100).toLocaleString('en-GB')} km`;
+const fmtDays = (d: number) => (d < 365 ? `${Math.round(d / 30.44)} months` : `${(d / 365.25).toFixed(1)} years`);
 ---
 
 <Base>
-  <main>
-    <header class="hero">
-      <h1>Atlas of Attempts</h1>
-      <p class="tagline">Where explorers set out to go — and where they actually went.</p>
-      <p class="intro">
-        Every expedition was an attempt at something. Each story here has a goal, a route and an outcome, and the map
-        shows how close they got.
-      </p>
-    </header>
-
-    <section>
-      <h2 class="eyebrow">Stories</h2>
-      <ul class="stories">
+  <div class="home">
+    <section class="globe-wrap" aria-label="Globe with every route in the atlas">
+      <div class="globe"></div>
+      <p class="legend">
         {
-          live.map(({ person, journey }) => (
-            <li>
-              <a href={`/${person.id}/${journey.id}/`} class="story">
-                <span class="eyebrow">
-                  {person.name} · {journey.years}
-                </span>
-                <span class="title">{journey.title}</span>
-                <span class={`outcome outcome-${journey.outcome.status}`}>{outcomeLabel[journey.outcome.status]}</span>
-              </a>
-            </li>
+          (['reached', 'partly', 'failed', 'lost'] as const).map((o) => (
+            <span class={`outcome outcome-${o}`}>{outcomeLabel[o]}</span>
           ))
         }
+      </p>
+      <div class="tooltip" hidden></div>
+    </section>
+
+    <aside class="panel">
+      <header>
+        <h1>Atlas of Attempts</h1>
+        <p class="tagline">Where explorers set out to go — and where they actually went.</p>
+        <p class="intro">
+          Every expedition was an attempt at something. Each story here has a goal, a route and an outcome, and the map
+          shows how close they got.
+        </p>
+      </header>
+
+      <section class="filters" aria-label="Filter the stories">
         {
-          upcoming.map((u) => (
-            <li>
-              <div class="story soon">
+          groups.map((g) => (
+            <div class="group" data-group={g.key}>
+              <h2 class="eyebrow">{g.label}</h2>
+              <div class="chips">
+                {g.values.map((v) => (
+                  <button type="button" class="chip" data-value={v.value} aria-pressed="false">
+                    {v.name}
+                    <span class="count">{v.count}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+        <div class="filter-foot">
+          <label class="sort">
+            <span class="eyebrow">Sort</span>
+            <select>
+              <option value="year">By year</option>
+              <option value="days">By duration</option>
+              <option value="km">By distance</option>
+              <option value="party">By party size</option>
+            </select>
+          </label>
+          <button type="button" class="clear" hidden>Clear filters</button>
+        </div>
+      </section>
+
+      <section class="stories-wrap">
+        <h2 class="eyebrow"><span class="shown">{stories.length}</span> of {stories.length} stories</h2>
+        <ul class="stories">
+          {
+            stories.map((s) => (
+              <li
+                data-id={s.id}
+                data-goal={s.goal}
+                data-outcome={s.outcome}
+                data-travel={s.travel}
+                data-era={s.era}
+                data-regions={s.regions.join(' ')}
+                data-year={s.startYear}
+                data-days={s.days}
+                data-km={s.km}
+                data-party={s.party}
+              >
+                <a href={s.href} class="story">
+                  <span class="eyebrow">
+                    {s.person} · {s.years}
+                  </span>
+                  <span class="title">{s.title}</span>
+                  <span class="meta">
+                    <span class={`outcome outcome-${s.outcome}`}>{outcomeLabel[s.outcome]}</span>
+                    <span>
+                      {fmtDays(s.days)} · {fmtKm(s.km)} · {s.party} people
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="empty" hidden>No story matches these filters yet.</p>
+      </section>
+
+      <section class="soon">
+        <h2 class="eyebrow">In preparation</h2>
+        <ul>
+          {
+            upcoming.map((u) => (
+              <li>
                 <span class="eyebrow">
                   {u.name} · {u.years}
                 </span>
                 <span class="title">{u.title}</span>
-                <span class="eyebrow">In preparation</span>
-              </div>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
-  </main>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </aside>
+  </div>
+  <script type="application/json" id="atlas-data" set:html={JSON.stringify(payload)} />
 </Base>
 
-<style>
-  main {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 72px 24px 96px;
+<script>
+  import { Map as MapLibre, LngLatBounds } from 'maplibre-gl';
+  import type { MapGeoJSONFeature } from 'maplibre-gl';
+  import { chartStyle, cssVar, OVERVIEW } from '../lib/mapstyle';
+
+  type Story = {
+    id: string;
+    href: string;
+    title: string;
+    person: string;
+    outcome: string;
+    start: [number, number];
+    bounds: [number, number, number, number];
+    lines: Array<{ mode: string; coords: [number, number][] }>;
+  };
+  const stories: Story[] = JSON.parse(document.getElementById('atlas-data')!.textContent!);
+  const byId = new Map(stories.map((s) => [s.id, s]));
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const globeEl = document.querySelector<HTMLElement>('.globe')!;
+  const tooltip = document.querySelector<HTMLElement>('.tooltip')!;
+  const items = [...document.querySelectorAll<HTMLLIElement>('.stories li')];
+  const list = document.querySelector<HTMLUListElement>('.stories')!;
+  const shownEl = document.querySelector<HTMLElement>('.shown')!;
+  const emptyEl = document.querySelector<HTMLElement>('.empty')!;
+  const clearBtn = document.querySelector<HTMLButtonElement>('.clear')!;
+  const sortSel = document.querySelector<HTMLSelectElement>('.sort select')!;
+
+  const outcomeColor = [
+    'match',
+    ['get', 'outcome'],
+    'reached',
+    cssVar('--reached'),
+    'partly',
+    cssVar('--partly'),
+    'failed',
+    cssVar('--failed'),
+    cssVar('--lost'),
+  ] as any;
+
+  const WATER = ['in', ['get', 'mode'], ['literal', ['ship', 'canoe']]] as any;
+
+  const routes: GeoJSON.FeatureCollection = {
+    type: 'FeatureCollection',
+    features: stories.flatMap((s) =>
+      s.lines.map((l) => ({
+        type: 'Feature' as const,
+        properties: { id: s.id, outcome: s.outcome, mode: l.mode },
+        geometry: { type: 'LineString' as const, coordinates: l.coords },
+      })),
+    ),
+  };
+  const starts: GeoJSON.FeatureCollection = {
+    type: 'FeatureCollection',
+    features: stories.map((s) => ({
+      type: 'Feature' as const,
+      properties: { id: s.id, outcome: s.outcome },
+      geometry: { type: 'Point' as const, coordinates: s.start },
+    })),
+  };
+
+  const all = new LngLatBounds();
+  for (const s of stories) all.extend([s.bounds[0], s.bounds[1]]).extend([s.bounds[2], s.bounds[3]]);
+  const center = stories.length ? all.getCenter() : { lng: 0, lat: 30 };
+
+  const map = new MapLibre({
+    container: globeEl,
+    style: chartStyle(OVERVIEW, {
+      sources: {
+        routes: { type: 'geojson', data: routes },
+        starts: { type: 'geojson', data: starts },
+      },
+      layers: [
+        // Routes left out by the filters stay as faint traces.
+        {
+          id: 'routes-dim',
+          type: 'line',
+          source: 'routes',
+          filter: ['==', ['get', 'id'], ''],
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': cssVar('--coast'), 'line-opacity': 0.25, 'line-width': 1.2 },
+        },
+        {
+          id: 'routes-halo',
+          type: 'line',
+          source: 'routes',
+          filter: ['==', ['get', 'id'], ''],
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': '#fffdf8', 'line-width': 9, 'line-blur': 2 },
+        },
+        // Water legs solid, overland legs dashed, both in the outcome's colour.
+        {
+          id: 'routes',
+          type: 'line',
+          source: 'routes',
+          filter: WATER,
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': outcomeColor, 'line-width': 2.2 },
+        },
+        {
+          id: 'routes-land',
+          type: 'line',
+          source: 'routes',
+          filter: ['!', WATER],
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': outcomeColor, 'line-width': 2, 'line-dasharray': [1.5, 1.5] },
+        },
+        // A wider invisible line so routes are easy to point at.
+        {
+          id: 'routes-hit',
+          type: 'line',
+          source: 'routes',
+          paint: { 'line-color': '#000', 'line-opacity': 0, 'line-width': 14 },
+        },
+        {
+          id: 'starts',
+          type: 'circle',
+          source: 'starts',
+          paint: {
+            'circle-radius': 4,
+            'circle-color': '#fffdf8',
+            'circle-stroke-color': outcomeColor,
+            'circle-stroke-width': 2,
+          },
+        },
+      ],
+    }),
+    center: [center.lng, center.lat],
+    zoom: 1.5,
+    attributionControl: {
+      compact: true,
+      customAttribution: 'Coastlines: <a href="https://www.naturalearthdata.com/">Natural Earth</a>',
+    },
+    renderWorldCopies: false,
+  });
+
+  // --- hover: route ↔ list ---
+  let ready = false;
+  let hovered: string | null = null;
+  function setHover(id: string | null, fly = false) {
+    if (id === hovered || !ready) return;
+    hovered = id;
+    map.setFilter('routes-halo', ['==', ['get', 'id'], id ?? '']);
+    const width = (base: number) => ['case', ['==', ['get', 'id'], id ?? ''], base + 1.8, base] as any;
+    map.setPaintProperty('routes', 'line-width', width(2.2));
+    map.setPaintProperty('routes-land', 'line-width', width(2));
+    for (const li of items) li.classList.toggle('hover', li.dataset.id === id);
+    if (id && fly) {
+      const s = byId.get(id)!;
+      stopSpin();
+      map.fitBounds(
+        [
+          [s.bounds[0], s.bounds[1]],
+          [s.bounds[2], s.bounds[3]],
+        ],
+        { padding: 80, maxZoom: 3.2, duration: reducedMotion ? 0 : 1400 },
+      );
+    }
   }
-  .hero h1 {
-    font-size: clamp(2.4rem, 7vw, 3.6rem);
+
+  map.on('mousemove', 'routes-hit', (e) => {
+    const f = e.features?.[0] as MapGeoJSONFeature | undefined;
+    if (!f) return;
+    const id = f.properties.id as string;
+    setHover(id);
+    map.getCanvas().style.cursor = 'pointer';
+    const s = byId.get(id)!;
+    tooltip.textContent = `${s.person}: ${s.title}`;
+    tooltip.style.left = `${e.point.x + 14}px`;
+    tooltip.style.top = `${e.point.y + 14}px`;
+    tooltip.hidden = false;
+  });
+  map.on('mouseleave', 'routes-hit', () => {
+    setHover(null);
+    map.getCanvas().style.cursor = '';
+    tooltip.hidden = true;
+  });
+  map.on('click', 'routes-hit', (e) => {
+    const id = e.features?.[0]?.properties.id as string | undefined;
+    if (id) location.href = byId.get(id)!.href;
+  });
+  for (const li of items) {
+    li.addEventListener('mouseenter', () => setHover(li.dataset.id!, true));
+    li.addEventListener('mouseleave', () => setHover(null));
+    li.addEventListener('focusin', () => setHover(li.dataset.id!, true));
+  }
+
+  // --- a slow turn until someone touches the globe ---
+  let spinning = !reducedMotion;
+  function stopSpin() {
+    spinning = false;
+  }
+  function spin() {
+    if (!spinning) return;
+    if (!map.isMoving() && !hovered) {
+      const c = map.getCenter();
+      map.jumpTo({ center: [c.lng + 0.04, c.lat] });
+    }
+    requestAnimationFrame(spin);
+  }
+  for (const ev of ['mousedown', 'touchstart', 'wheel'] as const) map.on(ev, stopSpin);
+  // Size the globe to its frame: a whole globe with a margin of paper around it.
+  // MapLibre scales the globe with the latitude in view, so measure rather than guess:
+  // a 1° step at the centre projects to about R · sin 1°.
+  function fitGlobe() {
+    const c = map.getCenter();
+    const a = map.project(c);
+    const b = map.project([c.lng, c.lat - 1]);
+    const radius = Math.hypot(b.x - a.x, b.y - a.y) / Math.sin(Math.PI / 180);
+    const target = 0.44 * Math.min(globeEl.clientWidth, globeEl.clientHeight);
+    map.jumpTo({ zoom: map.getZoom() + Math.log2(target / radius) });
+  }
+
+  map.on('load', () => {
+    fitGlobe();
+    ready = true;
+    applyFilters();
+    requestAnimationFrame(spin);
+  });
+
+  // --- filters: OR within a group, AND across groups ---
+  const selected = new Map<string, Set<string>>();
+  for (const chip of document.querySelectorAll<HTMLButtonElement>('.chip')) {
+    chip.addEventListener('click', () => {
+      const group = chip.closest<HTMLElement>('.group')!.dataset.group!;
+      const set = selected.get(group) ?? new Set();
+      const on = chip.getAttribute('aria-pressed') !== 'true';
+      chip.setAttribute('aria-pressed', String(on));
+      on ? set.add(chip.dataset.value!) : set.delete(chip.dataset.value!);
+      selected.set(group, set);
+      applyFilters();
+    });
+  }
+  clearBtn.addEventListener('click', () => {
+    selected.clear();
+    for (const chip of document.querySelectorAll('.chip')) chip.setAttribute('aria-pressed', 'false');
+    applyFilters();
+  });
+
+  function matches(li: HTMLLIElement) {
+    for (const [group, values] of selected) {
+      if (!values.size) continue;
+      const own = (li.dataset[group] ?? '').split(' ');
+      if (!own.some((v) => values.has(v))) return false;
+    }
+    return true;
+  }
+
+  function applyFilters() {
+    const visible: string[] = [];
+    for (const li of items) {
+      const ok = matches(li);
+      li.hidden = !ok;
+      if (ok) visible.push(li.dataset.id!);
+    }
+    shownEl.textContent = String(visible.length);
+    emptyEl.hidden = visible.length > 0;
+    clearBtn.hidden = ![...selected.values()].some((s) => s.size);
+    if (!ready) return;
+    const inList = ['in', ['get', 'id'], ['literal', visible]] as any;
+    map.setFilter('routes', ['all', WATER, inList]);
+    map.setFilter('routes-land', ['all', ['!', WATER], inList]);
+    map.setFilter('routes-hit', inList);
+    map.setFilter('starts', inList);
+    map.setFilter('routes-dim', ['!', inList]);
+  }
+
+  sortSel.addEventListener('change', () => {
+    const key = sortSel.value;
+    const dir = key === 'year' ? 1 : -1;
+    items
+      .sort((a, b) => dir * (Number(a.dataset[key]) - Number(b.dataset[key])))
+      .forEach((li) => list.append(li));
+  });
+</script>
+
+<style>
+  .home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(460px, 38vw);
+    min-height: 100vh;
+  }
+  .globe-wrap {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    background: var(--paper);
+  }
+  .globe {
+    position: absolute;
+    inset: 0;
+  }
+  .legend {
+    position: absolute;
+    left: 20px;
+    bottom: 16px;
+    margin: 0;
+    display: flex;
+    gap: 14px;
+    padding: 6px 12px;
+    background: rgb(255 253 248 / 0.85);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+  }
+  .legend .outcome {
+    font-size: 0.64rem;
+  }
+  .tooltip {
+    position: absolute;
+    z-index: 3;
+    pointer-events: none;
+    max-width: 260px;
+    padding: 6px 10px;
+    background: #fffdf8;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    box-shadow: 0 4px 14px rgb(43 38 32 / 0.12);
+    font-size: 0.85rem;
+  }
+
+  .panel {
+    padding: 56px 36px 64px;
+    border-left: 1px solid var(--rule);
+  }
+  h1 {
+    font-size: clamp(2.2rem, 3.4vw, 3rem);
     font-style: italic;
   }
   .tagline {
-    font-size: 1.3rem;
-    margin: 10px 0 18px;
+    font-size: 1.15rem;
+    margin: 10px 0 14px;
   }
   .intro {
     color: var(--ink-soft);
-    max-width: 34em;
-    margin: 0 0 56px;
+    font-size: 0.95rem;
+    margin: 0 0 32px;
   }
+
+  .filters {
+    padding: 18px 0 14px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 26px;
+  }
+  .group {
+    margin-bottom: 12px;
+  }
+  .group h2 {
+    margin-bottom: 6px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: #fffdf8;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+  .chip:hover {
+    border-color: var(--ink-soft);
+  }
+  .chip[aria-pressed='true'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  .count {
+    font-size: 0.68rem;
+    opacity: 0.6;
+  }
+  .filter-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 14px;
+  }
+  .sort {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sort select {
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    padding: 3px 6px;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    background: #fffdf8;
+  }
+  .clear {
+    border: 0;
+    background: none;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    text-decoration: underline;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+
   .stories {
     list-style: none;
     padding: 0;
-    margin: 12px 0 0;
+    margin: 10px 0 0;
     border-top: 1px solid var(--rule);
   }
   .story {
     display: grid;
-    gap: 4px;
-    padding: 20px 0;
+    gap: 3px;
+    padding: 16px 12px;
+    margin: 0 -12px;
     border-bottom: 1px solid var(--rule);
     text-decoration: none;
+    border-radius: 3px;
+  }
+  .stories li.hover .story,
+  .story:focus-visible {
+    background: #fffdf8;
   }
   .story .title {
-    font-size: 1.45rem;
+    font-size: 1.3rem;
   }
-  a.story:hover .title {
+  .stories li.hover .title {
     color: var(--route);
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    align-items: baseline;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+  }
+  .empty {
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  .soon {
+    margin-top: 36px;
+  }
+  .soon ul {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0;
+  }
+  .soon li {
+    display: grid;
+    gap: 2px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--paper-deep);
   }
   .soon .title {
     color: var(--ink-soft);
+    font-size: 1.02rem;
+  }
+
+  @media (max-width: 860px) {
+    .home {
+      display: block;
+    }
+    .globe-wrap {
+      position: relative;
+      height: 58vh;
+    }
+    .panel {
+      border-left: 0;
+      border-top: 1px solid var(--rule);
+      padding: 32px 20px 48px;
+    }
+    .legend {
+      display: none;
+    }
   }
 </style>

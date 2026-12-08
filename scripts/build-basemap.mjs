@@ -12,7 +12,11 @@
 //   public/basemap/coast-*.geojson      the same split, as coastlines: the land
 //                                        polygons' outlines would also trace the
 //                                        cut edges
-// Together the land files cover all land once; the map draws them all.
+//   public/basemap/land-110m.geojson,   the whole world, coarse and light, for
+//     coast-110m.geojson                overview maps such as the home globe.
+//                                        Not used by check-routes: too coarse
+//                                        for channels.
+// Together the land-50m/land-10m files cover all land once; story maps draw them all.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -34,6 +38,7 @@ const REGIONS = {
 for (const f of [
   'ne_50m_land', 'ne_10m_land', 'ne_10m_minor_islands',
   'ne_50m_coastline', 'ne_10m_coastline', 'ne_10m_minor_islands_coastline',
+  'ne_110m_land', 'ne_110m_coastline',
 ]) {
   const p = join(dir, `${f}.geojson`);
   if (existsSync(p)) continue;
@@ -94,5 +99,14 @@ for (const [name, bbox] of Object.entries(REGIONS)) {
     '-filter-fields', '', '-explode',
     '-simplify', 'interval=150', 'keep-shapes',
     '-o', join(out, `land-10m-${name}.geojson`), 'precision=0.0005', 'geojson-type=FeatureCollection',
+  ]);
+}
+
+// Overview: the whole world at 110 m, no regions cut out.
+for (const kind of ['land', 'coast']) {
+  mapshaper([
+    join(dir, `ne_110m_${kind === 'land' ? 'land' : 'coastline'}.geojson`),
+    '-filter-fields', '',
+    '-o', join(out, `${kind}-110m.geojson`), 'precision=0.01', 'geojson-type=FeatureCollection',
   ]);
 }
