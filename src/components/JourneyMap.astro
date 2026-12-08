@@ -70,6 +70,9 @@ const payload = {
 
   const REVEAL_KM = 140;
   const FOG = 'rgba(244, 239, 228, ALPHA)';
+  // Fog over the unexplored map while travelling, and once the journey is done.
+  const FOG_TRAVEL = 0.7;
+  const FOG_DONE = 0.45;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Same breakpoint as the page layout: below it, the card and controls sit under the map.
   const docked = matchMedia('(max-width: 860px)');
@@ -224,7 +227,7 @@ const payload = {
     let lastTick = 0;
     let shownTp = -1;
     let frame: Frame = frameAt(tl, 0);
-    let fogAlpha = 0.93;
+    let fogAlpha = FOG_TRAVEL;
     let cameraKey = '';
 
     // --- markers ---
@@ -401,7 +404,7 @@ const payload = {
       const done = t >= tl.duration;
       root.classList.toggle('done', done);
       targetEl?.classList.toggle('reached', done && payload.outcome === 'reached');
-      fogAlpha = done ? 0.45 : 0.93;
+      fogAlpha = done ? FOG_DONE : FOG_TRAVEL;
       drawFog();
       if (follow) moveCamera();
     }
