@@ -395,7 +395,7 @@ const fmtDays = (d: number) => (d < 365 ? `${Math.round(d / 30.44)} months` : `$
         [s.bounds[0], s.bounds[1]],
         [s.bounds[2], s.bounds[3]],
       ],
-      { padding: 80, maxZoom: 3.2, duration: reducedMotion || !animate ? 0 : 1400 },
+      { padding: globeEl.clientHeight < 500 ? 36 : 80, maxZoom: 3.2, duration: reducedMotion || !animate ? 0 : 1400 },
     );
   }
 
@@ -493,6 +493,9 @@ const fmtDays = (d: number) => (d < 365 ? `${Math.round(d / 30.44)} months` : `$
   }
 
   map.on('load', () => {
+    // Phones: start the credit collapsed to its ⓘ button; it opens on tap.
+    if (globeEl.clientHeight < 500)
+      globeEl.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
     fitGlobe();
     ready = true;
     applyFilters();
@@ -812,9 +815,25 @@ const fmtDays = (d: number) => (d < 365 ? `${Math.round(d / 30.44)} months` : `$
     .home {
       display: block;
     }
+    /* Phones: the globe stays pinned at the top while the list scrolls under it,
+       so a story picked in the list is always shown on the globe. */
     .globe-wrap {
-      position: relative;
-      height: 58vh;
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      height: 42vh;
+      height: 42svh;
+      border-bottom: 1px solid var(--rule);
+      box-shadow: 0 6px 16px rgb(43 38 32 / 0.08);
+    }
+    /* Keep a selected card clear of the pinned globe when it scrolls into view. */
+    .stories li {
+      scroll-margin-top: calc(42svh + 12px);
+    }
+    .hint {
+      top: 10px;
+      left: 12px;
+      font-size: 0.7rem;
     }
     .panel {
       border-left: 0;
