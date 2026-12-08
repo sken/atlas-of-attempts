@@ -74,4 +74,9 @@ in a new narrow-water area should add a region there and re-run `npm run basemap
   New York 26 Mar 1912). The rest are `approx` and need checking against
   *A Thousand-Mile Walk to the Gulf* and *John Muir's Last Journey*. The
   homeward ports after Mombasa are a guess at the usual route via Suez.
-- Humboldt, Cook: listed on the home page as in preparation.
+- Humboldt, 1799–1804: live. Confirmed dates: A Coruña 5 Jun 1799, Cumaná
+  16 Jul 1799, Havana 19 Dec 1800 and 19 Mar–29 Apr 1804, Chimborazo 23 Jun 1802,
+  Philadelphia 20 May 1804, sailing 9 Jul 1804, Bordeaux 3 Aug 1804. The rest are
+  `approx` and need checking against the *Personal Narrative* and the diaries
+  (edition humboldt digital). River and overland paths are rough.
+- Cook: listed on the home page as in preparation.

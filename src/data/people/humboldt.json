@@ -1,0 +1,92 @@
+{
+  "id": "humboldt",
+  "name": "Alexander von Humboldt",
+  "lived": "1769–1859",
+  "born": "1769-09-14",
+  "nationality": "Prussian naturalist",
+  "journeys": [
+    {
+      "id": "americas-1799",
+      "title": "Humboldt and Bonpland in the Americas",
+      "years": "1799–1804",
+      "vessel": "With the botanist Aimé Bonpland and some forty instruments, by ship, canoe and mule",
+      "route": "humboldt-1799",
+      "summary": "Humboldt spent his inheritance on one idea: to measure everything, from the blue of the sky to the temperature of rivers and the height of mountains, and see how it all fits together. With a passport from the King of Spain he and Aimé Bonpland spent five years in Spanish America: up the Orinoco by canoe, across the Andes, almost to the top of Chimborazo, and through Mexico. He came home famous, and spent the next thirty years writing it up.",
+      "goal": {
+        "kind": "survey",
+        "official": "Travel through Spanish America measuring and collecting: plants, rocks, altitudes, temperatures, magnetism, the stars, to understand how nature works as one connected whole."
+      },
+      "outcome": {
+        "status": "reached",
+        "text": "Back in Bordeaux on 3 August 1804 with tens of thousands of plant specimens, notebooks full of measurements and the first accurate maps of much of the route. The account of the journey filled more than thirty volumes.",
+        "foundInstead": "A new way of seeing nature: plants arranged in belts by altitude and climate, the same on every mountain; lines of equal temperature around the globe; the cold current off Peru that now carries his name. Darwin sailed on the Beagle with Humboldt's Personal Narrative, and John Muir set out in 1867 to follow him to South America."
+      },
+      "party": {
+        "size": 2,
+        "source": "Humboldt, Personal Narrative (1814–29)",
+        "note": "Humboldt and Bonpland, with servants, Indigenous paddlers and local guides along the way. Carlos Montúfar joined them in Quito."
+      },
+      "deaths": {
+        "count": 0,
+        "source": "Humboldt, Personal Narrative (1814–29)"
+      },
+      "funding": "private",
+      "knownFor": ["science"],
+      "localHelp": "Indigenous paddlers and pilots took the canoe through the Orinoco rapids and up the Atabapo, and the people of the upper Orinoco and the missionaries already knew the Casiquiare joined the Orinoco to the Amazon: Humboldt measured and mapped it. At Esmeralda he watched curare being prepared.",
+      "sourceKind": "expedition-account",
+      "turningPoints": [
+        {
+          "date": "1799-06-05",
+          "at": "coruna",
+          "title": "Past the blockade",
+          "text": "The Pizarro slipped out of A Coruña past the British ships blockading the port. Humboldt had a rare passport from King Carlos IV opening all of Spanish America to him, and some forty instruments packed in velvet-lined cases."
+        },
+        {
+          "date": "1799-07-16",
+          "at": "cumana",
+          "title": "An unplanned landing",
+          "text": "A fever broke out on board, so the ship put in at Cumaná instead of going on to Cuba. Humboldt wrote that he and Bonpland ran about like fools for the first days: everything was new."
+        },
+        {
+          "date": "1800-03-19",
+          "at": "calabozo",
+          "title": "Horses and electric eels",
+          "text": "On the llanos local men drove horses into a pool full of electric eels to exhaust them, so Humboldt could catch and study them. Two horses drowned; he and Bonpland took shocks for hours.",
+          "approx": true
+        },
+        {
+          "date": "1800-05-21",
+          "at": "esmeralda",
+          "title": "The Casiquiare",
+          "text": "After weeks in a cramped canoe, plagued by mosquitoes, they had travelled the whole Casiquiare, the natural canal joining the Orinoco to the Amazon basin. Geographers in Europe had doubted it existed.",
+          "approx": true
+        },
+        {
+          "date": "1802-06-23",
+          "at": "chimborazo",
+          "title": "A few hundred metres short",
+          "text": "Chimborazo was then thought to be the highest mountain in the world. Humboldt, Bonpland and Montúfar climbed to about 5,900 m, their barometer said, higher than anyone was known to have been, until a deep cleft stopped them a few hundred metres below the summit. Back down, he sketched his famous picture of the mountain with its belts of plants."
+        },
+        {
+          "date": "1802-11-09",
+          "at": "lima",
+          "title": "Mercury and a cold sea",
+          "text": "At Callao he watched Mercury cross the face of the Sun and measured the surprisingly cold water flowing north along the coast: the current later named after him."
+        },
+        {
+          "date": "1804-06-01",
+          "at": "washington",
+          "title": "Three weeks with Jefferson",
+          "text": "On the way home he stopped in the United States and spent weeks with President Thomas Jefferson, who wanted everything Humboldt knew about Mexico, the new neighbour of the Louisiana Purchase.",
+          "approx": true
+        },
+        {
+          "date": "1804-08-03",
+          "at": "bordeaux",
+          "title": "Home, five years later",
+          "text": "Paris had heard rumours that he had died. He arrived in Bordeaux with his collections and spent the next three decades and his fortune publishing the journey."
+        }
+      ]
+    }
+  ]
+}
