@@ -69,6 +69,14 @@ for (const file of readdirSync(PEOPLE).filter((f) => f.endsWith('.json'))) {
         if (f.properties.kind === 'waypoint') known(`${at} waypoint ${f.properties.id}`, f.properties.source);
     }
     for (const tp of j.turningPoints ?? []) {
+      const img = tp.image;
+      if (img) {
+        const label = `${at} turning point "${tp.title}" image`;
+        for (const k of ['file', 'caption', 'credit', 'cite', 'rights']) if (!img[k]) fail(`${label}: missing ${k}`);
+        if (!Number.isInteger(img.width) || !Number.isInteger(img.height)) fail(`${label}: needs width and height`);
+        if (img.file && !existsSync(join('public/images', img.file))) fail(`${label}: no file public/images/${img.file}`);
+        known(label, img.source);
+      }
       if (!tp.quote) continue;
       if (!tp.quote.text || !tp.quote.cite) fail(`${at} turning point "${tp.title}": quote needs text and cite`);
       known(`${at} turning point "${tp.title}" quote`, tp.quote.source);

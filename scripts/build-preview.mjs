@@ -37,7 +37,7 @@ for (const file of files(OUT)) {
     }
     writeFileSync(file, html);
   } else if (file.endsWith('.js')) {
-    const js = readFileSync(file, 'utf8').replaceAll('`/basemap/', '`${window.__ROOT}basemap/');
+    const js = readFileSync(file, 'utf8').replaceAll('`/basemap/', '`${window.__ROOT}basemap/').replaceAll('`/images/', '`${window.__ROOT}images/');
     writeFileSync(file, js);
   }
 }

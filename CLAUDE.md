@@ -32,8 +32,10 @@ person                      src/data/people/<id>.json
        │                inland? on boat legs over rivers, lakes or canals (not in the basemap)
        ├─ outcome       reached | partly | failed | lost  + "found instead"
        ├─ turningPoints [{ date, at (waypoint id), title, text, approx?,
-       │                quote? { text, source (id), cite } }]: quotes only from a
-       │                text we have read, checked word for word
+       │                quote? { text, source (id), cite },
+       │                image? { file, width, height, caption, credit, source, cite,
+       │                rights } }]: quotes only from a text we have read, checked
+       │                word for word; images only public domain, see Pictures
        ├─ attemptOf?    links repeated tries at the same goal (e.g. Muir 1867 → 1911)
        ├─ party         { size, source, approx?, note? }   everyone who set out
        ├─ deaths        { count, source, approx?, note? }  who didn't come back
@@ -132,6 +134,19 @@ and mark them `publicDomain`, so readers can check dates and quotes themselves.
 `scripts/seapath.mjs` helps route generators: `seaPath(a, b)` finds a sea path
 on the check's own land, `repairLeg(coords)` reroutes only the segments of a
 drawn leg that cross land.
+
+## Pictures
+
+Turning points can carry a public-domain picture (`image`), shown on the map card
+and in a Pictures list on the story page. Files go in `public/images/<person>/`.
+Caption word for word from the source, credit as the source gives it (Photograph,
+Drawing by …), and `rights` says why it is free in the US (published before 1931)
+and in the EU (creator died over 70 years ago, or uncredited and published over
+70 years ago). Prefer pictures from a source already in the journey's list.
+Built: Nansen and Sverdrup, from *Farthest North* (1897).
+The embedded-worker deploy (`npm run deploy:embedded`) keeps text files in the
+Worker's code and uploads pictures and other binary files to the Workers KV
+namespace `atlas-of-attempts-files` (R2 isn't enabled on the account).
 
 ## First stories
 

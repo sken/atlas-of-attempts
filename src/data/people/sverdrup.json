@@ -33,7 +33,17 @@
           "date": "1895-03-14",
           "at": "nansen-leaves",
           "title": "In command",
-          "text": "Nansen and Johansen skied away north. The eleven who stayed kept up observations through the third winter in the ice."
+          "text": "Nansen and Johansen skied away north. The eleven who stayed kept up observations through the third winter in the ice.",
+          "image": {
+            "file": "sverdrup/sverdrup-cabin.jpg",
+            "width": 720,
+            "height": 487,
+            "caption": "Captain Sverdrup in His Cabin",
+            "credit": "Photograph",
+            "source": "nansen-1897",
+            "cite": "Vol. II, p. 49",
+            "rights": "Published 1897, so public domain in the US (published before 1931). Uncredited in the book; in the EU an anonymous work is free 70 years after publication."
+          }
         },
         {
           "date": "1895-11-15",
@@ -51,6 +61,16 @@
             "text": "At 1 P.M. we set off a mine of 110 pounds of gunpowder.",
             "source": "nansen-1897",
             "cite": "Vol. II, Sverdrup’s narrative, ch. V, The Third Summer"
+          },
+          "image": {
+            "file": "sverdrup/fram-before-release.jpg",
+            "width": 604,
+            "height": 562,
+            "caption": "The “Fram” Before Her Release",
+            "credit": "Photograph",
+            "source": "nansen-1897",
+            "cite": "Vol. II, p. 627",
+            "rights": "Published 1897, so public domain in the US (published before 1931). Uncredited in the book; in the EU an anonymous work is free 70 years after publication."
           }
         },
         {

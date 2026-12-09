@@ -35,6 +35,10 @@ const payload = {
   <!-- Wide screens: the card and controls float over the map. Narrow: they sit below it. -->
   <div class="dock">
   <article class="card" hidden>
+    <figure class="card-image" hidden>
+      <img alt="" decoding="async" />
+      <figcaption></figcaption>
+    </figure>
     <p class="eyebrow card-date"></p>
     <h3 class="card-title"></h3>
     <p class="card-text"></p>
@@ -140,6 +144,9 @@ const payload = {
     }
     return `<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="1.5"/><path d="M14 6v11M14 6l6 9h-6M7 18h14l-2 3H9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
   }
+
+  // Pictures in public/images (a template literal, so build-preview.mjs can make it relative).
+  const imageRoot = `/images/`;
 
   function init(root: HTMLElement) {
     const payload = JSON.parse(root.querySelector<HTMLScriptElement>('.payload')!.textContent!) as {
@@ -515,6 +522,16 @@ const payload = {
         quoteEl.querySelector('blockquote')!.textContent = tp.quote.text;
         quoteEl.querySelector('figcaption')!.textContent = `${tp.quote.cite}, ${payload.sourceTitles[tp.quote.source] ?? ''}`;
       }
+      const imageEl = card.querySelector<HTMLElement>('.card-image')!;
+      imageEl.hidden = !tp.image;
+      if (tp.image) {
+        const img = imageEl.querySelector('img')!;
+        img.src = `${imageRoot}${tp.image.file}`;
+        img.width = tp.image.width;
+        img.height = tp.image.height;
+        img.alt = tp.image.caption;
+        imageEl.querySelector('figcaption')!.textContent = `${tp.image.caption}. ${tp.image.credit}, ${payload.sourceTitles[tp.image.source] ?? ''}`;
+      }
       card.querySelector<HTMLButtonElement>('.card-continue')!.textContent = t >= tl.duration ? 'See it again ↺' : 'Continue ▸';
       card.hidden = false;
       root.dispatchEvent(new CustomEvent('turningpoint', { detail: { index: i }, bubbles: true }));
@@ -734,6 +751,27 @@ const payload = {
   .journey-map .card[hidden] {
     display: none;
   }
+  .journey-map .card-image {
+    margin: -6px -8px 12px;
+  }
+  .journey-map .card-image[hidden] {
+    display: none;
+  }
+  .journey-map .card-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 200px;
+    object-fit: contain;
+    background: var(--paper);
+  }
+  .journey-map .card-image figcaption {
+    margin-top: 4px;
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    line-height: 1.35;
+    color: var(--ink-soft);
+  }
   .journey-map .card-title {
     font-size: 1.25rem;
     margin: 4px 0 8px;
@@ -850,6 +888,13 @@ const payload = {
     font-family: var(--sans);
     font-size: 0.75rem;
     cursor: pointer;
+  }
+
+  /* Wide but short screens: a smaller picture keeps the card on the map. */
+  @media (min-width: 861px) and (max-height: 780px) {
+    .journey-map .card-image img {
+      max-height: 120px;
+    }
   }
 
   /* Narrow screens: map on top, then the controls, then the story card, in the page flow. */

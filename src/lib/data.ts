@@ -29,6 +29,23 @@ export interface Sourced {
   note?: string;
 }
 
+/** An out-of-copyright picture, shown on a turning point's card and in the story. */
+export interface Picture {
+  /** Path under public/images/. */
+  file: string;
+  width: number;
+  height: number;
+  /** The source's own caption, word for word. */
+  caption: string;
+  /** What it is and who made it, as the source says: 'Photograph', 'Drawing by …'. */
+  credit: string;
+  /** Source id from the journey's sources, and where in it. */
+  source: string;
+  cite: string;
+  /** Why it is public domain, in the US and the EU. */
+  rights: string;
+}
+
 export interface TurningPoint {
   date: string;
   /** Waypoint id in the journey's route. */
@@ -38,6 +55,7 @@ export interface TurningPoint {
   approx?: boolean;
   /** Words from someone who was there, checked against the source. */
   quote?: { text: string; source: string; cite: string };
+  image?: Picture;
 }
 
 export interface Journey {

@@ -54,6 +54,9 @@ const sourceById = new Map(sources.map((s) => [s.id, s]));
 const quotes = [...journey.turningPoints]
   .filter((tp) => tp.quote)
   .sort((a, b) => a.date.localeCompare(b.date));
+const pictures = [...journey.turningPoints]
+  .filter((tp) => tp.image)
+  .sort((a, b) => a.date.localeCompare(b.date));
 const facets = computeFacets(person, journey, route);
 const modeLabel: Record<string, string> = { ship: 'ship', foot: 'foot', horse: 'horse/camel', canoe: 'canoe', sledge: 'sledge', rail: 'rail', swim: 'swimming', air: 'flying' };
 const years = Math.floor(facets.days / 365.25);
@@ -222,6 +225,30 @@ const hasSchematic = route.features.some((f) => f.properties.kind === 'leg' && f
                       <cite>{s.title.split(':')[0]}</cite>
                     </a>
                     {s.year && ` (${s.year})`}
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </section>
+        )
+      }
+
+      {
+        pictures.length > 0 && (
+          <section class="pictures">
+            <h2 class="eyebrow">Pictures</h2>
+            {pictures.map((tp) => {
+              const img = tp.image!;
+              const s = sourceById.get(img.source)!;
+              return (
+                <figure>
+                  <img src={`/images/${img.file}`} width={img.width} height={img.height} alt={img.caption} loading="lazy" decoding="async" />
+                  <figcaption>
+                    <span class="voice-at">{img.caption}.</span> {img.credit}, {img.cite}, in{' '}
+                    <a href={s.url}>
+                      <cite>{s.title.split(':')[0]}</cite>
+                    </a>
+                    {s.year && ` (${s.year})`}. <span class="rights">{img.rights}</span>
                   </figcaption>
                 </figure>
               );
@@ -516,6 +543,26 @@ const hasSchematic = route.features.some((f) => f.properties.kind === 'leg' && f
     font-family: var(--sans);
     font-size: 0.8rem;
     color: var(--ink-soft);
+  }
+  .pictures figure {
+    margin: 14px 0 24px;
+  }
+  .pictures img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+  }
+  .pictures figcaption {
+    margin-top: 6px;
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+  }
+  .pictures .rights {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.72rem;
   }
   .voice-at {
     color: var(--ink);

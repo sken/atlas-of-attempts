@@ -13,7 +13,7 @@
     "check": "npm run check:routes && npm run check:people",
     "check:people": "node scripts/check-people.ts",
     "build:preview": "npm run check && node scripts/build-preview.mjs",
-    "deploy:embedded": "node scripts/build-embedded-worker.mjs && wrangler deploy --config .wrangler-embedded/wrangler.jsonc"
+    "deploy:embedded": "node scripts/build-embedded-worker.mjs && wrangler kv bulk put .wrangler-embedded/kv.json --binding FILES_KV --config .wrangler-embedded/wrangler.jsonc --remote && wrangler deploy --config .wrangler-embedded/wrangler.jsonc"
   },
   "dependencies": {
     "astro": "^7.4.14",

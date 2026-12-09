@@ -38,19 +38,49 @@
             "text": "It is useless, as previous expeditions have done, to work against the current; we should see if there is not a current we can work with.",
             "source": "nansen-1897",
             "cite": "Vol. I, ch. I, Introduction"
+          },
+          "image": {
+            "file": "nansen/fram-leaving-bergen.jpg",
+            "width": 720,
+            "height": 443,
+            "caption": "The “Fram” leaving Bergen",
+            "credit": "Photograph",
+            "source": "nansen-1897",
+            "cite": "Vol. I, p. 93",
+            "rights": "Published 1897, so public domain in the US (published before 1931). Uncredited in the book; in the EU an anonymous work is free 70 years after publication."
           }
         },
         {
           "date": "1893-09-22",
           "at": "frozen-in",
           "title": "Frozen in",
-          "text": "North of the New Siberian Islands the Fram was moored to a floe and let freeze in, at about 78°43′N."
+          "text": "North of the New Siberian Islands the Fram was moored to a floe and let freeze in, at about 78°43′N.",
+          "image": {
+            "file": "nansen/frozen-in.jpg",
+            "width": 595,
+            "height": 299,
+            "caption": "The ice into which the “Fram” was frozen (September 25, 1893)",
+            "credit": "Photograph",
+            "source": "nansen-1897",
+            "cite": "Vol. I, p. 234",
+            "rights": "Published 1897, so public domain in the US (published before 1931). Uncredited in the book; in the EU an anonymous work is free 70 years after publication."
+          }
         },
         {
           "date": "1895-03-14",
           "at": "leave-fram",
           "title": "Leaving the ship",
-          "text": "After eighteen months the drift was clearly passing south of the Pole. Nansen and Johansen set off with three sledges, 28 dogs and two kayaks; Sverdrup took command of the Fram."
+          "text": "After eighteen months the drift was clearly passing south of the Pole. Nansen and Johansen set off with three sledges, 28 dogs and two kayaks; Sverdrup took command of the Fram.",
+          "image": {
+            "file": "nansen/start-from-fram.jpg",
+            "width": 720,
+            "height": 439,
+            "caption": "The Start from the “Fram.” March 14, 1895",
+            "credit": "Photograph",
+            "source": "nansen-1897",
+            "cite": "Vol. II, p. 133",
+            "rights": "Published 1897, so public domain in the US (published before 1931). Uncredited in the book; in the EU an anonymous work is free 70 years after publication."
+          }
         },
         {
           "date": "1895-04-08",
@@ -61,13 +91,33 @@
             "text": "It was a veritable chaos of ice-blocks, stretching as far as the horizon.",
             "source": "nansen-1897",
             "cite": "Vol. II, ch. V, A Hard Struggle (diary, 8 April 1895)"
+          },
+          "image": {
+            "file": "nansen/northernmost-camp.jpg",
+            "width": 720,
+            "height": 404,
+            "caption": "Our Northernmost Camp, 86° 13.6′ N. Lat. April 8, 1895",
+            "credit": "Drawing by Lars Jorde, from a photograph",
+            "source": "nansen-1897",
+            "cite": "Vol. II, p. 173",
+            "rights": "Published 1897, so public domain in the US (published before 1931). In the EU too: Lars Jorde died in 1939, more than 70 years ago."
           }
         },
         {
           "date": "1895-08-26",
           "at": "hut",
           "title": "Winter in a hole",
-          "text": "Too late in the year to reach Spitsbergen, they dug a hole, walled it with stones and roofed it with walrus hides, and lived there for eight months on bear, walrus and seal."
+          "text": "Too late in the year to reach Spitsbergen, they dug a hole, walled it with stones and roofed it with walrus hides, and lived there for eight months on bear, walrus and seal.",
+          "image": {
+            "file": "nansen/winter-hut.jpg",
+            "width": 720,
+            "height": 430,
+            "caption": "Our Winter Hut. December 31, 1895",
+            "credit": "Drawing by Lars Jorde, from a photograph",
+            "source": "nansen-1897",
+            "cite": "Vol. II, p. 451",
+            "rights": "Published 1897, so public domain in the US (published before 1931). In the EU too: Lars Jorde died in 1939, more than 70 years ago."
+          }
         },
         {
           "date": "1896-06-17",
@@ -78,6 +128,16 @@
             "text": "Aren’t you Nansen?",
             "source": "nansen-1897",
             "cite": "Vol. II, ch. IX, The Journey Southward"
+          },
+          "image": {
+            "file": "nansen/meeting-jackson.jpg",
+            "width": 720,
+            "height": 496,
+            "caption": "Meeting of Jackson and Nansen",
+            "credit": "Photograph",
+            "source": "nansen-1897",
+            "cite": "Vol. II, p. 531",
+            "rights": "Published 1897, so public domain in the US (published before 1931). Uncredited in the book; in the EU an anonymous work is free 70 years after publication."
           }
         },
         {
@@ -89,6 +149,16 @@
             "text": "Fram arrived in good condition. All well on board.",
             "source": "nansen-1897",
             "cite": "Vol. II, ch. IX, The Journey Southward"
+          },
+          "image": {
+            "file": "nansen/arrival-hammerfest.jpg",
+            "width": 569,
+            "height": 440,
+            "caption": "Arrival at Hammerfest",
+            "credit": "Photograph",
+            "source": "nansen-1897",
+            "cite": "Vol. II, p. 587",
+            "rights": "Published 1897, so public domain in the US (published before 1931). Uncredited in the book; in the EU an anonymous work is free 70 years after publication."
           }
         }
       ],

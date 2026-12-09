@@ -15,7 +15,8 @@ npm run build          # checks routes and people data, then builds to dist/
 npm run preview        # serves dist/ with wrangler, like production
 npm run deploy         # build + wrangler deploy (needs Cloudflare login)
 npm run deploy:embedded  # after npm run build: the same site as one Worker with the files
-                         # inside it, for environments whose proxy breaks asset uploads
+                         # inside it, for environments whose proxy breaks asset uploads;
+                         # pictures go to the Workers KV namespace atlas-of-attempts-files
 ```
 
 ## Layout
@@ -123,3 +124,7 @@ in a new narrow-water area should add a region there and re-run `npm run basemap
   drawn, not logged: the journal's noon positions are used only at 40° S and off
   Rurutu. 10 m basemap regions for New Zealand and Cape York. The leg across 180°
   runs on past -180 so it does not wrap.
+- Pictures: public-domain images on turning-point cards and in a Pictures list
+  on the story page (`image` on a turning point, files in `public/images/`).
+  First for Nansen and Sverdrup: 9 photographs and drawings from *Farthest North*
+  (1897), each with its caption, page and why it is public domain.
