@@ -127,4 +127,5 @@ in a new narrow-water area should add a region there and re-run `npm run basemap
 - Pictures: public-domain images on turning-point cards and in a Pictures list
   on the story page (`image` on a turning point, files in `public/images/`).
   First for Nansen and Sverdrup: 9 photographs and drawings from *Farthest North*
-  (1897), each with its caption, page and why it is public domain.
+  (1897), each with its caption, page and why it is public domain. Amundsen:
+  5 from *The North West Passage* (1908), cropped from the archive.org scans.

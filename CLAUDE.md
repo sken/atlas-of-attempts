@@ -143,7 +143,10 @@ Caption word for word from the source, credit as the source gives it (Photograph
 Drawing by …), and `rights` says why it is free in the US (published before 1931)
 and in the EU (creator died over 70 years ago, or uncredited and published over
 70 years ago). Prefer pictures from a source already in the journey's list.
-Built: Nansen and Sverdrup, from *Farthest North* (1897).
+Built: Nansen and Sverdrup, from *Farthest North* (1897); Amundsen, from *The
+North West Passage* (1908), cropped from the archive.org scans. Signed paintings
+whose artist we can't identify (in Amundsen: the fire, the grounding, the
+whalers) stay out until the artist and their death date are known.
 The embedded-worker deploy (`npm run deploy:embedded`) keeps text files in the
 Worker's code and uploads pictures and other binary files to the Workers KV
 namespace `atlas-of-attempts-files` (R2 isn't enabled on the account).
