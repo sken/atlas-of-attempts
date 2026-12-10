@@ -1,0 +1,185 @@
+{
+  "id": "larsen",
+  "name": "Henry Larsen",
+  "lived": "1899–1964",
+  "born": "1899-09-30",
+  "nationality": "Norwegian-Canadian",
+  "journeys": [
+    {
+      "id": "st-roch-1944",
+      "title": "Larsen: the St. Roch and the northern route",
+      "years": "1944",
+      "vessel": "St. Roch, a 104-foot police schooner, with a new 300 hp diesel engine",
+      "route": "larsen-1944",
+      "summary": "Amundsen got through the Northwest Passage along the coast: shallow, twisting, three years. The straighter northern route, through Lancaster Sound and Melville Sound, had never been sailed through, though ships had tried since Parry in 1819. In 1944 Henry Larsen, a sergeant in the Royal Canadian Mounted Police, was ordered to take his police schooner home to Vancouver that way. He made it in one summer.",
+      "goal": {
+        "kind": "passage",
+        "official": "Sail the St. Roch from Halifax to Vancouver by the northern, Lancaster Sound route, which no ship had ever completed, calling at Pond Inlet with supplies on the way.",
+        "target": {
+          "name": "The Pacific",
+          "coord": [
+            -168.7,
+            65.9
+          ]
+        }
+      },
+      "outcome": {
+        "status": "reached",
+        "text": "Vancouver on 16 October 1944: 7,295 miles in 86 days. The first ship through by the northern route, the first to sail the Northwest Passage both ways, and the first to do it in a single season.",
+        "foundInstead": "The relics of the ships that had tried before: the remains of Northumberland House on Beechey Island, Kellett’s 1853 cache on Dealey Island, wrecked by bears, with tins of soup still in it, and the names of Parry’s ships carved on the rock at Winter Harbour."
+      },
+      "party": {
+        "size": 9,
+        "source": "larsen-1948",
+        "approx": true,
+        "note": "Larsen writes that the St. Roch generally carried nine men, all police; he gives no crew list for 1944. An Inuit family of seven sailed with them from Pond Inlet to Herschel Island."
+      },
+      "deaths": {
+        "count": 0,
+        "source": "larsen-1948"
+      },
+      "funding": "state",
+      "knownFor": [
+        "first"
+      ],
+      "localHelp": "At Pond Inlet an Inuit family of seven came aboard with 17 dogs, “all quite willing to venture forth with us”, Larsen wrote. They lived in a tent on top of the deckhouse until Herschel Island. Larsen does not name them in his report.",
+      "sourceKind": "expedition-account",
+      "sources": [
+        {
+          "id": "larsen-1948",
+          "author": "Henry Larsen",
+          "title": "The North-West Passage, 1940–1942 and 1944: the famous voyages of the Royal Canadian Mounted Police schooner “St. Roch”",
+          "year": 1948,
+          "kind": "primary",
+          "url": "https://archive.org/details/northwestpassage00lars",
+          "usedFor": "Every date, place and quote. Read in the 1958 reprint (Queen’s Printer, Ottawa) on archive.org; page numbers are from that reprint. Out of copyright in Canada, free to read."
+        },
+        {
+          "id": "wiki-larsen",
+          "author": "Wikipedia",
+          "title": "Henry Larsen (explorer)",
+          "kind": "secondary",
+          "url": "https://en.wikipedia.org/wiki/Henry_Larsen_(explorer)",
+          "usedFor": "Birth date, and to check the dates."
+        },
+        {
+          "id": "wiki-st-roch",
+          "author": "Wikipedia",
+          "title": "St. Roch (ship)",
+          "kind": "secondary",
+          "url": "https://en.wikipedia.org/wiki/St._Roch_(ship)",
+          "usedFor": "The firsts: both ways, northern route, one season."
+        }
+      ],
+      "turningPoints": [
+        {
+          "date": "1944-07-22",
+          "at": "halifax",
+          "title": "Home by the other way",
+          "text": "The St. Roch had come east through the passage in 1940–42, along Amundsen’s coastal route, with two winters frozen in. Now, with a bigger engine, she was sent back west by the route that had defeated Parry, Franklin’s searchers and Bernier.",
+          "quote": {
+            "text": "Our instructions were to return to Vancouver via the Northern or Lancaster Sound Route. This had never before been completed by any vessel, although many had tried in vain.",
+            "source": "larsen-1948",
+            "cite": "opening pages"
+          }
+        },
+        {
+          "date": "1944-08-12",
+          "at": "pond-inlet",
+          "title": "Seven more aboard",
+          "text": "Fog and ice along Labrador and Baffin Island cost a week. At Pond Inlet the crew unloaded supplies for the police post, and an Inuit family of seven came aboard with their 17 dogs.",
+          "quote": {
+            "text": "They were all quite willing to venture forth with us.",
+            "source": "larsen-1948",
+            "cite": "p. 37"
+          }
+        },
+        {
+          "date": "1944-08-20",
+          "at": "beechey",
+          "title": "Franklin’s first winter",
+          "text": "Snow fell the whole time they were at Beechey Island. They found the memorial to the Franklin searchers, the staves of Northumberland House, and Bernier’s 1906 record in a cairn, and added their own.",
+          "quote": {
+            "text": "anchored in six fathoms of water in Erebus Bay, named after one of Sir John Franklin’s ships that spent its first winter here.",
+            "source": "larsen-1948",
+            "cite": "p. 39"
+          }
+        },
+        {
+          "date": "1944-08-28",
+          "at": "winter-harbour",
+          "title": "Parry Rock",
+          "text": "Parry wintered here in 1819–20, and Bernier turned back a little beyond it in 1910. The names of Parry’s ships and some of his seamen are carved on Parry Rock, beside Bernier’s plaque claiming the Arctic islands for Canada. Larsen left a record of his own."
+        },
+        {
+          "date": "1944-08-30",
+          "at": "winter-harbour",
+          "title": "Into the heaviest ice",
+          "text": "South-west of Melville Island the St. Roch tied up to floes and drifted for three days in fog, until land loomed ahead.",
+          "quote": {
+            "text": "We were now in waters never before traversed by any vessel, the eastern entrance to McClure Strait. We encountered the heaviest ice of the voyage here, of large unbroken floes.",
+            "source": "larsen-1948",
+            "cite": "pp. 44–45"
+          }
+        },
+        {
+          "date": "1944-09-03",
+          "at": "peel-point",
+          "title": "Prince of Wales Strait",
+          "text": "The land was Victoria Island. Larsen turned into Prince of Wales Strait, found it nearly free of ice, and reached Holman Island the next day: the northern route was done.",
+          "quote": {
+            "text": "It was really the only fine day we had during the entire passage",
+            "source": "larsen-1948",
+            "cite": "p. 45"
+          }
+        },
+        {
+          "date": "1944-09-09",
+          "at": "tuktoyaktuk",
+          "title": "The storm at Tuktoyaktuk",
+          "text": "Ice drove them into Tuktoyaktuk. A gale raised the water ten feet, flooded the trading post and drowned dogs ashore; the ship rode it out on both anchors.",
+          "quote": {
+            "text": "we had entered the harbour only in time to save ourselves and the ship from certain destruction.",
+            "source": "larsen-1948",
+            "cite": "p. 47"
+          }
+        },
+        {
+          "date": "1944-10-16",
+          "at": "vancouver",
+          "title": "86 days",
+          "text": "Past Point Barrow in the dark, through Bering Strait, a stop with the US Navy at Akutan, and down the Inside Passage to Vancouver.",
+          "quote": {
+            "text": "Our North-West Passage was over. In 86 days we had travelled 7295 miles.",
+            "source": "larsen-1948",
+            "cite": "p. 50"
+          }
+        }
+      ],
+      "attemptOf": {
+        "goal": "northwest-passage",
+        "earlier": [
+          {
+            "who": "William Edward Parry",
+            "year": 1819,
+            "outcome": "partly",
+            "note": "Reached Melville Island and wintered at Winter Harbour; ice stopped him further west."
+          },
+          {
+            "who": "Joseph-Elzéar Bernier",
+            "year": 1910,
+            "outcome": "failed",
+            "note": "The Arctic got a little beyond Winter Harbour and had to go back to Montreal."
+          },
+          {
+            "who": "Henry Larsen",
+            "year": 1940,
+            "outcome": "reached",
+            "note": "West to east along the coast, 1940–42, with two winters in the ice."
+          }
+        ],
+        "previous": "amundsen/gjoa-1903"
+      }
+    }
+  ]
+}

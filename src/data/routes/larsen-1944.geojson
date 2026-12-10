@@ -1,0 +1,1758 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "halifax",
+    "name": "Halifax, Nova Scotia",
+    "arrive": "1944-07-22",
+    "approx": false,
+    "source": "larsen-1948",
+    "note": "Left Halifax Harbour on 22 July. Wikipedia gives 25 July, probably the departure from Sydney."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -63.556,
+     44.64
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "sydney",
+    "name": "Sydney, Cape Breton",
+    "arrive": "1944-07-23",
+    "approx": false,
+    "source": "larsen-1948",
+    "depart": "1944-07-26",
+    "note": "Three days to alter the exhaust pipe, which was boiling the pitch on deck."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -60.204,
+     46.16
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "curling",
+    "name": "Curling, Bay of Islands, Newfoundland",
+    "arrive": "1944-07-27",
+    "approx": true,
+    "source": "larsen-1948",
+    "note": "Last fuel oil of the voyage. Larsen gives no date for this stop."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -57.934,
+     48.97
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "belle-isle",
+    "name": "Strait of Belle Isle",
+    "arrive": "1944-07-29",
+    "approx": false,
+    "source": "larsen-1948"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -56.55,
+     51.55
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "chidley",
+    "name": "Off Cape Chidley, Labrador",
+    "arrive": "1944-08-02",
+    "approx": false,
+    "source": "larsen-1948",
+    "note": "A short glimpse of the cape through the fog."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -64,
+     60.6
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "leopold",
+    "name": "Leopold Island, Cumberland Sound",
+    "arrive": "1944-08-04",
+    "approx": false,
+    "source": "larsen-1948",
+    "note": "Heavy ice towards Cape Walsingham; Larsen turned across to Greenland."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -63,
+     65.05
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "greenland",
+    "name": "Greenland coast sighted",
+    "arrive": "1944-08-06",
+    "approx": true,
+    "source": "larsen-1948",
+    "note": "Clear weather and open water on the Greenland side. Position estimated."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -55.4,
+     67.6
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "clyde",
+    "name": "Off Clyde River, Baffin Island",
+    "arrive": "1944-08-09",
+    "approx": true,
+    "source": "larsen-1948",
+    "note": "Fog and floe ice again. Larsen gives no date here."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -67.6,
+     70.65
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "pond-inlet",
+    "name": "Pond Inlet",
+    "arrive": "1944-08-12",
+    "approx": false,
+    "source": "larsen-1948",
+    "depart": "1944-08-17",
+    "note": "Supplies landed at the police detachment. An Inuit family of seven and 17 dogs came aboard."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -77.96,
+     72.7
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "dundas",
+    "name": "Dundas Harbour, Devon Island",
+    "arrive": "1944-08-18",
+    "approx": true,
+    "source": "larsen-1948",
+    "depart": "1944-08-19",
+    "note": "After sheltering from a gale behind an iceberg off Cape Warrender. Arrival date estimated."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -82.3,
+     74.5
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "beechey",
+    "name": "Beechey Island (Erebus Bay)",
+    "arrive": "1944-08-20",
+    "approx": false,
+    "source": "larsen-1948",
+    "depart": "1944-08-22",
+    "note": "Franklin’s first winter quarters, 1845–46."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -91.782,
+     74.715
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "cockburn",
+    "name": "Cape Cockburn, Bathurst Island",
+    "arrive": "1944-08-24",
+    "approx": false,
+    "source": "larsen-1948",
+    "note": "Pack ice in Viscount Melville Sound to the west and south."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -100.6,
+     75.1
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "byam-martin",
+    "name": "North end of Byam Martin Island",
+    "arrive": "1944-08-25",
+    "approx": false,
+    "source": "larsen-1948",
+    "depart": "1944-08-26",
+    "note": "A record left in a small cairn."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -104.2,
+     75.55
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "dealey",
+    "name": "Dealey Island, Melville Island",
+    "arrive": "1944-08-27",
+    "approx": false,
+    "source": "larsen-1948",
+    "depart": "1944-08-28",
+    "note": "Kellett’s cache of 1853, wrecked by bears."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -108.75,
+     74.95
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "winter-harbour",
+    "name": "Winter Harbour, Melville Island",
+    "arrive": "1944-08-28",
+    "approx": false,
+    "source": "larsen-1948",
+    "depart": "1944-08-30",
+    "note": "Parry Rock, carved by Parry’s men in 1819–20."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -110.624,
+     74.78
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "peel-point",
+    "name": "Fog and ice, off Peel Point",
+    "arrive": "1944-09-02",
+    "approx": true,
+    "source": "larsen-1948",
+    "depart": "1944-09-03",
+    "note": "Drifting with the floes, Larsen could not tell Banks Island from Victoria Island. Position estimated."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -115.3,
+     73.3
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "holman",
+    "name": "Holman Island, Victoria Island",
+    "arrive": "1944-09-04",
+    "approx": false,
+    "source": "larsen-1948",
+    "depart": "1944-09-05",
+    "note": "Through Prince of Wales Strait in clear weather."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.8,
+     70.73
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "toker",
+    "name": "Toker Point",
+    "arrive": "1944-09-07",
+    "approx": false,
+    "source": "larsen-1948",
+    "note": "Tied up to grounded ice in a snowstorm."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -133,
+     69.65
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "tuktoyaktuk",
+    "name": "Tuktoyaktuk",
+    "arrive": "1944-09-08",
+    "approx": false,
+    "source": "larsen-1948",
+    "depart": "1944-09-17",
+    "note": "A gale with a ten-foot storm surge flooded the settlement."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -133.03,
+     69.45
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "herschel",
+    "name": "Herschel Island",
+    "arrive": "1944-09-18",
+    "approx": false,
+    "source": "larsen-1948",
+    "depart": "1944-09-21",
+    "note": "The Inuit family went ashore here, with eleven tons of coal."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -138.9,
+     69.57
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "barrow",
+    "name": "Point Barrow",
+    "arrive": "1944-09-24",
+    "approx": false,
+    "source": "larsen-1948",
+    "note": "Passed in the dark, groping along by lead line."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -156.5,
+     71.45
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "wainwright",
+    "name": "Wainwright, Alaska",
+    "arrive": "1944-09-24",
+    "approx": false,
+    "source": "larsen-1948",
+    "note": "Clear of the ice."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -160.05,
+     70.66
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "king-island",
+    "name": "King Island, Bering Strait",
+    "arrive": "1944-09-27",
+    "approx": false,
+    "source": "larsen-1948"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -168.117,
+     64.95
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "akutan",
+    "name": "Akutan, Aleutian Islands",
+    "arrive": "1944-10-01",
+    "approx": false,
+    "source": "larsen-1948",
+    "depart": "1944-10-04",
+    "note": "Guests of the US Navy base."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -165.736,
+     54.15
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "shushartie",
+    "name": "Shushartie Bay, Vancouver Island",
+    "arrive": "1944-10-12",
+    "approx": false,
+    "source": "larsen-1948"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -127.85,
+     50.87
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "waypoint",
+    "id": "vancouver",
+    "name": "Vancouver",
+    "arrive": "1944-10-16",
+    "approx": false,
+    "source": "larsen-1948",
+    "note": "Moored at 6 p.m. at the Evans-Coleman-Evans wharf: 7,295 miles in 86 days."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -123.11,
+     49.3
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "halifax",
+    "to": "sydney",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -63.556,
+      44.64
+     ],
+     [
+      -63.4,
+      44.45
+     ],
+     [
+      -62,
+      44.75
+     ],
+     [
+      -60.4,
+      45.4
+     ],
+     [
+      -59.7,
+      45.9
+     ],
+     [
+      -59.79,
+      46.02
+     ],
+     [
+      -59.83,
+      46.26
+     ],
+     [
+      -59.9,
+      46.3
+     ],
+     [
+      -60.134,
+      46.255
+     ],
+     [
+      -60.204,
+      46.22
+     ],
+     [
+      -60.204,
+      46.16
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "sydney",
+    "to": "curling",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -60.204,
+      46.16
+     ],
+     [
+      -60.204,
+      46.22
+     ],
+     [
+      -59.944,
+      46.35
+     ],
+     [
+      -59.9,
+      46.35
+     ],
+     [
+      -59.6,
+      47.3
+     ],
+     [
+      -59.3,
+      48.24
+     ],
+     [
+      -59,
+      48.4
+     ],
+     [
+      -59.27,
+      48.475
+     ],
+     [
+      -59.26,
+      48.48
+     ],
+     [
+      -59.14,
+      48.72
+     ],
+     [
+      -58.5,
+      49.05
+     ],
+     [
+      -58.4,
+      49.14
+     ],
+     [
+      -58.36,
+      49.16
+     ],
+     [
+      -58.1,
+      49.03
+     ],
+     [
+      -58.02,
+      48.98
+     ],
+     [
+      -57.934,
+      48.97
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "curling",
+    "to": "belle-isle",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -57.934,
+      48.97
+     ],
+     [
+      -58.02,
+      48.98
+     ],
+     [
+      -58.18,
+      49.08
+     ],
+     [
+      -58.2,
+      49.1
+     ],
+     [
+      -58.3,
+      49.4
+     ],
+     [
+      -57.9,
+      50.2
+     ],
+     [
+      -57.2,
+      51.1
+     ],
+     [
+      -56.55,
+      51.55
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "belle-isle",
+    "to": "chidley",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -56.55,
+      51.55
+     ],
+     [
+      -55.91,
+      51.935
+     ],
+     [
+      -55.68,
+      52.115
+     ],
+     [
+      -55.6,
+      52.2
+     ],
+     [
+      -55,
+      53.2
+     ],
+     [
+      -57,
+      55.5
+     ],
+     [
+      -60,
+      57.5
+     ],
+     [
+      -62.5,
+      59.3
+     ],
+     [
+      -64,
+      60.6
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "chidley",
+    "to": "leopold",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -64,
+      60.6
+     ],
+     [
+      -63.6,
+      62
+     ],
+     [
+      -62.8,
+      63.5
+     ],
+     [
+      -63,
+      65.05
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "leopold",
+    "to": "greenland",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -63,
+      65.05
+     ],
+     [
+      -61.5,
+      66
+     ],
+     [
+      -58,
+      67
+     ],
+     [
+      -55.4,
+      67.6
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "greenland",
+    "to": "clyde",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -55.4,
+      67.6
+     ],
+     [
+      -58.5,
+      69
+     ],
+     [
+      -64,
+      70.2
+     ],
+     [
+      -67.6,
+      70.65
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "clyde",
+    "to": "pond-inlet",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -67.6,
+      70.65
+     ],
+     [
+      -71,
+      71.4
+     ],
+     [
+      -75,
+      72.6
+     ],
+     [
+      -76.8,
+      72.75
+     ],
+     [
+      -77.84,
+      72.76
+     ],
+     [
+      -77.96,
+      72.7
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "pond-inlet",
+    "to": "dundas",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -77.96,
+      72.7
+     ],
+     [
+      -79,
+      72.72
+     ],
+     [
+      -79.56,
+      72.75
+     ],
+     [
+      -80.1,
+      72.85
+     ],
+     [
+      -80.45,
+      73
+     ],
+     [
+      -80.6,
+      73.2
+     ],
+     [
+      -80.84,
+      73.305
+     ],
+     [
+      -80.85,
+      73.31
+     ],
+     [
+      -81.05,
+      73.45
+     ],
+     [
+      -81.1,
+      73.75
+     ],
+     [
+      -81.6,
+      74.2
+     ],
+     [
+      -82.3,
+      74.5
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "dundas",
+    "to": "beechey",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -82.3,
+      74.5
+     ],
+     [
+      -84.89,
+      74.495
+     ],
+     [
+      -85,
+      74.55
+     ],
+     [
+      -85.07,
+      74.505
+     ],
+     [
+      -85.19,
+      74.49
+     ],
+     [
+      -88,
+      74.3
+     ],
+     [
+      -91,
+      74.6
+     ],
+     [
+      -91.542,
+      74.645
+     ],
+     [
+      -91.662,
+      74.67
+     ],
+     [
+      -91.782,
+      74.715
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "beechey",
+    "to": "cockburn",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -91.782,
+      74.715
+     ],
+     [
+      -92.01,
+      74.75
+     ],
+     [
+      -93,
+      74.75
+     ],
+     [
+      -93.67,
+      74.64
+     ],
+     [
+      -94.72,
+      74.625
+     ],
+     [
+      -95.89,
+      74.655
+     ],
+     [
+      -96,
+      74.6
+     ],
+     [
+      -98.5,
+      74.85
+     ],
+     [
+      -100.37,
+      75.01
+     ],
+     [
+      -100.6,
+      75.1
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "cockburn",
+    "to": "byam-martin",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -100.6,
+      75.1
+     ],
+     [
+      -101.5,
+      75.15
+     ],
+     [
+      -103,
+      75.45
+     ],
+     [
+      -104.2,
+      75.55
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "byam-martin",
+    "to": "dealey",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -104.2,
+      75.55
+     ],
+     [
+      -105.3,
+      75.55
+     ],
+     [
+      -105.6,
+      75.2
+     ],
+     [
+      -106.01,
+      75.055
+     ],
+     [
+      -106.5,
+      74.93
+     ],
+     [
+      -107.83,
+      74.91
+     ],
+     [
+      -108.43,
+      74.91
+     ],
+     [
+      -108.75,
+      74.95
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "dealey",
+    "to": "winter-harbour",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -108.75,
+      74.95
+     ],
+     [
+      -109.604,
+      74.855
+     ],
+     [
+      -110.424,
+      74.79
+     ],
+     [
+      -110.624,
+      74.78
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "winter-harbour",
+    "to": "peel-point",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -110.624,
+      74.78
+     ],
+     [
+      -110.584,
+      74.72
+     ],
+     [
+      -110.62,
+      74.7
+     ],
+     [
+      -111.5,
+      74.5
+     ],
+     [
+      -113,
+      74.2
+     ],
+     [
+      -114.4,
+      73.8
+     ],
+     [
+      -115.3,
+      73.3
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "peel-point",
+    "to": "holman",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -115.3,
+      73.3
+     ],
+     [
+      -117.9,
+      72.82
+     ],
+     [
+      -119.14,
+      72.2
+     ],
+     [
+      -119.14,
+      71.74
+     ],
+     [
+      -119.08,
+      71.64
+     ],
+     [
+      -118.38,
+      70.94
+     ],
+     [
+      -118.28,
+      70.88
+     ],
+     [
+      -118.18,
+      70.83
+     ],
+     [
+      -117.86,
+      70.74
+     ],
+     [
+      -117.8,
+      70.73
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "holman",
+    "to": "toker",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -117.8,
+      70.73
+     ],
+     [
+      -121,
+      70.5
+     ],
+     [
+      -124,
+      70.4
+     ],
+     [
+      -126,
+      70.15
+     ],
+     [
+      -127.97,
+      70.595
+     ],
+     [
+      -128.09,
+      70.595
+     ],
+     [
+      -128.15,
+      70.565
+     ],
+     [
+      -128.3,
+      70.55
+     ],
+     [
+      -128.34,
+      70.55
+     ],
+     [
+      -128.33,
+      70.565
+     ],
+     [
+      -128.5,
+      70.6
+     ],
+     [
+      -131,
+      70.3
+     ],
+     [
+      -133,
+      69.65
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "toker",
+    "to": "tuktoyaktuk",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -133,
+      69.65
+     ],
+     [
+      -133.06,
+      69.465
+     ],
+     [
+      -133.03,
+      69.45
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "tuktoyaktuk",
+    "to": "herschel",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -133.03,
+      69.45
+     ],
+     [
+      -133.9,
+      69.63
+     ],
+     [
+      -134,
+      69.6
+     ],
+     [
+      -134.32,
+      69.73
+     ],
+     [
+      -136.48,
+      69.67
+     ],
+     [
+      -136.5,
+      69.65
+     ],
+     [
+      -138.6,
+      69.65
+     ],
+     [
+      -138.9,
+      69.57
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "herschel",
+    "to": "barrow",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -138.9,
+      69.57
+     ],
+     [
+      -138.9,
+      69.58
+     ],
+     [
+      -138.87,
+      69.59
+     ],
+     [
+      -138.87,
+      69.595
+     ],
+     [
+      -138.89,
+      69.61
+     ],
+     [
+      -138.9,
+      69.61
+     ],
+     [
+      -140.73,
+      70.195
+     ],
+     [
+      -143.6,
+      70.2
+     ],
+     [
+      -146,
+      70.3
+     ],
+     [
+      -149.86,
+      70.595
+     ],
+     [
+      -150,
+      70.6
+     ],
+     [
+      -154,
+      71.1
+     ],
+     [
+      -156.5,
+      71.45
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "barrow",
+    "to": "wainwright",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -156.5,
+      71.45
+     ],
+     [
+      -157.8,
+      71
+     ],
+     [
+      -159.67,
+      70.85
+     ],
+     [
+      -160.05,
+      70.66
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "wainwright",
+    "to": "king-island",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -160.05,
+      70.66
+     ],
+     [
+      -162.81,
+      70.195
+     ],
+     [
+      -164,
+      69.6
+     ],
+     [
+      -166.21,
+      68.89
+     ],
+     [
+      -166.24,
+      68.88
+     ],
+     [
+      -166.24,
+      68.875
+     ],
+     [
+      -166.51,
+      68.425
+     ],
+     [
+      -166.44,
+      68.42
+     ],
+     [
+      -166.51,
+      68.41
+     ],
+     [
+      -166.5,
+      68.4
+     ],
+     [
+      -166.64,
+      68.355
+     ],
+     [
+      -166.44,
+      68.42
+     ],
+     [
+      -166.55,
+      68.425
+     ],
+     [
+      -166.83,
+      68.355
+     ],
+     [
+      -166.79,
+      68.335
+     ],
+     [
+      -166.67,
+      68.34
+     ],
+     [
+      -167.8,
+      66.5
+     ],
+     [
+      -168.4,
+      65.6
+     ],
+     [
+      -168.117,
+      64.95
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "king-island",
+    "to": "akutan",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -168.117,
+      64.95
+     ],
+     [
+      -168.5,
+      62
+     ],
+     [
+      -167.5,
+      58
+     ],
+     [
+      -166.2,
+      54.6
+     ],
+     [
+      -165.736,
+      54.15
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "akutan",
+    "to": "shushartie",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -165.736,
+      54.15
+     ],
+     [
+      -165.626,
+      54.145
+     ],
+     [
+      -165.606,
+      54.13
+     ],
+     [
+      -165.596,
+      54.13
+     ],
+     [
+      -160,
+      54
+     ],
+     [
+      -150,
+      54
+     ],
+     [
+      -140,
+      53
+     ],
+     [
+      -131,
+      51
+     ],
+     [
+      -128.8,
+      50.9
+     ],
+     [
+      -127.85,
+      50.87
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "leg",
+    "from": "shushartie",
+    "to": "vancouver",
+    "mode": "ship"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -127.85,
+      50.87
+     ],
+     [
+      -127.346,
+      50.736
+     ],
+     [
+      -127.138,
+      50.632
+     ],
+     [
+      -126.594,
+      50.528
+     ],
+     [
+      -125.978,
+      50.44
+     ],
+     [
+      -125.946,
+      50.424
+     ],
+     [
+      -125.754,
+      50.376
+     ],
+     [
+      -125.53,
+      50.368
+     ],
+     [
+      -125.386,
+      50.296
+     ],
+     [
+      -125.362,
+      50.292
+     ],
+     [
+      -125.258,
+      50.296
+     ],
+     [
+      -125.162,
+      50.216
+     ],
+     [
+      -125.154,
+      50.132
+     ],
+     [
+      -125.014,
+      50.021
+     ],
+     [
+      -125.002,
+      50.016
+     ],
+     [
+      -124.906,
+      49.96
+     ],
+     [
+      -124.658,
+      49.836
+     ],
+     [
+      -124.338,
+      49.7
+     ],
+     [
+      -123.89,
+      49.476
+     ],
+     [
+      -123.418,
+      49.336
+     ],
+     [
+      -123.138,
+      49.313
+     ],
+     [
+      -123.13,
+      49.308
+     ],
+     [
+      -123.11,
+      49.3
+     ]
+    ]
+   }
+  }
+ ]
+}

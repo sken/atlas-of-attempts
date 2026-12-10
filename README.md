@@ -124,6 +124,9 @@ in a new narrow-water area should add a region there and re-run `npm run basemap
   drawn, not logged: the journal's noon positions are used only at 40° S and off
   Rurutu. 10 m basemap regions for New Zealand and Cape York. The leg across 180°
   runs on past -180 so it does not wrap.
+- Henry Larsen, St. Roch 1944: live. Halifax to Vancouver by the northern route
+  in 86 days, dated from Larsen's report (1948; 1958 reprint on archive.org).
+  New 10 m basemap regions for Newfoundland and the Inside Passage.
 - Pictures: public-domain images on turning-point cards and in a Pictures list
   on the story page (`image` on a turning point, files in `public/images/`).
   First for Nansen and Sverdrup: 9 photographs and drawings from *Farthest North*

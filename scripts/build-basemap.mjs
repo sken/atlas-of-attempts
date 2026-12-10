@@ -46,6 +46,10 @@ const REGIONS = {
   newzealand: [166, -48, 179, -34],
   // and the Endeavour River and Endeavour Strait, Queensland, 1770
   capeyork: [141.5, -16, 146, -10],
+  // The St. Roch, 1944: Nova Scotia, Newfoundland and the Strait of Belle Isle,
+  // and the Inside Passage behind Vancouver Island
+  newfoundland: [-67, 43.5, -52, 53],
+  bccoast: [-129, 48.5, -122.8, 51.2],
 };
 
 for (const f of [

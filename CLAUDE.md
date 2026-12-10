@@ -126,6 +126,18 @@ crossing to New Zealand writes east longitudes past -180 (178°E as -182) so the
 line doesn't wrap; such legs skip the land check. Party 94 and deaths 38 from
 Wharton's crew list. Tupaia goes in `localHelp`.
 
+**Larsen, St. Roch, 1944** (built, `larsen`, `st-roch-1944`, outcome `reached`):
+Halifax to Vancouver in 86 days by the northern route (Lancaster Sound, Melville
+Sound, Prince of Wales Strait), the first ship to do it and the first passage in
+one season. Linked after the Gjøa by `attemptOf.previous`. Only the 1944 voyage:
+the 1940–42 voyage is an `earlier` entry. Dates and quotes from Larsen's report,
+*The North-West Passage, 1940–1942 and 1944* (1948), read in the 1958 reprint on
+archive.org (`northwestpassage00lars`); page numbers are from that reprint. It is
+out of copyright in Canada but perhaps not in the US, so it is not marked
+`publicDomain`, and its photographs are not used. Larsen gives no 1944 crew list:
+party 9 is his "generally carry nine men", marked `approx`. 10 m basemap regions
+`newfoundland` and `bccoast` (the Inside Passage).
+
 Routes are **reconstructions** from dated waypoints. There is no GPS data for
 historical voyages. Sea legs between waypoints should follow real channels and
 coastlines, not straight lines across land. Store each waypoint's source.
