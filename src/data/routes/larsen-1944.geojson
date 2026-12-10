@@ -396,11 +396,11 @@
    "properties": {
     "kind": "waypoint",
     "id": "barrow",
-    "name": "Point Barrow",
+    "name": "Point Barrow, northernmost point of Alaska",
     "arrive": "1944-09-24",
     "approx": false,
     "source": "larsen-1948",
-    "note": "Passed in the dark, groping along by lead line."
+    "note": "Rounded at 1.45 a.m. in fog and darkness, found by sounding with the hand lead line. Ice was closing in on the shore behind them."
    },
    "geometry": {
     "type": "Point",
