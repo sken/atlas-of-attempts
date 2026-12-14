@@ -39,13 +39,33 @@
             "text": "This day proved as favourable to our purpose as we could wish.",
             "source": "cook-1893",
             "cite": "ch. 3, 3 June 1769"
+          },
+          "image": {
+            "file": "cook/transit-page.jpg",
+            "width": 1000,
+            "height": 525,
+            "caption": "Facsimile of Saturday, 3rd June, 1769",
+            "credit": "Facsimile of Cook's journal",
+            "source": "cook-1893",
+            "cite": "Chapter 3, Tahiti; plate “to face page 76”",
+            "rights": "Published 1893, so public domain in the US (published before 1931). The page is in Cook's own hand; he died in 1779."
           }
         },
         {
           "date": "1769-07-13",
           "at": "matavai",
           "title": "Tupaia comes aboard",
-          "text": "Tupaia, a priest and navigator from Raiatea, sailed with them. He knew the islands for weeks around, and in New Zealand he could talk with Māori, who understood his language."
+          "text": "Tupaia, a priest and navigator from Raiatea, sailed with them. He knew the islands for weeks around, and in New Zealand he could talk with Māori, who understood his language.",
+          "image": {
+            "file": "cook/society-isles-chart.jpg",
+            "width": 871,
+            "height": 603,
+            "caption": "Chart of the Society Isles, discovered by Lieutenant James Cook, 1769. Reproduction of the original published chart",
+            "credit": "Chart by James Cook",
+            "source": "cook-1893",
+            "cite": "Chapter 4, Tahiti to New Zealand",
+            "rights": "Published 1893, so public domain in the US (published before 1931). Cook's chart, first published in the 1770s; Cook died in 1779 and its engraver long ago."
+          }
         },
         {
           "date": "1769-08-18",
@@ -78,6 +98,16 @@
             "text": "I have named Poverty Bay, because it afforded us no one thing we wanted",
             "source": "cook-1893",
             "cite": "ch. 5, 11 October 1769"
+          },
+          "image": {
+            "file": "cook/war-canoe.jpg",
+            "width": 625,
+            "height": 257,
+            "caption": "War canoe of New Zealand",
+            "credit": "Engraving, uncredited",
+            "source": "cook-1893",
+            "cite": "Chapter 6, Exploration of Middle Island of New Zealand",
+            "rights": "Published 1893, so public domain in the US (published before 1931). Uncredited in the book; in the EU an anonymous work is free 70 years after publication."
           }
         },
         {
@@ -89,6 +119,16 @@
             "text": "To return by the way of Cape Horn was what I most wished, because by this rout we should have been able to prove the Existance or Non-Existance of a Southern Continent, which yet remains Doubtfull",
             "source": "cook-1893",
             "cite": "ch. 6, 31 March 1770"
+          },
+          "image": {
+            "file": "cook/new-zealand-chart.jpg",
+            "width": 1000,
+            "height": 1380,
+            "caption": "Chart of New Zealand, explored in 1769 and 1770, by Lieutenant J. Cook, commander of His Majesty's Bark Endeavour, engraved by I. Bayly. Reproduction of the original published chart",
+            "credit": "Chart by James Cook, engraved by I. Bayly",
+            "source": "cook-1893",
+            "cite": "Plate at the end of the book, before the index",
+            "rights": "Published 1893, so public domain in the US (published before 1931). Cook's chart, engraved and first published in the 1770s; Cook died in 1779 and the engraver in the 18th century."
           }
         },
         {
@@ -117,6 +157,16 @@
             "text": "they may appear to some to be the most wretched People upon Earth; but in reality they are far more happier than we Europeans",
             "source": "cook-1893",
             "cite": "ch. 8, August 1770"
+          },
+          "image": {
+            "file": "cook/track-to-java.jpg",
+            "width": 1000,
+            "height": 534,
+            "caption": "Track of Endeavour from Torres Strait to Java. August and September 1770",
+            "credit": "Chart, uncredited",
+            "source": "cook-1893",
+            "cite": "Chapter 9, From Torres Strait to Batavia",
+            "rights": "Published 1893, so public domain in the US (published before 1931). Uncredited in the book; in the EU an anonymous work is free 70 years after publication."
           }
         },
         {
@@ -128,6 +178,16 @@
             "text": "We came in here with as healthy a Ship’s Company as need go to Sea, and after a stay of not quite 3 months left it in the condition of an Hospital Ship",
             "source": "cook-1893",
             "cite": "ch. 9, December 1770"
+          },
+          "image": {
+            "file": "cook/batavia-page.jpg",
+            "width": 636,
+            "height": 402,
+            "caption": "Facsimile of Tuesday, 23rd October, 1770",
+            "credit": "Facsimile of Cook's journal",
+            "source": "cook-1893",
+            "cite": "Chapter 9, From Torres Strait to Batavia",
+            "rights": "Published 1893, so public domain in the US (published before 1931). The page is in Cook's own hand; he died in 1779."
           }
         }
       ],

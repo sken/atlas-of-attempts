@@ -132,3 +132,5 @@ in a new narrow-water area should add a region there and re-run `npm run basemap
   First for Nansen and Sverdrup: 9 photographs and drawings from *Farthest North*
   (1897), each with its caption, page and why it is public domain. Amundsen:
   5 from *The North West Passage* (1908), cropped from the archive.org scans.
+  Cook: 6 from Wharton's 1893 edition of the journal (Gutenberg #8106):
+  facsimile pages for the transit and Batavia, Cook's own charts, a war canoe.

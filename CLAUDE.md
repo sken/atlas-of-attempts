@@ -156,7 +156,10 @@ Drawing by …), and `rights` says why it is free in the US (published before 19
 and in the EU (creator died over 70 years ago, or uncredited and published over
 70 years ago). Prefer pictures from a source already in the journey's list.
 Built: Nansen and Sverdrup, from *Farthest North* (1897); Amundsen, from *The
-North West Passage* (1908), cropped from the archive.org scans. Signed paintings
+North West Passage* (1908), cropped from the archive.org scans; Cook, from
+Wharton's 1893 edition (Gutenberg #8106): two facsimile journal pages, Cook's
+charts of the Society Isles and New Zealand, the track to Java, a war canoe.
+Signed paintings
 whose artist we can't identify (in Amundsen: the fire, the grounding, the
 whalers) stay out until the artist and their death date are known.
 The embedded-worker deploy (`npm run deploy:embedded`) keeps text files in the
