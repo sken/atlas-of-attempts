@@ -15,7 +15,7 @@ execSync(`npx astro build --outDir ${OUT}`, { stdio: 'inherit', env: { ...proces
 
 const files = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? files(join(dir, f)) : [join(dir, f)]));
 // A site path like /muir/x/ or /_astro/a.css, relative to the root.
-const page = (p) => (p === '' || p.endsWith('/') ? `${p}index.html` : p);
+const page = (p) => (p === '' || p.endsWith('/') ? `${p}index.html` : p.startsWith('#') ? `index.html${p}` : p);
 
 for (const file of files(OUT)) {
   if (file.endsWith('.html')) {

@@ -107,12 +107,14 @@ const waterLabel = waterModes.length
 const hasLand = [...legModes].some((m) => !['ship', 'canoe', 'swim', 'air'].includes(m));
 const hasAir = legModes.has('air');
 const hasSchematic = route.features.some((f) => f.properties.kind === 'leg' && f.properties.schematic);
+// Back to the home page, with this story selected on the globe.
+const backHref = `/#${person.id}/${journey.id}`;
 ---
 
 <Base title={`${person.name}: ${journey.title}`} description={journey.summary}>
   <div class="page">
     <section class="stage">
-      <a class="home" href="/">Atlas of Attempts</a>
+      <a class="home" href={backHref}><span aria-hidden="true">←</span> All stories</a>
       <JourneyMap person={person} journey={journey} route={route} />
     </section>
 
@@ -324,6 +326,8 @@ const hasSchematic = route.features.some((f) => f.properties.kind === 'leg' && f
           Party: source {refs(party.source).join(', ')}. Deaths: source {refs(deaths.source).join(', ')}.
         </p>
       </section>
+
+      <p class="back"><a href={backHref}><span aria-hidden="true">←</span> Back to all stories</a></p>
     </article>
   </div>
 </Base>
@@ -344,9 +348,27 @@ const hasSchematic = route.features.some((f) => f.properties.kind === 'leg' && f
     z-index: 10;
     top: 14px;
     left: 16px;
-    font-size: 0.95rem;
-    font-style: italic;
+    padding: 7px 14px;
+    background: #fffdf8;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgb(43 38 32 / 0.12);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 0.85rem;
     text-decoration: none;
+  }
+  .home:hover,
+  .home:focus-visible {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .back {
+    margin: 40px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    font-family: var(--sans);
+    font-size: 0.9rem;
   }
   .story {
     padding: 48px 36px 64px;
