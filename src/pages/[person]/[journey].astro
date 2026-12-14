@@ -389,7 +389,9 @@ const backHref = `/#${person.id}/${journey.id}`;
     font-size: 1.08rem;
     margin: 24px 0 28px;
   }
-  section {
+  /* Story sections only: the map's .stage is a section too, and a margin under it
+     would make the sticky map slide up at the end of the page. */
+  .story section {
     margin: 0 0 28px;
   }
   .glance {
